@@ -7,7 +7,7 @@
    berlapis TP1/TP2/TP3 + trailing stop, lalu menulis hasil
    kumulatif ke data/*.json.
 
-   Model exit: STAGED — tiap TP menutup 1/3 posisi.
+   Model exit: STAGED — porsi tiap TP dari config tpPortions (default 50/25/25).
      TP1 kena -> tutup 1/3 (SL TIDAK dipindah bila trailing=false)
      TP2 kena -> tutup 1/3 (SL TIDAK dipindah bila trailing=false)
      TP3 kena -> posisi tutup penuh (full win)
@@ -344,6 +344,12 @@ function detectSignalIndicator(small, big, strat) {
   else if ((allow === 'both' || allow === 'short') && trigShort && bearRef) dir = 'SELL';
   if (!dir) return null;
 
+  // Filter RSI 4H ekstrem: jangan kejar LONG saat 4H sudah overbought / SHORT saat sudah oversold.
+  if (rsi4 != null) {
+    if (dir === 'BUY' && Number.isFinite(strat.rsi4hLongMax) && rsi4 > strat.rsi4hLongMax) return null;
+    if (dir === 'SELL' && Number.isFinite(strat.rsi4hShortMin) && rsi4 < strat.rsi4hShortMin) return null;
+  }
+
   // Entry = open candle 15m berikutnya (forming). Fallback: close candle sinyal.
   const entry = (forming && isFinite(forming.o)) ? forming.o : closed[i].c;
 
@@ -362,6 +368,10 @@ function detectSignalIndicator(small, big, strat) {
   if (!(R > 0) || R < minR) { R = minR; sl = dir === 'BUY' ? entry - R : entry + R; }
   const maxR = a * (strat.slMaxAtrMult != null ? strat.slMaxAtrMult : 5);
   if (R > maxR) { R = maxR; sl = dir === 'BUY' ? entry - R : entry + R; }
+
+  // Guard volatilitas & lebar SL: tolak sinyal bila ATR(15m) atau jarak SL terlalu besar (% harga).
+  if (Number.isFinite(strat.atrPctMax) && (a / entry * 100) > strat.atrPctMax) return null;
+  if (Number.isFinite(strat.slMaxPct) && (R / entry * 100) > strat.slMaxPct) return null;
 
   const lvl = m => dir === 'BUY' ? entry + R * m : entry - R * m;
   const tps = [lvl(fib[0]), lvl(fib[1]), lvl(fib[2])];
@@ -588,7 +598,7 @@ function buildIntelIndicator(sig, ctx) {
   return {
     score, validity, positionSize,
     holdDuration: 'Sampai TP3 / SL (staged exit)',
-    management: 'SL dikunci di harga awal (tidak dinaikkan). Staged exit: tiap TP tutup 1/3 posisi; sisanya jalan sampai TP3 atau SL.',
+    management: 'Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.',
     mtf: { D: tD, W: tw, '4H': t4, '1H': t1 },
     rsi: rsi15 != null ? +(+rsi15).toFixed(1) : null,
     macd: macd15 ? macd15.state : null,
@@ -757,6 +767,17 @@ function detectSignal(smallCandles, bigCandles, strat, bias, hasTaker) {
    Memproses HANYA candle baru sejak terakhir dicek (idempoten).
    Memutasi `pos` dan mengembalikan {closed, closedBy, exitPrice, exitTime}.
    ============================================================ */
+const STALE_DAYS_DEFAULT = 7;
+
+/* Porsi tutup per TP. Valid bila array 3 angka >0 dan total ~1; selain itu fallback 1/3 tiap TP. */
+function normalizePortions(p) {
+  if (Array.isArray(p) && p.length === 3 && p.every(x => Number.isFinite(x) && x > 0)) {
+    const s = p[0] + p[1] + p[2];
+    if (Math.abs(s - 1) < 1e-6) return p.slice();
+  }
+  return [1 / 3, 1 / 3, 1 / 3];
+}
+
 function advancePosition(pos, candles, nowMs, strat) {
   // defaults / migrasi aman
   pos.tpHits = pos.tpHits || [];
@@ -764,10 +785,34 @@ function advancePosition(pos, candles, nowMs, strat) {
   pos.realizedPct = pos.realizedPct || 0;
   if (pos.checkFromCloseT == null) pos.checkFromCloseT = pos.openCandleCloseT;
   pos.bars = pos.bars || 0;
-  const portion = 1 / 3;
+  const portions = normalizePortions(strat.tpPortions);   // porsi tutup di TP1/TP2/TP3 (default 1/3 tiap TP)
   const trailing = strat.trailing !== false;
+  const maxHold = Number.isFinite(strat.maxHoldBars) && strat.maxHoldBars > 0 ? strat.maxHoldBars : 0;
+  const staleMs = (Number.isFinite(strat.staleDays) && strat.staleDays > 0 ? strat.staleDays : STALE_DAYS_DEFAULT) * 86400e3;
 
   let closed = false, closedBy = null, exitPrice = null, exitTime = null;
+
+  // harga terakhir yang diketahui (close candle terakhir yang sudah close)
+  const lastKnownPrice = () => {
+    const cl = candles.filter(c => c.closeT <= nowMs);
+    return cl.length ? cl[cl.length - 1].c : (pos.lastPrice != null ? pos.lastPrice : pos.entry);
+  };
+  // tutup sisa posisi di harga tertentu dgn alasan tertentu (TIMEOUT / STALE)
+  const forceClose = (why, price, stamp) => {
+    pos.realizedPct += pnlPctAt(pos.dir, pos.entry, price) * pos.remaining;
+    pos.remaining = 0; closed = true; closedBy = why; exitPrice = price; exitTime = stamp;
+  };
+
+  // 0) POSISI ZOMBIE: umur > staleDays ATAU ada celah candle yang tak ter-cover
+  //    jendela candle yang di-fetch (checkFromCloseT lebih tua dari candle tertua).
+  //    Jangan dibiarkan open selamanya: tutup di harga terakhir, tandai STALE.
+  const openMs = new Date(pos.openTime).getTime();
+  const tooOld = isFinite(openMs) && (nowMs - openMs) > staleMs;
+  const gap = candles.length > 0 && candles[0].t > pos.checkFromCloseT + 1;
+  if (tooOld || gap) {
+    forceClose('STALE', lastKnownPrice(), nowMs);
+    return { closed, closedBy, exitPrice, exitTime };
+  }
 
   /* Evaluasi SATU candle.
      Deteksi SELALU berbasis harga TERSENTUH (wick high/low) — bukan harga close.
@@ -791,8 +836,9 @@ function advancePosition(pos, candles, nowMs, strat) {
     if (!pos.tpHits.includes('TP1')) {
       const hit = pos.dir === 'BUY' ? c.h >= pos.tp1 : c.l <= pos.tp1;
       if (hit) {
-        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp1) * portion;
-        pos.tpHits.push('TP1'); pos.remaining = Math.max(0, +(pos.remaining - portion).toFixed(6));
+        const part = Math.min(portions[0], pos.remaining);
+        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp1) * part;
+        pos.tpHits.push('TP1'); pos.remaining = Math.max(0, +(pos.remaining - part).toFixed(6));
         if (trailing) pos.sl = pos.entry; // breakeven
       }
     }
@@ -800,8 +846,9 @@ function advancePosition(pos, candles, nowMs, strat) {
     if (!pos.tpHits.includes('TP2')) {
       const hit = pos.dir === 'BUY' ? c.h >= pos.tp2 : c.l <= pos.tp2;
       if (hit) {
-        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp2) * portion;
-        pos.tpHits.push('TP2'); pos.remaining = Math.max(0, +(pos.remaining - portion).toFixed(6));
+        const part = Math.min(portions[1], pos.remaining);
+        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp2) * part;
+        pos.tpHits.push('TP2'); pos.remaining = Math.max(0, +(pos.remaining - part).toFixed(6));
         if (trailing) pos.sl = pos.tp1;
       }
     }
@@ -809,13 +856,12 @@ function advancePosition(pos, candles, nowMs, strat) {
     if (!pos.tpHits.includes('TP3')) {
       const hit = pos.dir === 'BUY' ? c.h >= pos.tp3 : c.l <= pos.tp3;
       if (hit) {
-        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp3) * portion;
+        pos.realizedPct += pnlPctAt(pos.dir, pos.entry, pos.tp3) * pos.remaining; // sisa posisi (= porsi TP3)
         pos.tpHits.push('TP3'); pos.remaining = 0; closed = true; closedBy = 'TP3'; exitPrice = pos.tp3; exitTime = stamp;
         return true;
       }
     }
-    // Tidak ada tutup paksa: posisi dibiarkan berjalan apa adanya sampai
-    // kena SL (full/trailing) atau TP3. Sesuai logika staged-exit mesin.
+    // Tutup paksa berbasis waktu ditangani di luar applyCandle (maxHoldBars → TIMEOUT).
     return false;
   }
 
@@ -832,6 +878,12 @@ function advancePosition(pos, candles, nowMs, strat) {
       .filter(c => c.closeT > nowMs && c.t <= nowMs)
       .sort((a, b) => b.t - a.t)[0];
     if (liveBar) applyCandle(liveBar, true);
+  }
+
+  // c) MAX HOLD: sudah berjalan >= maxHoldBars candle (288 x 15m = 72 jam) tanpa
+  //    kena SL/TP3 → tutup sisa posisi di harga terakhir (closedBy TIMEOUT).
+  if (!closed && maxHold && pos.bars >= maxHold) {
+    forceClose('TIMEOUT', lastKnownPrice(), nowMs);
   }
 
   return { closed, closedBy, exitPrice, exitTime };
@@ -887,7 +939,7 @@ function computeStats(history, openPositions, watchlist, meta) {
 
   const tpCounts = { TP1: 0, TP2: 0, TP3: 0 };
   history.forEach(t => (t.tpHits || []).forEach(h => { if (tpCounts[h] != null) tpCounts[h]++; }));
-  const closedByCounts = { TP3: 0, SL: 0, TIMEOUT: 0 };
+  const closedByCounts = { TP3: 0, SL: 0, TIMEOUT: 0, STALE: 0 };
   history.forEach(t => { if (closedByCounts[t.closedBy] != null) closedByCounts[t.closedBy]++; });
   const slCount = closedByCounts.SL || 0;
 
@@ -1183,7 +1235,8 @@ function buildHistoryEntry(pos, ev) {
     exit: roundPx(ev.exitPrice), bars: pos.bars,
     tpHits: pos.tpHits.slice(), closedBy: ev.closedBy,
     pnl_pct: pnl, result: pnl >= 0 ? 'WIN' : 'LOSS',
-    bias: pos.bias, intel: pos.intel, reasons: pos.reasons
+    bias: pos.bias, intel: pos.intel, reasons: pos.reasons,
+    ...(ev.closedBy === 'STALE' ? { stale: true } : {})
   };
 }
 
@@ -1225,13 +1278,28 @@ async function main() {
         const entry = buildHistoryEntry(pos, ev);
         history.push(entry);
         pushEv({ type: 'closed', pair: pos.pair, dir: pos.dir, closedBy: ev.closedBy, pnl_pct: entry.pnl_pct, result: entry.result });
+        if (ev.closedBy === 'STALE') pushEv({ type: 'stale', pair: pos.pair, dir: pos.dir, pnl_pct: entry.pnl_pct });
         console.log(`[close] ${pos.pair} ${pos.dir} -> ${ev.closedBy} TP:[${pos.tpHits.join(',')}] ${pos.realizedPct.toFixed(2)}%`);
       } else {
         stillOpen.push(pos);
       }
     } catch (e) {
       console.log(`[lifecycle] ${pos.pair} gagal: ${e.message}`);
-      stillOpen.push(pos);
+      // Fetch gagal terus (mis. pair di-delist) → jangan zombie: bila sudah > staleDays, tutup di lastPrice (STALE).
+      const staleDays = Number.isFinite(strat.staleDays) && strat.staleDays > 0 ? strat.staleDays : STALE_DAYS_DEFAULT;
+      const ageMs = nowMs - new Date(pos.openTime).getTime();
+      if (isFinite(ageMs) && ageMs > staleDays * 86400e3) {
+        const px = pos.lastPrice != null ? pos.lastPrice : pos.entry;
+        pos.realizedPct = (pos.realizedPct || 0) + pnlPctAt(pos.dir, pos.entry, px) * (pos.remaining != null ? pos.remaining : 1);
+        pos.remaining = 0;
+        const entry = buildHistoryEntry(pos, { closedBy: 'STALE', exitPrice: px, exitTime: nowMs });
+        history.push(entry);
+        pushEv({ type: 'closed', pair: pos.pair, dir: pos.dir, closedBy: 'STALE', pnl_pct: entry.pnl_pct, result: entry.result });
+        pushEv({ type: 'stale', pair: pos.pair, dir: pos.dir, pnl_pct: entry.pnl_pct });
+        console.log(`[close] ${pos.pair} ${pos.dir} -> STALE (fetch gagal, umur > ${staleDays} hari) ${entry.pnl_pct}%`);
+      } else {
+        stillOpen.push(pos);
+      }
     }
   }
   open = stillOpen;
@@ -1353,7 +1421,7 @@ module.exports = {
   TF_MS, sma, ema, atrAt, roundPx, pnlPctAt, strategyLabel, rsi, macdState, trendOf, buildIntel,
   swingPivots, structureTargets,
   rsiSeries, stochRsiKD, macdDifHist, detectSignalIndicator, buildIntelIndicator,
-  filterTopN, computeBias, detectSignal, advancePosition, computeStats, buildHistoryEntry,
+  filterTopN, computeBias, detectSignal, advancePosition, normalizePortions, computeStats, buildHistoryEntry,
   PROVIDERS
 };
 
