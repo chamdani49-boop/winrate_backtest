@@ -844230,5 +844230,76 @@
         "stochD": 100
       }
     }
+  },
+  {
+    "id": "BABYUSDT-1795714199999",
+    "pair": "BABYUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.00928,
+    "slInit": 0.00895786,
+    "tp1": 0.00968977,
+    "tp2": 0.00980123,
+    "tp3": 0.010123,
+    "tpRR": [
+      1.272,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-11-26T17:30:00.000Z",
+    "exitTime": "2026-11-29T17:34:57.432Z",
+    "exit": 0.00955,
+    "bars": 288,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "TIMEOUT",
+    "pnl_pct": 4.314,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 75,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "SL dikunci di harga awal (tidak dinaikkan). Staged exit: tiap TP tutup 1/3 posisi; sisanya jalan sampai TP3 atau SL.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 53,
+      "macd": "fading_up",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 53 > 50",
+        "StochRSI K 43 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 62)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 53,
+      "stochK": 42.6,
+      "stochD": 35.8,
+      "stochFrom": 31.7,
+      "macdDif": 0.00001363,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 62.4,
+        "macdDif": 0.00027559,
+        "stochK": 55.2,
+        "stochD": 49.2
+      }
+    }
   }
 ]
