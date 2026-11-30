@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T13:31:00.877Z",
+  "updatedAt": "2026-11-30T13:36:27.661Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -632,7 +632,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1094,
       "slInit": 0.111343,
-      "sl": 0.111343,
+      "sl": 0.1094,
       "tp1": 0.107457,
       "tp2": 0.106256,
       "tp3": 0.104314,
@@ -691,9 +691,11 @@
           "stochD": 30.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.8880255941499087,
+      "remaining": 0.5,
       "bars": 24,
       "lastPrice": 0.1078,
       "lastPriceTime": "2026-11-30T13:29:59.999Z",
@@ -2530,82 +2532,6 @@
       "status": "OPEN"
     },
     {
-      "id": "AIGENSYNUSDT-1796040899999",
-      "pair": "AIGENSYNUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.01592,
-      "slInit": 0.015174,
-      "sl": 0.015174,
-      "tp1": 0.016666,
-      "tp2": 0.017127,
-      "tp3": 0.017872,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00018643,
-      "atrPct": 1.17,
-      "openTime": "2026-11-30T12:15:00.000Z",
-      "openCandleCloseT": 1796040900000,
-      "checkFromCloseT": 1796045399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 85,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "UPTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 67.1,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "BULLISH",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 67 > 50",
-          "StochRSI K 37 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 57)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 67.1,
-        "stochK": 36.6,
-        "stochD": 15.6,
-        "stochFrom": 4.5,
-        "macdDif": 0.00009321,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 56.7,
-          "macdDif": -0.00005861,
-          "stochK": 100,
-          "stochD": 94.6
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 5,
-      "lastPrice": 0.01529,
-      "lastPriceTime": "2026-11-30T13:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "ANTBUSDT-1796042699999",
       "pair": "ANTBUSDT",
       "dir": "BUY",
@@ -3057,7 +2983,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.3278,
-      "lastPriceTime": "2026-11-30T13:30:00.000Z",
+      "lastPriceTime": "2026-11-30T13:29:59.999Z",
       "status": "OPEN"
     },
     {
@@ -3132,8 +3058,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 35.48,
-      "lastPriceTime": "2026-11-30T13:30:00.000Z",
+      "lastPrice": 35.5,
+      "lastPriceTime": "2026-11-30T13:29:59.999Z",
       "status": "OPEN"
     }
   ]
