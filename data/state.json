@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T10:24:21.937Z",
+  "updatedAt": "2026-11-30T10:29:50.936Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -241,7 +241,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.0385,
       "slInit": 0.033205,
-      "sl": 0.033205,
+      "sl": 0.0385,
       "tp1": 0.045235,
       "tp2": 0.047067,
       "tp3": 0.052361,
@@ -300,9 +300,11 @@
           "stochD": 18.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 8.746753246753244,
+      "remaining": 0.5,
       "bars": 161,
       "lastPrice": 0.0399,
       "lastPriceTime": "2026-11-30T10:14:59.999Z",
@@ -1455,85 +1457,6 @@
       "remaining": 1,
       "bars": 7,
       "lastPrice": 1.261,
-      "lastPriceTime": "2026-11-30T10:14:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "ASTERUSDT-1796027399999",
-      "pair": "ASTERUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.4886,
-      "slInit": 0.495371,
-      "sl": 0.481829,
-      "tp1": 0.481829,
-      "tp2": 0.477644,
-      "tp3": 0.470872,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00169286,
-      "atrPct": 0.35,
-      "openTime": "2026-11-30T08:30:00.000Z",
-      "openCandleCloseT": 1796027400000,
-      "checkFromCloseT": 1796033699999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 89,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 37.8,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 38 < 50",
-          "StochRSI K 42 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 43)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 37.8,
-        "stochK": 41.6,
-        "stochD": 42,
-        "stochFrom": 85.2,
-        "macdDif": -0.00097146,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 43,
-          "macdDif": -0.0015695,
-          "stochK": 19.1,
-          "stochD": 42.2
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 1.2534793286942238,
-      "remaining": 0.25,
-      "bars": 7,
-      "lastPrice": 0.4801,
       "lastPriceTime": "2026-11-30T10:14:59.999Z",
       "status": "OPEN"
     },
