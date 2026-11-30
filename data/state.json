@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T16:53:29.851Z",
+  "updatedAt": "2026-11-30T16:58:58.829Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -1232,81 +1232,6 @@
       "status": "OPEN"
     },
     {
-      "id": "NVDABUSDT-1796039999999",
-      "pair": "NVDABUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 148.75,
-      "slInit": 151.57286,
-      "sl": 151.57286,
-      "tp1": 145.92714,
-      "tp2": 144.18262,
-      "tp3": 141.35976,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.705714,
-      "atrPct": 0.47,
-      "openTime": "2026-11-30T12:00:00.000Z",
-      "openCandleCloseT": 1796040000000,
-      "checkFromCloseT": 1796057099999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 80,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 35.8,
-        "macd": "falling",
-        "ma200": null,
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 36 < 50",
-          "StochRSI K 32 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 47)",
-          "Daily downtrend",
-          "1H downtrend"
-        ]
-      },
-      "reasons": {
-        "rsi": 35.8,
-        "stochK": 32.3,
-        "stochD": 37.1,
-        "stochFrom": 41,
-        "macdDif": -0.48090627,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 46.6,
-          "macdDif": 0.24965443,
-          "stochK": 41.3,
-          "stochD": 60.5
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 19,
-      "lastPrice": 150.07,
-      "lastPriceTime": "2026-11-30T16:44:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "NEXOUSDT-1796040899999",
       "pair": "NEXOUSDT",
       "dir": "SELL",
@@ -1391,7 +1316,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.002494,
       "slInit": 0.00243029,
-      "sl": 0.00243029,
+      "sl": 0.002494,
       "tp1": 0.00255771,
       "tp2": 0.00259709,
       "tp3": 0.0026608,
@@ -1450,9 +1375,11 @@
           "stochD": 86.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.2772654370489136,
+      "remaining": 0.5,
       "bars": 15,
       "lastPrice": 0.00254,
       "lastPriceTime": "2026-11-30T16:44:59.999Z",
