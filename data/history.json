@@ -845211,5 +845211,75 @@
         "stochD": 42.2
       }
     }
+  },
+  {
+    "id": "FOGOUSDT-1796023799999",
+    "pair": "FOGOUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.00155,
+    "slInit": 0.00147304,
+    "tp1": 0.00162696,
+    "tp2": 0.00167453,
+    "tp3": 0.00175149,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-11-30T07:30:00.000Z",
+    "exitTime": "2026-11-30T10:51:23.400Z",
+    "exit": 0.00155,
+    "bars": 13,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 2.483,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 69,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 52.2,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 52 > 50",
+        "StochRSI K 52 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 53)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 52.2,
+      "stochK": 52.2,
+      "stochD": 39.1,
+      "stochFrom": 32.4,
+      "macdDif": 0.00000157,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 52.9,
+        "macdDif": -0.0000074,
+        "stochK": 73,
+        "stochD": 64.9
+      }
+    }
   }
 ]
