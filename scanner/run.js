@@ -610,16 +610,14 @@ function buildIntelIndicator(sig, ctx) {
 
 /* ============================================================
    SMART MONEY CONCEPT (SMC) — engine kedua ("smc"); engine lama = "konsepku"
-   Alur (semua berbasis candle CLOSE):
-     1) Struktur 4H  → arah bias = break struktur (BOS/CHoCH) terakhir di 4H.
-     2) Struktur 15m → BOS/CHoCH searah bias 4H (close menembus swing high/low).
-     3) Order Block  → candle berlawanan (bearish utk LONG / bullish utk SHORT)
-                       dgn ekstrem terjauh di leg impuls sebelum break.
-     4) FVG          → gap 3 candle (c[m-2].h < c[m].l utk bullish) di impuls
-                       setelah OB. Wajib ada (requireFvg) = bukti displacement.
-     5) Entry        → retest PERTAMA ke zona POI (OB..FVG) + candle penolakan
-                       (close searah). Entry = open candle berikutnya.
-     6) SL di luar OB (+buffer ATR); TP = kelipatan R (smc.tpR).
+   SMC = metode KONSEPKU yang sama (pemicu 15m RSI/StochRSI/MACD, acuan 4H,
+   SL swing, TP Fibonacci) + filter konfirmasi Smart Money:
+     1) Struktur 4H searah (BOS/CHoCH terakhir di 4H).
+     2) BOS/CHoCH 15m searah dgn displacement (body >= minDispAtr x ATR).
+     3) Order Block: candle berlawanan di leg sebelum break (bearish utk LONG,
+        bullish utk SHORT); batal bila close menembus OB.
+     4) Harga sedang retest OB (disentuh <= obTouchBars candle, toleransi nearAtr x ATR).
+     5) FVG di impuls = bonus skor (wajib bila requireFvg=true).
    ============================================================ */
 function engineOf(x) {
   if (x && x.engine) return x.engine;
@@ -655,174 +653,112 @@ function smcStructure(candles, w) {
   return events;
 }
 
-function detectSignalSMC(small, big, cfg) {
+/* Cari Order Block + FVG untuk event struktur e (BOS/CHoCH) — null bila tak valid. */
+function smcFindOB(closed, e, cfg, atr) {
+  const bull = e.dir === 1;
+  const from = Math.max(e.k - (cfg.obLookback || 15), e.from, 0);
+  let ob = null, obIdx = -1;
+  for (let m = from; m < e.k; m++) {
+    const c = closed[m];
+    if (!(bull ? c.c < c.o : c.c > c.o)) continue;                 // candle berlawanan arah
+    if (!ob || (bull ? c.l <= ob.l : c.h >= ob.h)) { ob = { h: c.h, l: c.l }; obIdx = m; }
+  }
+  if (!ob) return null;
+  const brk = closed[e.k];
+  const dispAtr = Math.abs(brk.c - brk.o) / atr;
+  if (dispAtr < (cfg.minDispAtr || 0)) return null;                // displacement minimal
+  const fvgMin = (cfg.fvgMinAtr != null ? cfg.fvgMinAtr : 0.1) * atr;
+  let fvg = null;
+  for (let m = Math.max(obIdx + 2, 2); m <= e.k; m++) {
+    const a = closed[m - 2], c = closed[m];
+    const lo = bull ? a.h : c.h, hi = bull ? c.l : a.l;
+    if (hi > lo && hi - lo >= fvgMin && (!fvg || hi - lo > fvg.hi - fvg.lo)) fvg = { lo, hi };
+  }
+  if (!fvg && cfg.requireFvg) return null;
+  return { ob, fvg, dispAtr };
+}
+
+/* ENGINE SMC = sinyal KONSEPKU (pemicu 15m + acuan 4H + SL swing + TP Fibonacci, persis sama)
+   yang HANYA lolos bila ada konfirmasi Smart Money:
+     a) bias struktur 4H (BOS/CHoCH terakhir) searah sinyal,
+     b) ada BOS/CHoCH 15m searah (<= maxAgeBars) dgn Order Block valid (displacement),
+     c) harga sedang di/dekat Order Block itu (disentuh dalam obTouchBars candle terakhir,
+        toleransi nearAtr x ATR) dan OB belum ditembus close.
+   FVG di impuls = bonus skor (wajib bila requireFvg=true). */
+function detectSignalSMC(small, big, cfg, strat) {
   cfg = cfg || {};
+  const base = detectSignalIndicator(small, big, strat || {});
+  if (!base) return null;
   const closed = small.slice(0, -1);
-  const forming = small.length ? small[small.length - 1] : null;
-  const n = closed.length;
+  const n = closed.length, i = n - 1;
   if (n < 60) return null;
-  const i = n - 1;
   const atr = atrAt(closed, i, 14);
   if (!(atr > 0)) return null;
+  const bull = base.dir === 'BUY';
+  const want = bull ? 1 : -1;
 
-  // 1) bias struktur 4H
+  // a) bias struktur 4H
   const bigClosed = Array.isArray(big) ? big.slice(0, -1) : [];
   if (bigClosed.length < 30) return null;
   const ev4 = smcStructure(bigClosed, cfg.swingW4h || 2);
-  if (!ev4.length) return null;
-  const bias = ev4[ev4.length - 1].dir;
+  if (!ev4.length || ev4[ev4.length - 1].dir !== want) return null;
 
-  const allow = cfg.direction || 'both';
-  if ((bias === 1 && allow === 'short') || (bias === -1 && allow === 'long')) return null;
-
-  const maxAge = cfg.maxAgeBars || 12;
-  const obLook = cfg.obLookback || 15;
-  const requireFvg = cfg.requireFvg !== false;
-  const fvgMin = (cfg.fvgMinAtr != null ? cfg.fvgMinAtr : 0.1) * atr;
+  // b) + c) BOS/CHoCH 15m searah + OB valid yang sedang di-retest
+  const maxAge = cfg.maxAgeBars || 40;
+  const touchBars = cfg.obTouchBars || 3;
+  const tol = (cfg.nearAtr != null ? cfg.nearAtr : 0.5) * atr;
   const events = smcStructure(closed, cfg.swingW15 || 3);
-
   for (let q = events.length - 1; q >= 0; q--) {
     const e = events[q];
     if (i - e.k > maxAge) break;
-    if (e.dir !== bias || i === e.k) continue;
-    const bull = e.dir === 1;
-
-    // 3) Order Block: candle berlawanan dgn ekstrem terjauh di leg sebelum break
-    const from = Math.max(e.k - obLook, e.from, 0);
-    let ob = null, obIdx = -1;
-    for (let m = from; m < e.k; m++) {
-      const c = closed[m];
-      const opp = bull ? c.c < c.o : c.c > c.o;
-      if (!opp) continue;
-      const better = !ob || (bull ? c.l <= ob.l : c.h >= ob.h);
-      if (better) { ob = { h: c.h, l: c.l }; obIdx = m; }
+    if (e.dir !== want || i === e.k) continue;
+    const z = smcFindOB(closed, e, cfg, atr);
+    if (!z) continue;
+    const { ob, fvg } = z;
+    let broken = false;
+    for (let m = e.k + 1; m <= i; m++) { if (bull ? closed[m].c < ob.l : closed[m].c > ob.h) { broken = true; break; } }
+    if (broken) continue;
+    let touched = false;
+    for (let m = Math.max(e.k + 1, i - touchBars + 1); m <= i; m++) {
+      if (bull ? closed[m].l <= ob.h + tol : closed[m].h >= ob.l - tol) { touched = true; break; }
     }
-    if (!ob) continue;
-
-    // 4) FVG di impuls setelah OB (ambil gap terbesar)
-    let fvg = null;
-    for (let m = Math.max(obIdx + 2, 2); m <= e.k; m++) {
-      const a = closed[m - 2], c = closed[m];
-      const lo = bull ? a.h : c.h, hi = bull ? c.l : a.l;
-      if (hi - lo >= fvgMin && hi > lo && (!fvg || hi - lo > fvg.hi - fvg.lo)) fvg = { lo, hi };
-    }
-    if (!fvg && requireFvg) continue;
-    // Displacement: candle yang menembus struktur harus punya body cukup besar (x ATR),
-    // agar OB berasal dari gerakan institusional, bukan break kecil/noise.
-    const brkC = closed[e.k];
-    if (Math.abs(brkC.c - brkC.o) / atr < (cfg.minDispAtr || 0)) continue;
-
-    // 5) POI & retest pertama
-    // poiMode 'ob' (default): zona entry = Order Block itu sendiri (sinyal mengikuti OB).
-    // poiMode 'ob_fvg': zona diperluas sampai FVG (retest FVG ikut memicu).
-    const withFvg = cfg.poiMode === 'ob_fvg' && fvg;
-    const top = bull ? (withFvg ? Math.max(ob.h, fvg.hi) : ob.h) : ob.h;
-    const bot = bull ? ob.l : (withFvg ? Math.min(ob.l, fvg.lo) : ob.l);
-    let dead = false;
-    for (let m = e.k + 1; m < i; m++) {
-      const c = closed[m];
-      const touched = bull ? c.l <= top : c.h >= bot;
-      const broke = bull ? c.c < ob.l : c.c > ob.h;
-      if (touched || broke) { dead = true; break; }
-    }
-    if (dead) continue;
-    const c = closed[i];
-    const touchNow = bull ? c.l <= top : c.h >= bot;
-    const brokeNow = bull ? c.c < ob.l : c.c > ob.h;
-    const rejection = bull ? c.c > c.o : c.c < c.o;
-    if (!touchNow || brokeNow || !rejection) continue;
-
-    // 6) SL / TP
-    const entry = (forming && isFinite(forming.o)) ? forming.o : c.c;
-    const buf = atr * (cfg.slBufferAtr != null ? cfg.slBufferAtr : 0.25);
-    let sl = bull ? Math.min(ob.l, c.l) - buf : Math.max(ob.h, c.h) + buf;
-    let R = bull ? entry - sl : sl - entry;
-    if (!(R > 0)) continue;
-    const minR = entry * ((cfg.slMinPct != null ? cfg.slMinPct : 0.3) / 100);
-    if (R < minR) { R = minR; sl = bull ? entry - R : entry + R; }
-    if (R > atr * (cfg.slMaxAtrMult != null ? cfg.slMaxAtrMult : 5)) continue;
-    if (Number.isFinite(cfg.slMaxPct) && R / entry * 100 > cfg.slMaxPct) continue;
-
-    const tpR = (Array.isArray(cfg.tpR) && cfg.tpR.length === 3) ? cfg.tpR : [1.5, 2.5, 4];
-    const lvl = mlt => bull ? entry + R * mlt : entry - R * mlt;
-    const dir = bull ? 'BUY' : 'SELL';
+    if (!touched) continue;
     const kind = e.kind === 'CHOCH' ? 'CHoCH' : 'BOS';
-    const rsiNow = rsiSeries(closed.map(x => x.c), 14)[i];
-    const brk = closed[e.k];
-    const dispAtr = Math.abs(brk.c - brk.o) / atr;
     return {
-      dir, entry: roundPx(entry), sl: roundPx(sl),
-      tp1: roundPx(lvl(tpR[0])), tp2: roundPx(lvl(tpR[1])), tp3: roundPx(lvl(tpR[2])),
-      tpRR: tpR.map(x => +(+x).toFixed(3)), tpMode: 'rr', slMode: 'ob',
-      riskPct: +(R / entry * 100).toFixed(2),
-      atr: roundPx(atr), atrPct: +(atr / entry * 100).toFixed(2), atrTF: 'small',
+      ...base,
       strategy: bull ? 'SMC_LONG' : 'SMC_SHORT',
-      strategyName: 'SMC: ' + kind + (bull ? '↑' : '↓') + ' + Order Block' + (fvg ? ' + FVG' : '') + ' retest (15m) · bias struktur 4H',
+      strategyName: 'Konsepku + SMC: ' + kind + (bull ? '↑' : '↓') + ' + retest Order Block' + (fvg ? ' + FVG' : '') + ' · bias struktur 4H · TP Fibonacci',
       strategyShort: bull ? 'SMC-LONG' : 'SMC-SHORT',
-      signalCandleCloseT: c.closeT,
-      entryCandleT: forming ? forming.t : c.closeT + 1,
-      candleCloseT: forming ? forming.closeT : c.closeT,
       reasons: {
+        ...base.reasons,
         smc: {
-          kind, bias4h: bias === 1 ? 'bullish' : 'bearish', level: roundPx(e.level), ageBars: i - e.k,
+          kind, bias4h: bull ? 'bullish' : 'bearish', level: roundPx(e.level), ageBars: i - e.k,
           ob: { lo: roundPx(ob.l), hi: roundPx(ob.h) },
           fvg: fvg ? { lo: roundPx(fvg.lo), hi: roundPx(fvg.hi) } : null,
           fvgAtr: fvg ? +((fvg.hi - fvg.lo) / atr).toFixed(2) : 0,
-          dispAtr: +dispAtr.toFixed(2)
-        },
-        rsi: rsiNow != null ? +rsiNow.toFixed(1) : null
-      },
-      raw: { rsi: rsiNow != null ? +rsiNow.toFixed(1) : null, stochK: null, macdDif: null, volRatio: null, takerRatio: null }
+          dispAtr: +z.dispAtr.toFixed(2)
+        }
+      }
     };
   }
   return null;
 }
 
-/* Skor/validity untuk sinyal SMC (0-100): STRONG >=75, MODERATE >=58, WEAK <58 */
+/* Skor SMC = skor Konsepku (buildIntelIndicator) + bonus konfirmasi SMC. STRONG >=75, MODERATE >=58 */
 function buildIntelSMC(sig, ctx) {
-  const isLong = sig.dir === 'BUY';
+  const intel = buildIntelIndicator(sig, ctx);
   const s = (sig.reasons && sig.reasons.smc) || {};
-  const big = (ctx && ctx.big) || [], h1 = (ctx && ctx.h1) || [], d1 = (ctx && ctx.d1) || [];
-  const macd15 = (ctx && ctx.macd15) || null;
-  const ma200State = (ctx && ctx.ma200State) || null;
+  const isLong = sig.dir === 'BUY';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const tD = d1.length ? trendOf(d1, 50) : 'RANGE';
-  const t4 = big.length ? trendOf(big, 50) : 'RANGE';
-  const t1 = h1.length ? trendOf(h1, 50) : 'RANGE';
-  const tw = (d1.length >= 7) ? (() => { const wk = []; for (let i = 0; i < d1.length; i += 7) { const seg = d1.slice(i, i + 7); if (seg.length) wk.push({ c: seg[seg.length - 1].c }); } return trendOf(wk, Math.min(20, wk.length)); })() : 'RANGE';
-  const aligned = t => isLong ? t === 'UPTREND' : t === 'DOWNTREND';
-
-  const reasons = [];
-  let score = 50;
-  reasons.push('Bias struktur 4H ' + (isLong ? 'bullish' : 'bearish'));
-  reasons.push((s.kind || 'BOS') + (isLong ? ' bullish' : ' bearish') + ' di 15m (level ' + s.level + ')');
-  score += s.kind === 'BOS' ? 8 : 4;
-  reasons.push('Order Block ' + (s.ob ? s.ob.lo + ' – ' + s.ob.hi : '—') + ' retest pertama');
-  if (s.fvg) { reasons.push('FVG ' + s.fvg.lo + ' – ' + s.fvg.hi + ' (' + s.fvgAtr + '× ATR)'); score += clamp(s.fvgAtr / 1.0, 0, 1) * 8; }
-  score += clamp((s.dispAtr || 0) / 1.5, 0, 1) * 8;
-  if (aligned(t4)) { score += 10; reasons.push('4H ' + (isLong ? 'uptrend' : 'downtrend')); } else reasons.push('4H ' + t4.toLowerCase());
-  if (aligned(tD)) { score += 6; reasons.push('Daily ' + tD.toLowerCase()); } else reasons.push('Daily ' + tD.toLowerCase());
-  if (aligned(t1)) { score += 6; reasons.push('1H ' + t1.toLowerCase()); } else reasons.push('1H ' + t1.toLowerCase());
-  const rsi15 = sig.reasons && sig.reasons.rsi;
-  if (rsi15 != null && (isLong ? rsi15 < 70 : rsi15 > 30)) score += 4;
-  if (ma200State) {
-    if ((isLong && ma200State === 'ABOVE') || (!isLong && ma200State === 'BELOW')) { score += 3; }
-    reasons.push(ma200State + ' MA200');
-  }
-  score = clamp(Math.round(score), 0, 100);
+  let bonus = s.kind === 'BOS' ? 5 : 3;
+  const extra = [(s.kind || 'BOS') + (isLong ? ' bullish' : ' bearish') + ' 15m · bias struktur 4H ' + (isLong ? 'bullish' : 'bearish'),
+                 'Retest Order Block ' + (s.ob ? s.ob.lo + ' – ' + s.ob.hi : '—')];
+  if (s.fvg) { bonus += clamp((s.fvgAtr || 0) / 1.0, 0, 1) * 4; extra.push('FVG ' + s.fvg.lo + ' – ' + s.fvg.hi + ' (' + s.fvgAtr + '× ATR)'); }
+  bonus += clamp((s.dispAtr || 0) / 1.5, 0, 1) * 3;
+  const score = clamp(Math.round(intel.score + bonus), 0, 100);
   const validity = score >= 75 ? 'STRONG' : score >= 58 ? 'MODERATE' : 'WEAK';
   const positionSize = validity === 'STRONG' ? '1-2% (Standard)' : validity === 'MODERATE' ? '0.5-1% (Conservative)' : '0.25-0.5% (Minimal)';
-  return {
-    score, validity, positionSize,
-    holdDuration: 'Sampai TP3 / SL (staged exit)',
-    management: 'Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. SL di luar Order Block; batal bila close menembus OB.',
-    mtf: { D: tD, W: tw, '4H': t4, '1H': t1 },
-    rsi: rsi15 != null ? +(+rsi15).toFixed(1) : null,
-    macd: macd15 ? macd15.state : null,
-    ma200: ma200State || null,
-    structure: isLong ? 'BULLISH' : 'BEARISH',
-    reasons
-  };
+  return { ...intel, score, validity, positionSize, reasons: extra.concat(intel.reasons) };
 }
 
 /* Pivot swing (fractal sederhana): high/low lokal dgn window w di kiri-kanan */
@@ -1575,7 +1511,7 @@ async function main() {
     const small = await provider.klines(sym, cfg.smallTF, 300);
     await sleep(reqDelay);
     const sig = eligible('konsepku', sym, cooldownMs) ? detectSignalIndicator(small, big, strat) : null;
-    const sigS = (smcCfg && eligible('smc', sym, smcCooldownMs)) ? detectSignalSMC(small, big, smcCfg) : null;
+    const sigS = (smcCfg && eligible('smc', sym, smcCooldownMs)) ? detectSignalSMC(small, big, smcCfg, strat) : null;
     if (!sig && !sigS) return [];
 
     // ada kandidat → ambil 1h + 1d untuk MTF intel (tampilan popup)
@@ -1693,7 +1629,7 @@ module.exports = {
   TF_MS, sma, ema, atrAt, roundPx, pnlPctAt, strategyLabel, rsi, macdState, trendOf, buildIntel,
   swingPivots, structureTargets,
   rsiSeries, stochRsiKD, macdDifHist, detectSignalIndicator, buildIntelIndicator,
-  engineOf, smcStructure, detectSignalSMC, buildIntelSMC,
+  engineOf, smcStructure, smcFindOB, detectSignalSMC, buildIntelSMC,
   filterTopN, computeBias, detectSignal, advancePosition, normalizePortions, computeStats, buildHistoryEntry,
   PROVIDERS
 };
