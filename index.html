@@ -703,6 +703,20 @@ html{ scroll-behavior:smooth; }
   font-size:13px; padding:6px 8px; border-radius:6px; line-height:1;
 }
 .pos-search-clear:hover{ color:var(--text); background:var(--card2); }
+/* Tab status All / Running / Closed (Real-time P&L Stream) */
+.pos-seg{
+  display:inline-flex; gap:4px; padding:5px; margin-bottom:10px; max-width:100%;
+  background:var(--card2); border:1px solid var(--border); border-radius:999px; overflow-x:auto;
+}
+.pos-seg-btn{
+  display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  background:transparent; border:none; color:var(--muted2); cursor:pointer;
+  font-family:var(--mono); font-size:13px; font-weight:700;
+  padding:9px 18px; border-radius:999px; transition:all .14s ease;
+}
+.pos-seg-btn:hover{ color:var(--text); }
+.pos-seg-btn.active{ background:var(--bg); color:var(--text); }
+.pos-seg-dot{ width:9px; height:9px; border-radius:50%; background:var(--accent); display:inline-block; }
 /* Filter TP1/TP2/TP3 + tanggal signal masuk (Real-time P&L Stream) */
 .pos-filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
 .pos-chip{
@@ -1841,6 +1855,11 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
               placeholder="🔍 Cari koin di posisi terbuka… (mis. BTC, PEPE)"
               oninput="onOpenSearch(this.value)" class="pos-search-input">
             <button type="button" class="pos-search-clear" id="lv-open-search-clear" onclick="clearOpenSearch()" title="Hapus" style="display:none">✕</button>
+          </div>
+          <div class="pos-seg">
+            <button type="button" class="pos-seg-btn active" data-s="all" onclick="setOpenStatus('all')"><span id="lv-seg-all">All (0)</span></button>
+            <button type="button" class="pos-seg-btn" data-s="running" onclick="setOpenStatus('running')"><span class="pos-seg-dot"></span><span id="lv-seg-running">Running (0)</span></button>
+            <button type="button" class="pos-seg-btn" data-s="closed" onclick="setOpenStatus('closed')"><span id="lv-seg-closed">Closed (0)</span></button>
           </div>
           <div class="pos-filter-row">
             <button type="button" class="pos-chip" id="lv-f-TP1" onclick="toggleTpFilter('TP1')" title="Posisi yang sudah kena TP1">TP1</button>
@@ -3616,6 +3635,8 @@ let lastWSMessageAt = null; // ts pesan WS terakhir
 let openSearchQuery = ''; // filter pencarian koin di Real-time P&L Stream (uppercase)
 let openTpFilter = new Set(); // filter TP aktif ('TP1','TP2','TP3'): posisi harus sudah kena SEMUA yang dipilih
 let openDateFilter = '';      // filter tanggal signal masuk (YYYY-MM-DD, zona waktu lokal)
+let openStatusFilter = 'all'; // tab status: 'all' | 'running' | 'closed'
+const CLOSED_CARD_MAX = 100;  // batas kartu closed yang dirender sekaligus
 let liveOpen = [];      // referensi posisi terbuka aktif (untuk popup)
 let liveHistory = [];   // referensi history (untuk popup)
 let liveEvents = [];
@@ -4531,6 +4552,65 @@ function clearOpenSearch() {
   renderOpenCards();
 }
 
+/* Tab status: All / Running / Closed (Real-time P&L Stream) */
+function setOpenStatus(s) {
+  openStatusFilter = s;
+  document.querySelectorAll('.pos-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.s === s));
+  renderOpenCards();
+}
+/* Trade closed untuk stream: default = ditutup dalam 24 jam terakhir;
+   bila filter tanggal aktif = semua trade yang signal-nya masuk di tanggal itu. */
+function closedForStream(q) {
+  const cut = Date.now() - 24 * 3600e3;
+  return (liveHistory || []).filter(t => {
+    if (openDateFilter) { if (localDateKey(t.openTime) !== openDateFilter) return false; }
+    else if (!(new Date(t.exitTime).getTime() >= cut)) return false;
+    if (q && !(t.pair || '').toUpperCase().includes(q)) return false;
+    if (openTpFilter.size) { const h = t.tpHits || []; if (![...openTpFilter].every(l => h.includes(l))) return false; }
+    return true;
+  }).sort((a, b) => new Date(b.exitTime).getTime() - new Date(a.exitTime).getTime());
+}
+function renderClosedCard(t) {
+  const hh = new Set(t.tpHits || []);
+  const dirLow = t.dir === 'BUY' ? 'long' : 'short';
+  const pn = t.pnl_pct || 0;
+  const cls = pn >= 0 ? 'c-green' : 'c-red';
+  const sign = t.dir === 'BUY' ? 1 : -1;
+  const pctTo = price => ((price - t.entry) / t.entry * 100 * sign).toFixed(1);
+  const box = (lvl, price) => {
+    const hit = hh.has(lvl);
+    const pct = pctTo(price);
+    return `<div class="tp-box ${hit ? 'hit tp' : 'pending tp'}">
+      <div class="tp-box-lbl">${hit ? '✅' : '⌛'} ${lvl}</div>
+      <div class="tp-box-price">${fmtN(price)}</div>
+      <div class="tp-box-pct">${+pct >= 0 ? '+' : ''}${pct}%</div>
+    </div>`;
+  };
+  const sl = t.slInit != null ? t.slInit : t.sl;
+  const slHit = t.closedBy === 'SL';
+  return `<div class="pos-card ${dirLow}" style="opacity:.92" onclick="openStratModalFromHistory('${t.id}')">
+    <div class="pos-card-top">
+      <div>
+        <div class="pos-pair">${t.pair} <span class="pill ${t.dir === 'BUY' ? 'pill-buy' : 'pill-sell'}" style="margin-left:4px;font-size:9px">${dirLabel(t.dir)}</span></div>
+        <div class="pos-strat">${t.strategyShort || t.strategy || ''} <span class="chip ${slHit ? 'bad' : 'ok'}" style="margin:0">CLOSED · ${t.closedBy || ''}</span></div>
+      </div>
+      <div class="pos-float">
+        <div class="pos-float-val ${cls}">${pn >= 0 ? '+' : ''}${pn.toFixed(2)}%</div>
+        <div class="pos-float-sub">P&amp;L · ${closeLabel(t.exitTime)}</div>
+      </div>
+    </div>
+    <div class="pos-meta">
+      <div><div class="pos-meta-k">ENTRY</div><div class="pos-meta-v">${fmtN(t.entry)}</div></div>
+      <div><div class="pos-meta-k">EXIT</div><div class="pos-meta-v">${fmtN(t.exit)}</div></div>
+    </div>
+    <div class="pos-entry-date">📅 Entry: <span>${fmtDateTime(t.openTime)}</span></div>
+    <div class="tp-row">
+      <div class="tp-box sl"><div class="tp-box-lbl">🛡️ SL</div><div class="tp-box-price">${fmtN(sl)}</div><div class="tp-box-pct">${pctTo(sl)}%</div></div>
+      ${box('TP1', t.tp1)}${box('TP2', t.tp2)}${box('TP3', t.tp3)}
+    </div>
+  </div>`;
+}
+
 function toggleTpFilter(lvl) {
   if (openTpFilter.has(lvl)) openTpFilter.delete(lvl); else openTpFilter.add(lvl);
   const b = document.getElementById('lv-f-' + lvl);
@@ -4574,12 +4654,23 @@ function renderOpenCards() {
   // Hitungan: tampilkan "cocok/total" saat ada filter, else total
   setTxt('lv-open-count', filtered ? (order.length + '/' + liveOpen.length) : liveOpen.length);
 
-  if (!liveOpen.length) {
-    cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada posisi terbuka saat ini.</div></div>';
-  } else if (!order.length) {
-    cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada posisi terbuka yang cocok dengan filter.</div></div>';
+  // Tab status All / Running / Closed (hitungan mengikuti filter lain)
+  const closedAll = closedForStream(q);
+  const nRun = order.length, nCls = closedAll.length;
+  setTxt('lv-seg-all', 'All (' + (nRun + nCls) + ')');
+  setTxt('lv-seg-running', 'Running (' + nRun + ')');
+  setTxt('lv-seg-closed', 'Closed (' + nCls + ')');
+  if (openStatusFilter === 'closed') order = [];
+  const closedShow = openStatusFilter === 'running' ? [] : closedAll.slice(0, CLOSED_CARD_MAX);
+  const closedHtml = closedShow.map(renderClosedCard).join('') +
+    (closedAll.length > CLOSED_CARD_MAX && openStatusFilter !== 'running' ? '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Menampilkan ' + CLOSED_CARD_MAX + ' dari ' + closedAll.length + ' trade closed. Persempit dengan filter tanggal / cari koin; daftar lengkap ada di tab History.</div></div>' : '');
+
+  if (!order.length && !closedShow.length) {
+    const msg = (!liveOpen.length && !filtered && openStatusFilter !== 'closed') ? 'Tidak ada posisi terbuka saat ini.' : 'Tidak ada posisi yang cocok dengan filter.';
+    cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">' + msg + '</div></div>';
   } else {
-    cards.innerHTML = order.map(idx => renderPosCard(liveOpen[idx], idx)).join('');
+    // posisi terbuka dirender lebih dulu, closed ditambahkan setelahnya (indeks flash tetap valid)
+    cards.innerHTML = order.map(idx => renderPosCard(liveOpen[idx], idx)).join('') + closedHtml;
     // Flash effect: bandingkan harga sekarang dgn snapshot terakhir (ikut urutan tampilan)
     order.forEach((idx, pos) => {
       const p = liveOpen[idx];
