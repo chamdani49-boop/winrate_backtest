@@ -703,6 +703,27 @@ html{ scroll-behavior:smooth; }
   font-size:13px; padding:6px 8px; border-radius:6px; line-height:1;
 }
 .pos-search-clear:hover{ color:var(--text); background:var(--card2); }
+/* Filter TP1/TP2/TP3 + tanggal signal masuk (Real-time P&L Stream) */
+.pos-filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+.pos-chip{
+  background:var(--surf); border:1px solid var(--border); color:var(--muted2);
+  font-family:var(--mono); font-size:12px; font-weight:700; padding:6px 12px;
+  border-radius:999px; cursor:pointer; transition:all .14s ease;
+}
+.pos-chip:hover{ border-color:var(--border2); color:var(--text); }
+.pos-chip.on{ background:rgba(0,229,160,.12); border-color:var(--accent); color:var(--accent); }
+.pos-date-wrap{ display:flex; align-items:center; gap:6px; margin-left:auto; }
+.pos-date-input{
+  background:var(--surf); border:1px solid var(--border); border-radius:9px;
+  padding:6px 8px; color:var(--text); font-family:var(--mono); font-size:12px;
+  outline:none; color-scheme:dark;
+}
+.pos-date-input:focus{ border-color:var(--accent); }
+.pos-date-clear{
+  background:transparent; border:none; color:var(--muted2); cursor:pointer;
+  font-size:13px; padding:4px 6px; border-radius:6px;
+}
+.pos-date-clear:hover{ color:var(--text); background:var(--card2); }
 .pos-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
 .pos-card{
   background:var(--card); border:1px solid var(--border); border-radius:12px;
@@ -1820,6 +1841,16 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
               placeholder="🔍 Cari koin di posisi terbuka… (mis. BTC, PEPE)"
               oninput="onOpenSearch(this.value)" class="pos-search-input">
             <button type="button" class="pos-search-clear" id="lv-open-search-clear" onclick="clearOpenSearch()" title="Hapus" style="display:none">✕</button>
+          </div>
+          <div class="pos-filter-row">
+            <button type="button" class="pos-chip" id="lv-f-TP1" onclick="toggleTpFilter('TP1')" title="Posisi yang sudah kena TP1">TP1</button>
+            <button type="button" class="pos-chip" id="lv-f-TP2" onclick="toggleTpFilter('TP2')" title="Posisi yang sudah kena TP2">TP2</button>
+            <button type="button" class="pos-chip" id="lv-f-TP3" onclick="toggleTpFilter('TP3')" title="Posisi yang sudah kena TP3">TP3</button>
+            <div class="pos-date-wrap">
+              <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Tgl signal</span>
+              <input id="lv-open-date" type="date" class="pos-date-input" onchange="onOpenDate(this.value)">
+              <button type="button" class="pos-date-clear" id="lv-open-date-clear" onclick="clearOpenDate()" title="Hapus tanggal" style="display:none">✕</button>
+            </div>
           </div>
           <div id="lv-open-cards" class="pos-grid">
             <div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada posisi terbuka saat ini.</div></div>
@@ -3583,6 +3614,8 @@ let liveSrcLabel = '';      // sumber harga yang sedang dipakai (Binance/Bybit/O
 let renderThrottle = null;  // requestAnimationFrame ID untuk throttle render
 let lastWSMessageAt = null; // ts pesan WS terakhir
 let openSearchQuery = ''; // filter pencarian koin di Real-time P&L Stream (uppercase)
+let openTpFilter = new Set(); // filter TP aktif ('TP1','TP2','TP3'): posisi harus sudah kena SEMUA yang dipilih
+let openDateFilter = '';      // filter tanggal signal masuk (YYYY-MM-DD, zona waktu lokal)
 let liveOpen = [];      // referensi posisi terbuka aktif (untuk popup)
 let liveHistory = [];   // referensi history (untuk popup)
 let liveEvents = [];
@@ -4498,6 +4531,30 @@ function clearOpenSearch() {
   renderOpenCards();
 }
 
+function toggleTpFilter(lvl) {
+  if (openTpFilter.has(lvl)) openTpFilter.delete(lvl); else openTpFilter.add(lvl);
+  const b = document.getElementById('lv-f-' + lvl);
+  if (b) b.classList.toggle('on', openTpFilter.has(lvl));
+  renderOpenCards();
+}
+function onOpenDate(v) {
+  openDateFilter = v || '';
+  const clr = document.getElementById('lv-open-date-clear');
+  if (clr) clr.style.display = openDateFilter ? '' : 'none';
+  renderOpenCards();
+}
+function clearOpenDate() {
+  const inp = document.getElementById('lv-open-date');
+  if (inp) inp.value = '';
+  onOpenDate('');
+}
+/* tanggal lokal (YYYY-MM-DD) dari openTime ISO */
+function localDateKey(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 const _lastRenderPrice = {}; // pair -> price (snapshot terakhir untuk flash effect)
 function renderOpenCards() {
   const cards = document.getElementById('lv-open-cards');
@@ -4511,13 +4568,16 @@ function renderOpenCards() {
     return tb - ta;
   });
   if (q) order = order.filter(i => (liveOpen[i].pair || '').toUpperCase().includes(q));
-  // Hitungan: tampilkan "cocok/total" saat ada query, else total
-  setTxt('lv-open-count', q ? (order.length + '/' + liveOpen.length) : liveOpen.length);
+  if (openTpFilter.size) order = order.filter(i => { const h = liveOpen[i].tpHits || []; return [...openTpFilter].every(l => h.includes(l)); });
+  if (openDateFilter) order = order.filter(i => localDateKey(liveOpen[i].openTime) === openDateFilter);
+  const filtered = !!(q || openTpFilter.size || openDateFilter);
+  // Hitungan: tampilkan "cocok/total" saat ada filter, else total
+  setTxt('lv-open-count', filtered ? (order.length + '/' + liveOpen.length) : liveOpen.length);
 
   if (!liveOpen.length) {
     cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada posisi terbuka saat ini.</div></div>';
   } else if (!order.length) {
-    cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada koin cocok "' + q + '" di posisi terbuka.</div></div>';
+    cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Tidak ada posisi terbuka yang cocok dengan filter.</div></div>';
   } else {
     cards.innerHTML = order.map(idx => renderPosCard(liveOpen[idx], idx)).join('');
     // Flash effect: bandingkan harga sekarang dgn snapshot terakhir (ikut urutan tampilan)
