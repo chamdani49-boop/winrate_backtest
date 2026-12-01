@@ -707,10 +707,17 @@ function detectSignalSMC(small, big, cfg) {
       if (hi - lo >= fvgMin && hi > lo && (!fvg || hi - lo > fvg.hi - fvg.lo)) fvg = { lo, hi };
     }
     if (!fvg && requireFvg) continue;
+    // Displacement: candle yang menembus struktur harus punya body cukup besar (x ATR),
+    // agar OB berasal dari gerakan institusional, bukan break kecil/noise.
+    const brkC = closed[e.k];
+    if (Math.abs(brkC.c - brkC.o) / atr < (cfg.minDispAtr || 0)) continue;
 
     // 5) POI & retest pertama
-    const top = bull ? Math.max(ob.h, fvg ? fvg.hi : ob.h) : ob.h;
-    const bot = bull ? ob.l : Math.min(ob.l, fvg ? fvg.lo : ob.l);
+    // poiMode 'ob' (default): zona entry = Order Block itu sendiri (sinyal mengikuti OB).
+    // poiMode 'ob_fvg': zona diperluas sampai FVG (retest FVG ikut memicu).
+    const withFvg = cfg.poiMode === 'ob_fvg' && fvg;
+    const top = bull ? (withFvg ? Math.max(ob.h, fvg.hi) : ob.h) : ob.h;
+    const bot = bull ? ob.l : (withFvg ? Math.min(ob.l, fvg.lo) : ob.l);
     let dead = false;
     for (let m = e.k + 1; m < i; m++) {
       const c = closed[m];
