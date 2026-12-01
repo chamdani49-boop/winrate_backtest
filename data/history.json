@@ -851360,5 +851360,76 @@
         "stochD": 66
       }
     }
+  },
+  {
+    "id": "币安人生USDT-1796034599999",
+    "engine": "konsepku",
+    "pair": "币安人生USDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.457,
+    "slInit": 0.444543,
+    "tp1": 0.469457,
+    "tp2": 0.477156,
+    "tp3": 0.489613,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-11-30T10:30:00.000Z",
+    "exitTime": "2026-12-01T11:10:58.175Z",
+    "exit": 0.457,
+    "bars": 98,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.363,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 79,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "RANGE",
+        "1H": "UPTREND"
+      },
+      "rsi": 78.9,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 79 > 50",
+        "StochRSI K 78 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 53)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 78.9,
+      "stochK": 77.8,
+      "stochD": 73.1,
+      "stochFrom": 68.3,
+      "macdDif": 0.00372893,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 53,
+        "macdDif": -0.00272388,
+        "stochK": 64,
+        "stochD": 53.8
+      }
+    }
   }
 ]
