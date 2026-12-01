@@ -854687,5 +854687,77 @@
         "stochD": 68.2
       }
     }
+  },
+  {
+    "id": "BANANAUSDT-1796129999999",
+    "engine": "konsepku",
+    "pair": "BANANAUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 2.672,
+    "slInit": 2.586,
+    "tp1": 2.758,
+    "tp2": 2.81115,
+    "tp3": 2.89715,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-01T13:00:00.000Z",
+    "exitTime": "2026-12-01T17:19:42.995Z",
+    "exit": 2.758,
+    "bars": 17,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 3.716,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 88,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 76.7,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 77 > 50",
+        "StochRSI K 79 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 64)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 76.7,
+      "stochK": 79,
+      "stochD": 75.5,
+      "stochFrom": 68.2,
+      "macdDif": 0.0206246,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 63.8,
+        "macdDif": 0.03011998,
+        "stochK": 89.7,
+        "stochD": 82.1
+      }
+    }
   }
 ]
