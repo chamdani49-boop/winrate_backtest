@@ -1611,6 +1611,16 @@ async function main() {
   writeJSON(path.join(DATA_DIR, 'history.json'), history);
   writeJSON(path.join(DATA_DIR, 'state.json'), { updatedAt: stats.updatedAt, provider: provider.name, open });
   writeJSON(path.join(DATA_DIR, 'stats.json'), stats);
+  // Statistik TERPISAH per engine (dipakai tab Performa/History/Akun sesuai tab Konsepku/SMC).
+  // updatedAt disamakan dgn stats.json agar dashboard tak mengunduh ulang history.json saat ganti tab.
+  for (const en of ['konsepku', 'smc']) {
+    const es = computeStats(history.filter(t => engineOf(t) === en), open.filter(p => engineOf(p) === en), watchlist,
+      { provider: provider.name, bigTF: cfg.bigTF, smallTF: cfg.smallTF });
+    es.updatedAt = stats.updatedAt;
+    es.engine = en;
+    es.byEngine = stats.byEngine;
+    writeJSON(path.join(DATA_DIR, `stats-${en}.json`), es);
+  }
 
   // Harga live (snapshot ticker 24h yang sudah di-fetch scanner; tanpa API call baru).
   // Kunci = simbol LENGKAP (mis. BTCUSDT) agar cocok langsung dgn p.pair di index.html.

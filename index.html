@@ -1827,6 +1827,13 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
         </div>
 
         <!-- ============ TAB NAVIGATION ============ -->
+        <!-- ============ PILIH ENGINE SINYAL ============ -->
+        <div class="eng-tabs">
+          <button type="button" class="eng-btn" data-e="konsepku" onclick="setLiveEngine('konsepku')">🧠 Konsepku <span class="eng-cnt" id="eng-cnt-konsepku">0</span></button>
+          <button type="button" class="eng-btn" data-e="smc" onclick="setLiveEngine('smc')">🏦 Smart Money Concept <span class="eng-cnt" id="eng-cnt-smc">0</span></button>
+        </div>
+        <div id="eng-info" style="font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin:6px 0 10px"></div>
+
         <div class="live-tabs" id="live-tabs">
           <button class="live-tab-btn active" onclick="setLiveTab('live')" data-tab="live">🚀 Live</button>
           <button class="live-tab-btn" onclick="setLiveTab('perf')" data-tab="perf">📊 Performa</button>
@@ -1836,13 +1843,6 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
 
         <!-- ============ TAB: LIVE ============ -->
         <div class="live-tab-pane active" id="live-pane-live">
-
-        <!-- ============ PILIH ENGINE SINYAL ============ -->
-        <div class="eng-tabs mt12">
-          <button type="button" class="eng-btn" data-e="konsepku" onclick="setLiveEngine('konsepku')">🧠 Konsepku <span class="eng-cnt" id="eng-cnt-konsepku">0</span></button>
-          <button type="button" class="eng-btn" data-e="smc" onclick="setLiveEngine('smc')">🏦 Smart Money Concept <span class="eng-cnt" id="eng-cnt-smc">0</span></button>
-        </div>
-        <div id="eng-info" style="font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin-top:6px"></div>
 
         <!-- ============ LIVE SIGNAL TERMINAL ============ -->
         <div class="card mt12">
@@ -3699,7 +3699,7 @@ function setLiveTab(name, silent) {
   // isi tabel histori bulanan saat buka tab History
   if (name === 'history') renderMonthlyTable(lastStats);
   // re-draw grafik modal saat buka tab Akun (canvas perlu lebar visible)
-  if (name === 'acc' && liveHistory) renderCapitalSim(lastStats || window.__lastStats || {}, liveHistory);
+  if (name === 'acc' && liveHistory) renderCapitalSim(lastStats || window.__lastStats || {}, histE());
   // Saat user klik tab (bukan restore diam-diam): bawa konten tab ke bawah bar
   // tab yg sticky, biar isi tab langsung terlihat — tidak balik ke hero Live.
   if (!silent) scrollToLiveTabs();
@@ -3921,7 +3921,7 @@ function scheduleRender() {
     const t = Date.now();
     if (t - _heavyAt >= 1000) {
       _heavyAt = t;
-      renderCapitalSim(lastStats, liveHistory);
+      renderCapitalSim(lastStats, histE());
       renderTpDistribution(lastStats);
     }
   });
@@ -3932,7 +3932,9 @@ async function loadLiveData(manual) {
   try {
     const nc = { cache: 'no-store' };
     const [stats, state, events] = await Promise.all([
-      fetch('data/stats.json'   + bust, nc).then(r => r.ok ? r.json() : null).catch(() => null),
+      // statistik TERPISAH per engine (stats-konsepku.json / stats-smc.json); fallback ke stats.json (gabungan) hanya utk Konsepku
+      fetch('data/stats-' + liveEngine + '.json' + bust, nc).then(r => r.ok ? r.json() : null).catch(() => null)
+        .then(s => s || (liveEngine === 'konsepku' ? fetch('data/stats.json' + bust, nc).then(r => r.ok ? r.json() : null).catch(() => null) : null)),
       fetch('data/state.json'   + bust, nc).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('data/events.json'  + bust, nc).then(r => r.ok ? r.json() : []).catch(() => [])
     ]);
@@ -3959,7 +3961,7 @@ async function loadLiveData(manual) {
     if (liveWS) maybeResubscribe();
     lastStats = stats; lastState = state;
     handleNewEvents(Array.isArray(events) ? events : []);
-    renderLive(stats, state, liveHistory);
+    renderLive(stats, state, histE());
     renderBell();
     if (manual) notify('🔄 Data live diperbarui');
   } catch (e) {
@@ -4150,7 +4152,7 @@ async function _pollLivePrices() {
   if (lastStats) {
     renderOpenCards();
     renderLiveTerminal(lastStats);
-    renderCapitalSim(lastStats, liveHistory);
+    renderCapitalSim(lastStats, histE());
     renderTpDistribution(lastStats);
   }
 }
@@ -4368,13 +4370,13 @@ let chPage = 1;
 const CH_PAGE_SIZE = 50;
 function chPagePrev() { if (chPage > 1) { chPage--; renderClosedHistory(); } }
 function chPageNext() {
-  const tot = Math.max(1, Math.ceil((liveHistory ? liveHistory.length : 0) / CH_PAGE_SIZE));
+  const tot = Math.max(1, Math.ceil(histE().length / CH_PAGE_SIZE));
   if (chPage < tot) { chPage++; renderClosedHistory(); }
 }
 function renderClosedHistory() {
   const tbody = document.getElementById('hist-closed-body');
   if (!tbody) return;
-  const items = (liveHistory || []).slice().sort((a, b) => new Date(b.exitTime).getTime() - new Date(a.exitTime).getTime());
+  const items = histE().slice().sort((a, b) => new Date(b.exitTime).getTime() - new Date(a.exitTime).getTime());
   setTxt('hist-closed-count', items.length + ' trade');
   const totalPages = Math.max(1, Math.ceil(items.length / CH_PAGE_SIZE));
   if (chPage > totalPages) chPage = totalPages;
@@ -4443,7 +4445,7 @@ function renderRecentSignals() {
   if (!tbody) return;
 
   // Gabungkan open + history sesuai filter
-  const openItems = liveOpen.map(p => ({
+  const openItems = openE().map(p => ({
     isOpen: true,
     id: p.id,
     pair: p.pair, dir: p.dir, intel: p.intel, score: p.intel ? p.intel.score : null,
@@ -4452,7 +4454,7 @@ function renderRecentSignals() {
     openTime: p.openTime, virtualClosed: p.virtualClosed,
     _orig: p
   }));
-  const closedItems = liveHistory.map(t => ({
+  const closedItems = histE().map(t => ({
     isOpen: false,
     id: t.id, pair: t.pair, dir: t.dir, intel: t.intel, score: t.intel ? t.intel.score : null,
     entry: t.entry, sl: t.slInit, slInit: t.slInit, exit: t.exit,
@@ -4573,6 +4575,15 @@ function clearOpenSearch() {
 
 /* Engine sinyal: 'konsepku' (rumus lama / FIB) atau 'smc' (Smart Money Concept).
    Data lama tanpa field engine otomatis dianggap 'konsepku'. */
+/* Riwayat / posisi terbuka milik engine aktif (di-cache agar tak difilter ulang tiap render) */
+let _heCache = { h: null, e: null, v: [] };
+function histE() {
+  if (_heCache.h !== liveHistory || _heCache.e !== liveEngine) {
+    _heCache = { h: liveHistory, e: liveEngine, v: (liveHistory || []).filter(t => engineOf(t) === liveEngine) };
+  }
+  return _heCache.v;
+}
+function openE() { return (liveOpen || []).filter(p => engineOf(p) === liveEngine); }
 function engineOf(x) {
   if (x && x.engine) return x.engine;
   return (x && /^SMC/.test(x.strategy || '')) ? 'smc' : 'konsepku';
@@ -4580,6 +4591,10 @@ function engineOf(x) {
 function setLiveEngine(e) {
   liveEngine = e;
   try { localStorage.setItem('liveEngine', e); } catch (_) {}
+  _bumpEngineUI();
+  loadLiveData(false);          // muat statistik engine terpilih -> semua tab (Live/Performa/History/Akun) ikut berubah
+}
+function _bumpEngineUI() {
   renderEngineTabs(lastStats);
   renderLiveTerminal(lastStats);
   renderOpenCards();
@@ -5203,7 +5218,7 @@ function _capRender(hoverT) {
 function _acctDailyMap() {
   const initial = window.__lastCapInit != null ? window.__lastCapInit : getInitialCapital();
   const N = MAX_SLOTS;
-  const sorted = (liveHistory || []).filter(t => /^\d{4}-\d{2}-\d{2}/.test(t.exitTime || '')).slice().sort((a, b) => new Date(a.exitTime) - new Date(b.exitTime));
+  const sorted = histE().filter(t => /^\d{4}-\d{2}-\d{2}/.test(t.exitTime || '')).slice().sort((a, b) => new Date(a.exitTime) - new Date(b.exitTime));
   let bal = initial;
   const map = {};
   sorted.forEach(t => {
@@ -5223,7 +5238,7 @@ function renderWinratePie() {
   _calInit();  // pastikan calYear/calMonth terisi (default = bulan trade terbaru)
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   const prefix = calYear + '-' + String(calMonth + 1).padStart(2, '0');  // "YYYY-MM"
-  const h = (liveHistory || []).filter(t => (t.exitTime || '').slice(0, 7) === prefix);
+  const h = histE().filter(t => (t.exitTime || '').slice(0, 7) === prefix);
   const total = h.length;
   const wins = h.filter(t => (t.pnl_pct || 0) >= 0).length;
   const losses = total - wins;
@@ -5245,7 +5260,7 @@ function renderWinratePie() {
 let calYear = null, calMonth = null;   // month: 0-11
 function _calDayMap() {
   const map = {};
-  (liveHistory || []).forEach(t => {
+  histE().forEach(t => {
     const d = (t.exitTime || '').slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
     const o = map[d] || (map[d] = { pnl: 0, trades: 0 });
@@ -5256,7 +5271,7 @@ function _calDayMap() {
 function _calInit() {
   if (calYear != null) return;
   let latest = null;
-  (liveHistory || []).forEach(t => { const ms = new Date(t.exitTime).getTime(); if (isFinite(ms) && (latest == null || ms > latest)) latest = ms; });
+  histE().forEach(t => { const ms = new Date(t.exitTime).getTime(); if (isFinite(ms) && (latest == null || ms > latest)) latest = ms; });
   const d = latest != null ? new Date(latest) : new Date();
   calYear = d.getFullYear(); calMonth = d.getMonth();
 }
@@ -5316,7 +5331,7 @@ function onCapitalChange() {
   const v = parseFloat(document.getElementById('lv-cap-input').value);
   if (v && v > 0) localStorage.setItem(CAP_KEY, String(v));
   // re-render dgn data live yang ada
-  if (liveHistory) renderCapitalSim(window.__lastStats || {}, liveHistory);
+  if (liveHistory) renderCapitalSim(window.__lastStats || {}, histE());
 }
 
 /* simulasi equal-weight compounding:
@@ -5384,7 +5399,7 @@ function renderCapitalSim(stats, history) {
   setTxt('lv-cap-init', fmtUsd(initial));
   setTxt('lv-cap-alloc', fmtUsd(initial / N) + ' / slot (' + N + ' posisi)');
 
-  const sim = simulateCapital(initial, N, history, liveOpen);
+  const sim = simulateCapital(initial, N, history, openE());
   const modalNet = sim.modalNow - initial;
   const modalPct = initial > 0 ? (modalNet / initial * 100) : 0;
   const cls = modalNet >= 0 ? 'c-green' : 'c-red';
