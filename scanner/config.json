@@ -14,6 +14,23 @@
     "USDCUSDT", "FDUSDUSDT", "TUSDUSDT", "BUSDUSDT", "EURUSDT", "GBPUSDT", "USDPUSDT", "DAIUSDT", "AEURUSDT", "EURIUSDT"
   ],
   "_comment_excludeSymbols": "Stablecoin + token saham/ETF '*B-USDT' (diambil dari watchlist data/stats.json). Koin asli berakhiran B sengaja TIDAK dikecualikan: BNB, ARB, ANT, SHIB, TRB, YB.",
+  "smc": {
+    "_comment": "Engine ke-2 'Smart Money Concept' (engine lama = 'konsepku'). Bias = struktur 4H (BOS/CHoCH); entry = retest pertama Order Block + FVG setelah BOS/CHoCH 15m. Exit staged memakai strategy.tpPortions/trailing/maxHoldBars yang sama. enabled=false mematikan engine ini.",
+    "enabled": true,
+    "direction": "both",
+    "swingW15": 3,
+    "swingW4h": 2,
+    "maxAgeBars": 12,
+    "obLookback": 15,
+    "requireFvg": true,
+    "fvgMinAtr": 0.1,
+    "slBufferAtr": 0.25,
+    "slMinPct": 0.3,
+    "slMaxAtrMult": 5,
+    "slMaxPct": 6,
+    "tpR": [1.5, 2.5, 4],
+    "cooldownBars": 8
+  },
   "strategy": {
     "_comment_entryRule": "PEMICU di smallTF (15m, candle CLOSE), ACUAN arah di bigTF (4H, candle close). LONG bila: (acuan 4H bullish: RSI>rsiMid + MACD DIF>DEA + StochRSI %K>=%D) DAN pemicu 15m pada candle yang SUDAH CLOSE: RSI>rsiMid(50) + MACD DIF>DEA + StochRSI cross ke atas %D (dari zona ekstrem karena stochFreshCross=true). SHORT kebalikannya. Entry mulai candle 15m berikutnya (open). SL di swing terdekat (fibLookback), TP1/2/3 = ekstensi Fibonacci tpFib x risiko.",
     "rsiPeriod": 14,

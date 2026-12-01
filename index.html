@@ -703,6 +703,17 @@ html{ scroll-behavior:smooth; }
   font-size:13px; padding:6px 8px; border-radius:6px; line-height:1;
 }
 .pos-search-clear:hover{ color:var(--text); background:var(--card2); }
+/* Pilih engine sinyal: Konsepku / Smart Money Concept */
+.eng-tabs{ display:flex; gap:6px; padding:5px; background:var(--card2); border:1px solid var(--border); border-radius:14px; }
+.eng-btn{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  background:transparent; border:none; color:var(--muted2); cursor:pointer;
+  font-family:var(--mono); font-size:13px; font-weight:700; padding:11px 10px; border-radius:10px;
+  transition:all .14s ease;
+}
+.eng-btn:hover{ color:var(--text); }
+.eng-btn.active{ background:var(--bg); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.eng-cnt{ font-size:11px; padding:1px 7px; border-radius:999px; background:rgba(255,255,255,.07); color:var(--text); }
 /* Tab status All / Running / Closed (Real-time P&L Stream) */
 .pos-seg{
   display:inline-flex; gap:4px; padding:5px; margin-bottom:10px; max-width:100%;
@@ -1825,6 +1836,13 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
 
         <!-- ============ TAB: LIVE ============ -->
         <div class="live-tab-pane active" id="live-pane-live">
+
+        <!-- ============ PILIH ENGINE SINYAL ============ -->
+        <div class="eng-tabs mt12">
+          <button type="button" class="eng-btn" data-e="konsepku" onclick="setLiveEngine('konsepku')">🧠 Konsepku <span class="eng-cnt" id="eng-cnt-konsepku">0</span></button>
+          <button type="button" class="eng-btn" data-e="smc" onclick="setLiveEngine('smc')">🏦 Smart Money Concept <span class="eng-cnt" id="eng-cnt-smc">0</span></button>
+        </div>
+        <div id="eng-info" style="font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;margin-top:6px"></div>
 
         <!-- ============ LIVE SIGNAL TERMINAL ============ -->
         <div class="card mt12">
@@ -3636,6 +3654,7 @@ let openSearchQuery = ''; // filter pencarian koin di Real-time P&L Stream (uppe
 let openTpFilter = new Set(); // filter TP aktif ('TP1','TP2','TP3'): posisi harus sudah kena SEMUA yang dipilih
 let openDateFilter = '';      // filter tanggal signal masuk (YYYY-MM-DD, zona waktu lokal)
 let openStatusFilter = 'all'; // tab status: 'all' | 'running' | 'closed'
+let liveEngine = (() => { try { return localStorage.getItem('liveEngine') === 'smc' ? 'smc' : 'konsepku'; } catch (_) { return 'konsepku'; } })();
 const CLOSED_CARD_MAX = 100;  // batas kartu closed yang dirender sekaligus
 let liveOpen = [];      // referensi posisi terbuka aktif (untuk popup)
 let liveHistory = [];   // referensi history (untuk popup)
@@ -4552,6 +4571,32 @@ function clearOpenSearch() {
   renderOpenCards();
 }
 
+/* Engine sinyal: 'konsepku' (rumus lama / FIB) atau 'smc' (Smart Money Concept).
+   Data lama tanpa field engine otomatis dianggap 'konsepku'. */
+function engineOf(x) {
+  if (x && x.engine) return x.engine;
+  return (x && /^SMC/.test(x.strategy || '')) ? 'smc' : 'konsepku';
+}
+function setLiveEngine(e) {
+  liveEngine = e;
+  try { localStorage.setItem('liveEngine', e); } catch (_) {}
+  renderEngineTabs(lastStats);
+  renderLiveTerminal(lastStats);
+  renderOpenCards();
+}
+function renderEngineTabs(stats) {
+  const cnt = { konsepku: 0, smc: 0 };
+  liveOpen.forEach(p => { cnt[engineOf(p)] = (cnt[engineOf(p)] || 0) + 1; });
+  setTxt('eng-cnt-konsepku', cnt.konsepku);
+  setTxt('eng-cnt-smc', cnt.smc);
+  document.querySelectorAll('.eng-btn').forEach(b => b.classList.toggle('active', b.dataset.e === liveEngine));
+  const be = stats && stats.byEngine && stats.byEngine[liveEngine];
+  const name = liveEngine === 'smc' ? 'Smart Money Concept' : 'Konsepku';
+  setTxt('eng-info', be
+    ? `${name} · 30 hari: ${be.trades} trade · winrate ${be.winrate}% · net ${be.net >= 0 ? '+' : ''}${be.net}% · PF ${be.profitFactor}`
+    : `${name} · statistik 30 hari menunggu run scanner berikutnya`);
+}
+
 /* Tab status: All / Running / Closed (Real-time P&L Stream) */
 function setOpenStatus(s) {
   openStatusFilter = s;
@@ -4563,6 +4608,7 @@ function setOpenStatus(s) {
 function closedForStream(q) {
   const cut = Date.now() - 24 * 3600e3;
   return (liveHistory || []).filter(t => {
+    if (engineOf(t) !== liveEngine) return false;
     if (openDateFilter) { if (localDateKey(t.openTime) !== openDateFilter) return false; }
     else if (!(new Date(t.exitTime).getTime() >= cut)) return false;
     if (q && !(t.pair || '').toUpperCase().includes(q)) return false;
@@ -4647,12 +4693,14 @@ function renderOpenCards() {
     const tb = new Date(liveOpen[b].openTime).getTime() || 0;
     return tb - ta;
   });
+  order = order.filter(i => engineOf(liveOpen[i]) === liveEngine);   // engine aktif (Konsepku / SMC)
+  const engTotal = order.length;
   if (q) order = order.filter(i => (liveOpen[i].pair || '').toUpperCase().includes(q));
   if (openTpFilter.size) order = order.filter(i => { const h = liveOpen[i].tpHits || []; return [...openTpFilter].every(l => h.includes(l)); });
   if (openDateFilter) order = order.filter(i => localDateKey(liveOpen[i].openTime) === openDateFilter);
   const filtered = !!(q || openTpFilter.size || openDateFilter);
   // Hitungan: tampilkan "cocok/total" saat ada filter, else total
-  setTxt('lv-open-count', filtered ? (order.length + '/' + liveOpen.length) : liveOpen.length);
+  setTxt('lv-open-count', filtered ? (order.length + '/' + engTotal) : engTotal);
 
   // Tab status All / Running / Closed (hitungan mengikuti filter lain)
   const closedAll = closedForStream(q);
@@ -4666,7 +4714,7 @@ function renderOpenCards() {
     (closedAll.length > CLOSED_CARD_MAX && openStatusFilter !== 'running' ? '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">Menampilkan ' + CLOSED_CARD_MAX + ' dari ' + closedAll.length + ' trade closed. Persempit dengan filter tanggal / cari koin; daftar lengkap ada di tab History.</div></div>' : '');
 
   if (!order.length && !closedShow.length) {
-    const msg = (!liveOpen.length && !filtered && openStatusFilter !== 'closed') ? 'Tidak ada posisi terbuka saat ini.' : 'Tidak ada posisi yang cocok dengan filter.';
+    const msg = (!engTotal && !filtered && openStatusFilter !== 'closed') ? 'Tidak ada posisi terbuka saat ini.' : 'Tidak ada posisi yang cocok dengan filter.';
     cards.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-txt">' + msg + '</div></div>';
   } else {
     // posisi terbuka dirender lebih dulu, closed ditambahkan setelahnya (indeks flash tetap valid)
@@ -4696,7 +4744,7 @@ function renderOpenCards() {
   }
   // total floating
   let totalFloat = 0;
-  liveOpen.forEach(p => {
+  liveOpen.filter(p => engineOf(p) === liveEngine).forEach(p => {
     const last = p.lastPrice != null ? p.lastPrice : p.entry;
     const dirSign = p.dir === 'BUY' ? 1 : -1;
     const realized = +(p.realizedPct || 0);
@@ -4709,7 +4757,7 @@ function renderOpenCards() {
 function renderLiveTerminal(stats) {
   // recompute dari liveOpen pakai lastPrice terbaru
   let profit = 0, loss = 0;
-  liveOpen.forEach(p => {
+  liveOpen.filter(p => engineOf(p) === liveEngine).forEach(p => {
     const last = p.lastPrice != null ? p.lastPrice : p.entry;
     const dirSign = p.dir === 'BUY' ? 1 : -1;
     const realized = +(p.realizedPct || 0);
@@ -4717,6 +4765,7 @@ function renderLiveTerminal(stats) {
     const float = realized + ((last - p.entry) / p.entry * 100) * dirSign * remaining;
     if (float >= 0) profit++; else loss++;
   });
+  renderEngineTabs(stats || lastStats);
   const acc = (profit + loss) ? Math.round(profit / (profit + loss) * 100) : 0;
   setTxt('lt-profit', profit);
   setTxt('lt-loss', loss);
