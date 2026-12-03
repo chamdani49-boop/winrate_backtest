@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:47:24.186Z",
+  "updatedAt": "2026-12-03T09:53:34.595Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -11,7 +11,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 1.0012,
       "slInit": 1.00071,
-      "sl": 1.0012,
+      "sl": 1.00169,
       "tp1": 1.00169,
       "tp2": 1.00199,
       "tp3": 1.00247,
@@ -71,10 +71,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 0.02447063523770872,
-      "remaining": 0.5,
+      "realizedPct": 0.04419696364361778,
+      "remaining": 0.25,
       "bars": 275,
       "lastPrice": 1.0018,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -2218,86 +2219,6 @@
       "status": "OPEN"
     },
     {
-      "id": "SHIBUSDT-1796261399999",
-      "engine": "konsepku",
-      "pair": "SHIBUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.00000361,
-      "slInit": 0.0000036929,
-      "sl": 0.0000035271,
-      "tp1": 0.0000035271,
-      "tp2": 0.0000034759,
-      "tp3": 0.0000033931,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 2.0714e-8,
-      "atrPct": 0.57,
-      "openTime": "2026-12-03T01:30:00.000Z",
-      "openCandleCloseT": 1796261400000,
-      "checkFromCloseT": 1796291099999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 83,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 40.5,
-        "macd": "fading_down",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 41 < 50",
-          "StochRSI K 69 cross↓",
-          "MACD fading_down",
-          "Acuan 4H bearish (RSI 45)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 40.5,
-        "stochK": 69.1,
-        "stochD": 69.1,
-        "stochFrom": 69.1,
-        "macdDif": -1e-8,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 44.9,
-          "macdDif": 0,
-          "stochK": 13.7,
-          "stochD": 15.9
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 2.0768698060941846,
-      "remaining": 0.25,
-      "bars": 33,
-      "lastPrice": 0.00000344,
-      "lastPriceTime": "2026-12-03T09:44:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "JTOUSDT-1796261399999",
       "engine": "konsepku",
       "pair": "JTOUSDT",
@@ -2463,7 +2384,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.923,
       "slInit": 0.943,
-      "sl": 0.923,
+      "sl": 0.903,
       "tp1": 0.903,
       "tp2": 0.89064,
       "tp3": 0.87064,
@@ -2522,10 +2443,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.0834236186348871,
-      "remaining": 0.5,
+      "realizedPct": 1.9599133261105115,
+      "remaining": 0.25,
       "bars": 19,
       "lastPrice": 0.898,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -2714,7 +2636,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.01531,
       "slInit": 0.015976,
-      "sl": 0.015976,
+      "sl": 0.01531,
       "tp1": 0.014644,
       "tp2": 0.014233,
       "tp3": 0.013567,
@@ -2773,9 +2695,11 @@
           "stochD": 3.7
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.1750489875898102,
+      "remaining": 0.5,
       "bars": 10,
       "lastPrice": 0.01488,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -2868,7 +2792,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.005706,
       "slInit": 0.00589295,
-      "sl": 0.00589295,
+      "sl": 0.005706,
       "tp1": 0.00551905,
       "tp2": 0.00540352,
       "tp3": 0.00521657,
@@ -2927,9 +2851,11 @@
           "stochD": 36.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.6381878724150014,
+      "remaining": 0.5,
       "bars": 10,
       "lastPrice": 0.005549,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -3191,7 +3117,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00252,
       "slInit": 0.00262571,
-      "sl": 0.00262571,
+      "sl": 0.00252,
       "tp1": 0.00241429,
       "tp2": 0.00234895,
       "tp3": 0.00224324,
@@ -3250,9 +3176,11 @@
           "stochD": 10.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.0974206349206383,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.00243,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -3655,7 +3583,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.122,
       "slInit": 1.164,
-      "sl": 1.164,
+      "sl": 1.122,
       "tp1": 1.08,
       "tp2": 1.05404,
       "tp3": 1.01204,
@@ -3714,9 +3642,11 @@
           "stochD": 36
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.8716577540106967,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 1.091,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4273,7 +4203,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1163,
       "slInit": 0.120614,
-      "sl": 0.120614,
+      "sl": 0.1163,
       "tp1": 0.111986,
       "tp2": 0.109319,
       "tp3": 0.105005,
@@ -4332,9 +4262,11 @@
           "stochD": 25.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.8546861564918309,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.1132,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4350,7 +4282,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.471,
       "slInit": 1.52671,
-      "sl": 1.52671,
+      "sl": 1.471,
       "tp1": 1.41529,
       "tp2": 1.38085,
       "tp3": 1.32514,
@@ -4409,9 +4341,11 @@
           "stochD": 36.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.8936097892590125,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 1.427,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4583,7 +4517,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1753.82,
       "slInit": 1821.737,
-      "sl": 1821.737,
+      "sl": 1753.82,
       "tp1": 1685.903,
       "tp2": 1643.93,
       "tp3": 1576.013,
@@ -4642,9 +4576,11 @@
           "stochD": 47.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.9362591371976576,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 1709.44,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4737,7 +4673,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.2482,
       "slInit": 0.258629,
-      "sl": 0.258629,
+      "sl": 0.2482,
       "tp1": 0.237771,
       "tp2": 0.231327,
       "tp3": 0.220898,
@@ -4796,9 +4732,11 @@
           "stochD": 24.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.1009266720386774,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.2415,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4814,7 +4752,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.000548,
       "slInit": 0.00057057,
-      "sl": 0.00057057,
+      "sl": 0.000548,
       "tp1": 0.00052543,
       "tp2": 0.00051148,
       "tp3": 0.00048891,
@@ -4873,9 +4811,11 @@
           "stochD": 11
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.0593065693430628,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.000535,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -4968,7 +4908,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.02905,
       "slInit": 0.030344,
-      "sl": 0.030344,
+      "sl": 0.02905,
       "tp1": 0.027756,
       "tp2": 0.026956,
       "tp3": 0.025662,
@@ -5027,9 +4967,11 @@
           "stochD": 30.2
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.2271944922547333,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.02816,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -5122,7 +5064,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.0000561,
       "slInit": 0.0000582143,
-      "sl": 0.0000582143,
+      "sl": 0.0000561,
       "tp1": 0.0000539857,
       "tp2": 0.0000526791,
       "tp3": 0.0000505648,
@@ -5181,9 +5123,11 @@
           "stochD": 33.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.8844028520499119,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.0000551,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -5507,7 +5451,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1580.65,
       "slInit": 1647.399,
-      "sl": 1647.399,
+      "sl": 1580.65,
       "tp1": 1513.901,
       "tp2": 1472.651,
       "tp3": 1405.902,
@@ -5566,9 +5510,11 @@
           "stochD": 47.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.111441495587259,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 1538.83,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -5968,7 +5914,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.47,
       "slInit": 1.51943,
-      "sl": 1.51943,
+      "sl": 1.47,
       "tp1": 1.42057,
       "tp2": 1.39002,
       "tp3": 1.3406,
@@ -6027,9 +5973,11 @@
           "stochD": 14
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.681292517006798,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 1.451,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -6963,7 +6911,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 76.57,
       "slInit": 81.34143,
-      "sl": 81.34143,
+      "sl": 76.57,
       "tp1": 71.79857,
       "tp2": 68.84983,
       "tp3": 64.0784,
@@ -7021,9 +6969,11 @@
           "stochD": 37.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 3.1157307039310407,
+      "remaining": 0.5,
       "bars": 3,
       "lastPrice": 72.88,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -7271,7 +7221,7 @@
       "strategyShort": "SMC-SHORT",
       "entry": 532.92,
       "slInit": 549.60286,
-      "sl": 549.60286,
+      "sl": 532.92,
       "tp1": 516.23714,
       "tp2": 505.92714,
       "tp3": 489.24428,
@@ -7349,9 +7299,11 @@
           "dispAtr": 1
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.5652311791638525,
+      "remaining": 0.5,
       "bars": 2,
       "lastPrice": 520.36,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -7523,7 +7475,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 532.92,
       "slInit": 549.60286,
-      "sl": 549.60286,
+      "sl": 532.92,
       "tp1": 516.23714,
       "tp2": 505.92714,
       "tp3": 489.24428,
@@ -7582,9 +7534,11 @@
           "stochD": 41.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.5652311791638525,
+      "remaining": 0.5,
       "bars": 2,
       "lastPrice": 520.36,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -7676,7 +7630,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.01045,
       "slInit": 0.010896,
-      "sl": 0.010896,
+      "sl": 0.01045,
       "tp1": 0.010004,
       "tp2": 0.00972883,
       "tp3": 0.00928312,
@@ -7735,9 +7689,11 @@
           "stochD": 70.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.133971291866022,
+      "remaining": 0.5,
       "bars": 2,
       "lastPrice": 0.01015,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -8835,7 +8791,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.03248,
       "slInit": 0.03368,
-      "sl": 0.03368,
+      "sl": 0.03248,
       "tp1": 0.03128,
       "tp2": 0.030538,
       "tp3": 0.029338,
@@ -8894,9 +8850,11 @@
           "stochD": 16.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.847290640394088,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 0.03176,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -9066,7 +9024,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.091,
       "slInit": 1.13329,
-      "sl": 1.13329,
+      "sl": 1.091,
       "tp1": 1.04871,
       "tp2": 1.02258,
       "tp3": 0.980296,
@@ -9125,9 +9083,11 @@
           "stochD": 5.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.9381301558203456,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 1.071,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -9234,7 +9194,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00422,
       "slInit": 0.00439143,
-      "sl": 0.00439143,
+      "sl": 0.00422,
       "tp1": 0.00404857,
       "tp2": 0.00394263,
       "tp3": 0.0037712,
@@ -9293,9 +9253,11 @@
           "stochD": 19.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.0311611374407605,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 0.00413,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -9388,7 +9350,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 2.516,
       "slInit": 2.63,
-      "sl": 2.63,
+      "sl": 2.516,
       "tp1": 2.402,
       "tp2": 2.33155,
       "tp3": 2.21755,
@@ -9447,9 +9409,11 @@
           "stochD": 51
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.265500794912557,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 2.454,
       "lastPriceTime": "2026-12-03T09:44:59.999Z",
@@ -9681,8 +9645,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.172,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 0.171,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -9773,8 +9737,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 2.128,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 2.127,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -9850,8 +9814,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.00194,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 0.00193,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -9943,7 +9907,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.213,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10019,8 +9983,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.0301,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 0.03,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10097,7 +10061,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.002597,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10172,8 +10136,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.04103,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 0.04106,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10250,7 +10214,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.213,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10327,7 +10291,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.0797,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10403,8 +10367,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.08,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPrice": 0.0799,
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     },
     {
@@ -10481,7 +10445,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.02431,
-      "lastPriceTime": "2026-12-03T09:45:00.000Z",
+      "lastPriceTime": "2026-12-03T09:44:59.999Z",
       "status": "OPEN"
     }
   ]
