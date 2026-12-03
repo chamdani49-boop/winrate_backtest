@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T03:21:42.863Z",
+  "updatedAt": "2026-12-03T03:27:30.403Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -3031,7 +3031,7 @@
       "strategyShort": "SMC-LONG",
       "entry": 0.013412,
       "slInit": 0.012779,
-      "sl": 0.012779,
+      "sl": 0.013412,
       "tp1": 0.014045,
       "tp2": 0.014436,
       "tp3": 0.015069,
@@ -3105,9 +3105,11 @@
           "dispAtr": 0.73
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.3598270205785856,
+      "remaining": 0.5,
       "bars": 45,
       "lastPrice": 0.013869,
       "lastPriceTime": "2026-12-03T03:14:59.999Z",
@@ -6580,6 +6582,83 @@
       "bars": 7,
       "lastPrice": 0.3797,
       "lastPriceTime": "2026-12-03T03:14:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "YBUSDT-1796267699999",
+      "engine": "konsepku",
+      "pair": "YBUSDT",
+      "dir": "BUY",
+      "strategy": "FIB_LONG",
+      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-LONG",
+      "entry": 0.0696,
+      "slInit": 0.067486,
+      "sl": 0.067486,
+      "tp1": 0.071714,
+      "tp2": 0.073021,
+      "tp3": 0.075135,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00085714,
+      "atrPct": 1.23,
+      "openTime": "2026-12-03T03:15:00.000Z",
+      "openCandleCloseT": 1796267700000,
+      "checkFromCloseT": 1796267699999,
+      "bias": "long",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 82,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "UPTREND",
+          "W": "DOWNTREND",
+          "4H": "UPTREND",
+          "1H": "UPTREND"
+        },
+        "rsi": 56.1,
+        "macd": "rising",
+        "ma200": "BELOW",
+        "structure": "BULLISH",
+        "reasons": [
+          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+          "RSI(15m) 56 > 50",
+          "StochRSI K 59 cross↑",
+          "MACD rising",
+          "Acuan 4H bullish (RSI 59)",
+          "Daily uptrend",
+          "1H uptrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 56.1,
+        "stochK": 59.2,
+        "stochD": 50.3,
+        "stochFrom": 44.9,
+        "macdDif": 0.00003936,
+        "cross": "up",
+        "ref4h": {
+          "rsi": 59.1,
+          "macdDif": 0.00229435,
+          "stochK": 55.8,
+          "stochD": 50.9
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.0696,
+      "lastPriceTime": "2026-12-03T03:15:00.000Z",
       "status": "OPEN"
     }
   ]
