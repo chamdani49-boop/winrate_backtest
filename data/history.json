@@ -882912,5 +882912,92 @@
         "stochD": 13.8
       }
     }
+  },
+  {
+    "id": "INITUSDT-smc-1796319899999",
+    "engine": "smc",
+    "pair": "INITUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: CHoCH↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 0.10419,
+    "slInit": 0.097382,
+    "tp1": 0.110998,
+    "tp2": 0.115206,
+    "tp3": 0.122014,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-03T17:45:00.000Z",
+    "exitTime": "2026-12-04T05:39:30.272Z",
+    "exit": 0.110998,
+    "bars": 47,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 7.544,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 85,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 57.9,
+      "macd": "fading_up",
+      "ma200": "ABOVE",
+      "structure": "BULLISH",
+      "reasons": [
+        "CHoCH bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.09899 – 0.10129",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 58 > 50",
+        "StochRSI K 45 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 59)",
+        "Daily downtrend",
+        "1H uptrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 57.9,
+      "stochK": 45.2,
+      "stochD": 42.6,
+      "stochFrom": 40.7,
+      "macdDif": 0.00123712,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 59.4,
+        "macdDif": 0.00145417,
+        "stochK": 83.2,
+        "stochD": 67.8
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bullish",
+        "level": 0.1027,
+        "ageBars": 8,
+        "ob": {
+          "lo": 0.09899,
+          "hi": 0.10129
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 1.08
+      }
+    }
   }
 ]
