@@ -895285,5 +895285,162 @@
         "stochD": 24.1
       }
     }
+  },
+  {
+    "id": "TQQQBUSDT-smc-1796396399999",
+    "engine": "smc",
+    "pair": "TQQQBUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 50.38,
+    "slInit": 52.11643,
+    "tp1": 48.64357,
+    "tp2": 47.57046,
+    "tp3": 45.83403,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-04T15:00:00.000Z",
+    "exitTime": "2026-12-05T03:14:59.999Z",
+    "exit": 48.64357,
+    "bars": 49,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 3.979,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 79,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 44.3,
+      "macd": "falling",
+      "ma200": null,
+      "structure": "NEUTRAL",
+      "reasons": [
+        "CHoCH bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 50.98 – 51.97",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 44 < 50",
+        "StochRSI K 30 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 48)",
+        "Daily downtrend",
+        "1H downtrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 44.3,
+      "stochK": 29.8,
+      "stochD": 30.4,
+      "stochFrom": 95,
+      "macdDif": 0.01264152,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 47.8,
+        "macdDif": 0.3473519,
+        "stochK": 5.3,
+        "stochD": 14.7
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bearish",
+        "level": 50.45,
+        "ageBars": 4,
+        "ob": {
+          "lo": 50.98,
+          "hi": 51.97
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 2.37
+      }
+    }
+  },
+  {
+    "id": "TQQQBUSDT-1796396399999",
+    "engine": "konsepku",
+    "pair": "TQQQBUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 50.38,
+    "slInit": 52.11643,
+    "tp1": 48.64357,
+    "tp2": 47.57046,
+    "tp3": 45.83403,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-04T15:00:00.000Z",
+    "exitTime": "2026-12-05T03:14:59.999Z",
+    "exit": 48.64357,
+    "bars": 49,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 3.979,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 73,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 44.3,
+      "macd": "falling",
+      "ma200": null,
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 44 < 50",
+        "StochRSI K 30 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 48)",
+        "Daily downtrend",
+        "1H downtrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 44.3,
+      "stochK": 29.8,
+      "stochD": 30.4,
+      "stochFrom": 95,
+      "macdDif": 0.01264152,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 47.8,
+        "macdDif": 0.3473519,
+        "stochK": 5.3,
+        "stochD": 14.7
+      }
+    }
   }
 ]
