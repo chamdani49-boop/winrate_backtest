@@ -911802,5 +911802,74 @@
         "stochD": 98.8
       }
     }
+  },
+  {
+    "id": "SAHARAUSDT-1796432399999",
+    "engine": "konsepku",
+    "pair": "SAHARAUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.00337,
+    "slInit": 0.00389571,
+    "tp1": 0.00284429,
+    "tp2": 0.00251939,
+    "tp3": 0.00199368,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-05T01:00:00.000Z",
+    "exitTime": "2026-12-08T01:02:11.447Z",
+    "exit": 0.00367,
+    "bars": 288,
+    "tpHits": [],
+    "closedBy": "TIMEOUT",
+    "pnl_pct": -8.902,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 96,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 19.4,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 19 < 50",
+        "StochRSI K 46 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 31)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 19.4,
+      "stochK": 46.1,
+      "stochD": 46.1,
+      "stochFrom": 46.2,
+      "macdDif": -0.00023995,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 31.2,
+        "macdDif": -0.00014244,
+        "stochK": 3.2,
+        "stochD": 7.4
+      }
+    }
   }
 ]
