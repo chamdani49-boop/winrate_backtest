@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:21:21.948Z",
+  "updatedAt": "2026-12-08T09:27:08.169Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2277,7 +2277,7 @@
       "strategyShort": "SMC-LONG",
       "entry": 0.2134,
       "slInit": 0.208134,
-      "sl": 0.2134,
+      "sl": 0.218666,
       "tp1": 0.218666,
       "tp2": 0.221921,
       "tp3": 0.227187,
@@ -2352,10 +2352,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.2338331771321445,
-      "remaining": 0.5,
+      "realizedPct": 2.232075913776943,
+      "remaining": 0.25,
       "bars": 58,
       "lastPrice": 0.2197,
       "lastPriceTime": "2026-12-08T09:14:59.999Z",
@@ -2371,7 +2372,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.2134,
       "slInit": 0.208134,
-      "sl": 0.2134,
+      "sl": 0.218666,
       "tp1": 0.218666,
       "tp2": 0.221921,
       "tp3": 0.227187,
@@ -2431,10 +2432,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.2338331771321445,
-      "remaining": 0.5,
+      "realizedPct": 2.232075913776943,
+      "remaining": 0.25,
       "bars": 58,
       "lastPrice": 0.2197,
       "lastPriceTime": "2026-12-08T09:14:59.999Z",
@@ -3210,83 +3212,6 @@
       "status": "OPEN"
     },
     {
-      "id": "IOTAUSDT-1796710499999",
-      "engine": "konsepku",
-      "pair": "IOTAUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.026,
-      "slInit": 0.026686,
-      "sl": 0.026686,
-      "tp1": 0.025314,
-      "tp2": 0.024891,
-      "tp3": 0.024205,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00017143,
-      "atrPct": 0.66,
-      "openTime": "2026-12-08T06:15:00.000Z",
-      "openCandleCloseT": 1796710500000,
-      "checkFromCloseT": 1796721299999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 87,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 33.1,
-        "macd": "fading_down",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 33 < 50",
-          "StochRSI K 30 cross↓",
-          "MACD fading_down",
-          "Acuan 4H bearish (RSI 40)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 33.1,
-        "stochK": 29.9,
-        "stochD": 33.3,
-        "stochFrom": 78.4,
-        "macdDif": -0.00014723,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 39.9,
-          "macdDif": -0.00052682,
-          "stochK": 19.7,
-          "stochD": 41.9
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 12,
-      "lastPrice": 0.0265,
-      "lastPriceTime": "2026-12-08T09:14:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "SENTUSDT-smc-1796711399999",
       "engine": "smc",
       "pair": "SENTUSDT",
@@ -3465,7 +3390,7 @@
       "strategyShort": "SMC-LONG",
       "entry": 86.51,
       "slInit": 84.85571,
-      "sl": 84.85571,
+      "sl": 86.51,
       "tp1": 88.16429,
       "tp2": 89.18663,
       "tp3": 90.84092,
@@ -3539,9 +3464,11 @@
           "dispAtr": 0.92
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9561264593688527,
+      "remaining": 0.5,
       "bars": 6,
       "lastPrice": 87.6,
       "lastPriceTime": "2026-12-08T09:14:59.999Z",
@@ -3557,7 +3484,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 86.51,
       "slInit": 84.85571,
-      "sl": 84.85571,
+      "sl": 86.51,
       "tp1": 88.16429,
       "tp2": 89.18663,
       "tp3": 90.84092,
@@ -3616,9 +3543,11 @@
           "stochD": 90.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9561264593688527,
+      "remaining": 0.5,
       "bars": 6,
       "lastPrice": 87.6,
       "lastPriceTime": "2026-12-08T09:14:59.999Z",
@@ -3953,7 +3882,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 7.37,
       "slInit": 6.13429,
-      "sl": 6.13429,
+      "sl": 7.37,
       "tp1": 8.60571,
       "tp2": 9.36939,
       "tp3": 10.6051,
@@ -4012,9 +3941,11 @@
           "stochD": 91.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 8.383378561736771,
+      "remaining": 0.5,
       "bars": 4,
       "lastPrice": 7.67,
       "lastPriceTime": "2026-12-08T09:14:59.999Z",
