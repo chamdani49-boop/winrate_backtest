@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:53:51.202Z",
+  "updatedAt": "2026-12-08T10:59:38.215Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2422,86 +2422,6 @@
       "status": "OPEN"
     },
     {
-      "id": "ONGUSDT-1796693399999",
-      "engine": "konsepku",
-      "pair": "ONGUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.04478,
-      "slInit": 0.043857,
-      "sl": 0.045703,
-      "tp1": 0.045703,
-      "tp2": 0.046273,
-      "tp3": 0.047197,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00033214,
-      "atrPct": 0.74,
-      "openTime": "2026-12-08T01:30:00.000Z",
-      "openCandleCloseT": 1796693400000,
-      "checkFromCloseT": 1796726699999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 70,
-        "validity": "MODERATE",
-        "positionSize": "0.5-1% (Conservative)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 55.1,
-        "macd": "fading_up",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 55 > 50",
-          "StochRSI K 30 cross↑",
-          "MACD fading_up",
-          "Acuan 4H bullish (RSI 50)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 55.1,
-        "stochK": 30,
-        "stochD": 29.2,
-        "stochFrom": 19.3,
-        "macdDif": 0.00012442,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 50.3,
-          "macdDif": -0.00071914,
-          "stochK": 95.1,
-          "stochD": 94.4
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 1.864113443501564,
-      "remaining": 0.25,
-      "bars": 37,
-      "lastPrice": 0.04702,
-      "lastPriceTime": "2026-12-08T10:44:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "MEMEUSDT-1796699699999",
       "engine": "konsepku",
       "pair": "MEMEUSDT",
@@ -3536,7 +3456,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.1046,
       "slInit": 0.1018,
-      "sl": 0.1018,
+      "sl": 0.1046,
       "tp1": 0.1074,
       "tp2": 0.10913,
       "tp3": 0.11193,
@@ -3595,9 +3515,11 @@
           "stochD": 100
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.3384321223709355,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.1064,
       "lastPriceTime": "2026-12-08T10:44:59.999Z",
