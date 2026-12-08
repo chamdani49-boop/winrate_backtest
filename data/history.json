@@ -919937,5 +919937,77 @@
         "stochD": 34.6
       }
     }
+  },
+  {
+    "id": "EDENUSDT-1796717699999",
+    "engine": "konsepku",
+    "pair": "EDENUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.06332,
+    "slInit": 0.046523,
+    "tp1": 0.080117,
+    "tp2": 0.090498,
+    "tp3": 0.107295,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-08T08:15:00.000Z",
+    "exitTime": "2026-12-08T21:27:15.695Z",
+    "exit": 0.080117,
+    "bars": 52,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 30.626,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 95,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 71,
+      "macd": "fading_up",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 71 > 50",
+        "StochRSI K 11 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 89)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 71,
+      "stochK": 11.2,
+      "stochD": 6,
+      "stochFrom": 1.1,
+      "macdDif": 0.00516049,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 88.7,
+        "macdDif": 0.00270717,
+        "stochK": 97.8,
+        "stochD": 96.8
+      }
+    }
   }
 ]
