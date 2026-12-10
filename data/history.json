@@ -930687,5 +930687,76 @@
         "stochD": 85.3
       }
     }
+  },
+  {
+    "id": "NMRUSDT-1796891399999",
+    "engine": "konsepku",
+    "pair": "NMRUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 7.58,
+    "slInit": 7.18286,
+    "tp1": 7.97714,
+    "tp2": 8.22258,
+    "tp3": 8.61972,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-10T08:30:00.000Z",
+    "exitTime": "2026-12-10T11:29:59.999Z",
+    "exit": 7.58,
+    "bars": 12,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 2.62,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 90,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 71.5,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 72 > 50",
+        "StochRSI K 52 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 60)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 71.5,
+      "stochK": 51.8,
+      "stochD": 49.3,
+      "stochFrom": 44.6,
+      "macdDif": 0.10992694,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 59.8,
+        "macdDif": 0.21880907,
+        "stochK": 26.7,
+        "stochD": 22.8
+      }
+    }
   }
 ]
