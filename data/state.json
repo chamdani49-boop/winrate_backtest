@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:05:55.491Z",
+  "updatedAt": "2026-12-12T11:11:39.336Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2807,86 +2807,6 @@
       "status": "OPEN"
     },
     {
-      "id": "MEGAUSDT-1797041699999",
-      "engine": "konsepku",
-      "pair": "MEGAUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.03788,
-      "slInit": 0.038329,
-      "sl": 0.037431,
-      "tp1": 0.037431,
-      "tp2": 0.037154,
-      "tp3": 0.036706,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00011214,
-      "atrPct": 0.3,
-      "openTime": "2026-12-12T02:15:00.000Z",
-      "openCandleCloseT": 1797041700000,
-      "checkFromCloseT": 1797073199999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 90,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 32.3,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 32 < 50",
-          "StochRSI K 21 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 45)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 32.3,
-        "stochK": 20.7,
-        "stochD": 28.3,
-        "stochFrom": 68.2,
-        "macdDif": -0.00013151,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 44.7,
-          "macdDif": -0.00012583,
-          "stochK": 6.2,
-          "stochD": 14.5
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 1.071805702217525,
-      "remaining": 0.25,
-      "bars": 35,
-      "lastPrice": 0.03724,
-      "lastPriceTime": "2026-12-12T10:59:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "AAVEUSDT-1797043499999",
       "engine": "konsepku",
       "pair": "AAVEUSDT",
@@ -3454,7 +3374,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.03957,
       "slInit": 0.041264,
-      "sl": 0.041264,
+      "sl": 0.03957,
       "tp1": 0.037876,
       "tp2": 0.036829,
       "tp3": 0.035134,
@@ -3513,9 +3433,11 @@
           "stochD": 24
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 2.1405104877432413,
+      "remaining": 0.5,
       "bars": 12,
       "lastPrice": 0.03815,
       "lastPriceTime": "2026-12-12T10:59:59.999Z",
