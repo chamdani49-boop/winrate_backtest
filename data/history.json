@@ -943105,5 +943105,78 @@
         "stochD": 30.3
       }
     }
+  },
+  {
+    "id": "CAKEUSDT-1797034499999",
+    "engine": "konsepku",
+    "pair": "CAKEUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 1.351,
+    "slInit": 1.33479,
+    "tp1": 1.36721,
+    "tp2": 1.37723,
+    "tp3": 1.39345,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-12T00:15:00.000Z",
+    "exitTime": "2026-12-12T21:50:30.076Z",
+    "exit": 1.39345,
+    "bars": 86,
+    "tpHits": [
+      "TP1",
+      "TP2",
+      "TP3"
+    ],
+    "closedBy": "TP3",
+    "pnl_pct": 1.871,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 69,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 56.9,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 57 > 50",
+        "StochRSI K 74 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 51)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 56.9,
+      "stochK": 74,
+      "stochD": 69.4,
+      "stochFrom": 62.3,
+      "macdDif": 0.00157547,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 51.2,
+        "macdDif": -0.00081622,
+        "stochK": 51.1,
+        "stochD": 41.1
+      }
+    }
   }
 ]
