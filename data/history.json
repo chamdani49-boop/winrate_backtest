@@ -941623,5 +941623,77 @@
         "stochD": 94.7
       }
     }
+  },
+  {
+    "id": "币安人生USDT-1797031799999",
+    "engine": "konsepku",
+    "pair": "币安人生USDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.4848,
+    "slInit": 0.492686,
+    "tp1": 0.476914,
+    "tp2": 0.472041,
+    "tp3": 0.464155,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-11T23:30:00.000Z",
+    "exitTime": "2026-12-12T13:33:59.210Z",
+    "exit": 0.476914,
+    "bars": 56,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.878,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 67,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 41.9,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 42 < 50",
+        "StochRSI K 30 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 50)",
+        "Daily uptrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 41.9,
+      "stochK": 30.1,
+      "stochD": 33.9,
+      "stochFrom": 80.1,
+      "macdDif": -0.00129283,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 49.8,
+        "macdDif": 0.00565728,
+        "stochK": 33.3,
+        "stochD": 62.6
+      }
+    }
   }
 ]
