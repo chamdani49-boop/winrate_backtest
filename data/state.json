@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:03:02.212Z",
+  "updatedAt": "2026-12-12T12:08:44.159Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2353,7 +2353,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.4848,
       "slInit": 0.492686,
-      "sl": 0.4848,
+      "sl": 0.476914,
       "tp1": 0.476914,
       "tp2": 0.472041,
       "tp3": 0.464155,
@@ -2413,10 +2413,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 0.8133250825082513,
-      "remaining": 0.5,
+      "realizedPct": 1.4712768151815196,
+      "remaining": 0.25,
       "bars": 50,
       "lastPrice": 0.4748,
       "lastPriceTime": "2026-12-12T11:59:59.999Z",
@@ -4250,7 +4251,84 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.734,
+      "lastPrice": 0.735,
+      "lastPriceTime": "2026-12-12T11:59:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "ZKUSDT-1797076799999",
+      "engine": "konsepku",
+      "pair": "ZKUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 0.00575,
+      "slInit": 0.00584429,
+      "sl": 0.00584429,
+      "tp1": 0.00565571,
+      "tp2": 0.00559745,
+      "tp3": 0.00550316,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.0000235714,
+      "atrPct": 0.41,
+      "openTime": "2026-12-12T12:00:00.000Z",
+      "openCandleCloseT": 1797076800000,
+      "checkFromCloseT": 1797076799999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 84,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 38,
+        "macd": "fading_down",
+        "ma200": "BELOW",
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 38 < 50",
+          "StochRSI K 40 cross↓",
+          "MACD fading_down",
+          "Acuan 4H bearish (RSI 43)",
+          "Daily downtrend",
+          "1H downtrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 38,
+        "stochK": 39.7,
+        "stochD": 41.2,
+        "stochFrom": 44.1,
+        "macdDif": -0.00002604,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 43,
+          "macdDif": -0.00006136,
+          "stochK": 74,
+          "stochD": 86.8
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.00575,
       "lastPriceTime": "2026-12-12T12:00:00.000Z",
       "status": "OPEN"
     }
