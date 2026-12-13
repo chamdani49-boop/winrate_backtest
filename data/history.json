@@ -946925,5 +946925,92 @@
         "stochD": 75.2
       }
     }
+  },
+  {
+    "id": "SPCXBUSDT-smc-1797083099999",
+    "engine": "smc",
+    "pair": "SPCXBUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 145.22,
+    "slInit": 144.44857,
+    "tp1": 145.99143,
+    "tp2": 146.46817,
+    "tp3": 147.2396,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-12T13:45:00.000Z",
+    "exitTime": "2026-12-13T10:31:31.810Z",
+    "exit": 144.44857,
+    "bars": 83,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -0.531,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 100,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 65.6,
+      "macd": "rising",
+      "ma200": null,
+      "structure": "BULLISH",
+      "reasons": [
+        "BOS bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 144.69 – 144.76",
+        "FVG 144.76 – 144.87 (0.57× ATR)",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 66 > 50",
+        "StochRSI K 63 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 69)",
+        "Daily uptrend",
+        "1H uptrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 65.6,
+      "stochK": 63,
+      "stochD": 62.2,
+      "stochFrom": 18.5,
+      "macdDif": 0.16474654,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 69.4,
+        "macdDif": 2.62872726,
+        "stochK": 98.6,
+        "stochD": 96.1
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bullish",
+        "level": 145.01,
+        "ageBars": 4,
+        "ob": {
+          "lo": 144.69,
+          "hi": 144.76
+        },
+        "fvg": {
+          "lo": 144.76,
+          "hi": 144.87
+        },
+        "fvgAtr": 0.57,
+        "dispAtr": 1.71
+      }
+    }
   }
 ]
