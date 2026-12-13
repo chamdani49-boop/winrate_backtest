@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:09:41.797Z",
+  "updatedAt": "2026-12-13T01:15:22.172Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -4904,6 +4904,83 @@
       "bars": 0,
       "lastPrice": 4.816,
       "lastPriceTime": "2026-12-13T00:59:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "RADUSDT-1797124499999",
+      "engine": "konsepku",
+      "pair": "RADUSDT",
+      "dir": "BUY",
+      "strategy": "FIB_LONG",
+      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-LONG",
+      "entry": 0.142,
+      "slInit": 0.137679,
+      "sl": 0.137679,
+      "tp1": 0.146321,
+      "tp2": 0.148992,
+      "tp3": 0.153313,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00128571,
+      "atrPct": 0.91,
+      "openTime": "2026-12-13T01:15:00.000Z",
+      "openCandleCloseT": 1797124500000,
+      "checkFromCloseT": 1797124499999,
+      "bias": "long",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 73,
+        "validity": "MODERATE",
+        "positionSize": "0.5-1% (Conservative)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "UPTREND"
+        },
+        "rsi": 56.7,
+        "macd": "rising",
+        "ma200": "BELOW",
+        "structure": "NEUTRAL",
+        "reasons": [
+          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+          "RSI(15m) 57 > 50",
+          "StochRSI K 69 cross↑",
+          "MACD rising",
+          "Acuan 4H bullish (RSI 52)",
+          "Daily downtrend",
+          "1H uptrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 56.7,
+        "stochK": 68.6,
+        "stochD": 54.5,
+        "stochFrom": 40.4,
+        "macdDif": 0.00000222,
+        "cross": "up",
+        "ref4h": {
+          "rsi": 51.8,
+          "macdDif": 0.00011483,
+          "stochK": 72,
+          "stochD": 62.8
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.142,
+      "lastPriceTime": "2026-12-13T01:15:00.000Z",
       "status": "OPEN"
     }
   ]
