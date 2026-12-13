@@ -921,6 +921,41 @@ html{ scroll-behavior:smooth; }
 .cal-head{ display:flex; align-items:center; justify-content:center; gap:18px; margin:4px 0 10px; font-family:var(--mono); font-size:14px; }
 .cal-nav{ cursor:pointer; padding:2px 12px; border:1px solid var(--border); border-radius:6px; background:var(--card2); color:var(--text); user-select:none; }
 .cal-nav:hover{ border-color:var(--accent); color:var(--accent); }
+/* ===== Analysis (tab Performa): periode + PnL Calendar + P&L Ranking ===== */
+.pa-periods{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:none; }
+.pa-periods::-webkit-scrollbar{ display:none; }
+.pa-chip{ flex:0 0 auto; background:transparent; border:none; color:var(--muted2); font-family:var(--mono); font-size:14px; font-weight:700; padding:8px 14px; border-radius:10px; cursor:pointer; }
+.pa-chip:hover{ color:var(--text); }
+.pa-chip.on{ background:var(--card2); color:var(--text); box-shadow:inset 0 0 0 1px var(--border2); }
+.pa-hd{ display:flex; justify-content:space-between; align-items:center; margin:12px 0 10px; gap:8px; }
+.pa-title{ font-size:18px; font-weight:800; letter-spacing:-.3px; }
+.pa-sub{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+.pa-nav{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:16px; font-weight:700; }
+.pa-nav button{ background:transparent; border:none; color:var(--muted2); font-size:20px; cursor:pointer; padding:2px 8px; border-radius:6px; line-height:1; }
+.pa-nav button:hover{ color:var(--text); background:var(--card2); }
+.pa-rows{ display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+.pa-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:13px; gap:10px; }
+.pa-row span{ color:var(--text); opacity:.88; }
+.pa-row b{ font-family:var(--mono); font-size:14px; }
+.pa-cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.pa-dow{ margin-bottom:8px; }
+.pa-dow div{ text-align:center; font-size:12px; color:var(--muted2); font-family:var(--mono); }
+.pa-day{ min-height:56px; border-radius:9px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-family:var(--mono); }
+.pa-day .d{ font-size:15px; color:var(--text); }
+.pa-day .p{ font-size:10.5px; font-weight:700; line-height:1.1; white-space:nowrap; }
+.pa-day.win{ background:rgba(0,229,160,.13); }
+.pa-day.loss{ background:rgba(255,84,112,.16); }
+.pa-day.flat{ background:var(--card2); }
+.pa-day.win .p{ color:var(--accent); } .pa-day.loss .p{ color:var(--red); } .pa-day.flat .p{ color:var(--muted2); }
+.pa-rank-hd{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:6px; font-family:var(--mono); }
+.pa-rank-row{ display:grid; grid-template-columns:minmax(78px,1fr) 1.4fr minmax(84px,auto); align-items:center; gap:10px; padding:7px 0; border-top:1px solid var(--border); cursor:pointer; }
+.pa-rank-row:hover{ background:var(--card2); }
+.pa-rank-pair{ font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pa-rank-pair small{ display:block; font-weight:400; font-size:10px; color:var(--muted); font-family:var(--mono); }
+.pa-bar{ height:8px; border-radius:3px; background:var(--card2); position:relative; overflow:hidden; }
+.pa-bar i{ position:absolute; top:0; bottom:0; left:0; border-radius:3px; }
+.pa-rank-val{ text-align:right; font-family:var(--mono); font-size:13px; font-weight:700; }
+@media(max-width:420px){ .pa-day{ min-height:50px; } .pa-day .d{ font-size:13px; } .pa-day .p{ font-size:9px; } .pa-cal{ gap:4px; } .pa-chip{ padding:7px 11px; font-size:13px; } }
 .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
 .cal-dow{ text-align:center; font-size:9px; color:var(--muted); font-family:var(--mono); padding:3px 0; letter-spacing:.5px; }
 .cal-cell{ min-height:48px; border:1px solid var(--border); border-radius:8px; padding:4px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; background:var(--card2); }
@@ -1931,6 +1966,51 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);margin:10px 2px 0">
           <span class="chip info" style="margin:0">📅 Data per <span id="perf-asof">—</span></span>
           <span>• winrate & return = seluruh histori trade robot</span>
+        </div>
+
+        <!-- ============ ANALYSIS: PnL CALENDAR + P&L RANKING ============ -->
+        <div class="card mt12 pa-card">
+          <div class="pa-periods" id="pa-periods">
+            <button type="button" class="pa-chip" data-d="7" onclick="setPaPeriod(7)">7d</button>
+            <button type="button" class="pa-chip on" data-d="30" onclick="setPaPeriod(30)">30d</button>
+            <button type="button" class="pa-chip" data-d="60" onclick="setPaPeriod(60)">60d</button>
+            <button type="button" class="pa-chip" data-d="90" onclick="setPaPeriod(90)">90d</button>
+            <button type="button" class="pa-chip" data-d="180" onclick="setPaPeriod(180)">180d</button>
+            <button type="button" class="pa-chip" data-d="0" onclick="setPaPeriod(0)">All</button>
+          </div>
+          <div class="pa-rows" style="margin-bottom:6px">
+            <div class="pa-row"><span>Trading PnL periode (USD)</span><b id="pa-p-pnl">—</b></div>
+            <div class="pa-row"><span>ROI</span><b id="pa-p-roi">—</b></div>
+            <div class="pa-row"><span>Win Rate</span><b id="pa-p-wr">—</b></div>
+            <div class="pa-row"><span>Total Positions</span><b id="pa-p-n">—</b></div>
+          </div>
+
+          <div class="pa-hd">
+            <span class="pa-title">PnL Calendar</span>
+            <span class="pa-nav">
+              <button type="button" onclick="paPrevMonth()" aria-label="Bulan sebelumnya">‹</button>
+              <span id="pa-month">—</span>
+              <button type="button" onclick="paNextMonth()" aria-label="Bulan berikutnya">›</button>
+            </span>
+          </div>
+          <div class="pa-rows">
+            <div class="pa-row"><span>This Month's Trading PnL (USD)</span><b id="pa-m-pnl">—</b></div>
+            <div class="pa-row"><span>ROI</span><b id="pa-m-roi">—</b></div>
+            <div class="pa-row"><span>Win Rate</span><b id="pa-m-wr">—</b></div>
+            <div class="pa-row"><span>Total Positions</span><b id="pa-m-n">—</b></div>
+          </div>
+          <div class="pa-cal pa-dow"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
+          <div class="pa-cal" id="pa-cal"></div>
+
+          <div class="pa-hd" style="margin-top:18px">
+            <span class="pa-title">P&amp;L Ranking</span>
+            <span class="pa-sub" id="pa-rank-sub">—</span>
+          </div>
+          <div class="pa-rank-hd"><span>Contracts</span><span>P&amp;L (USD)</span></div>
+          <div id="pa-rank"></div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5">
+            ⓘ USD = simulasi modal tab Akun (modal awal dibagi 20 slot, compounding). Tanggal = tanggal trade close (UTC). Mengikuti engine yang dipilih.
+          </div>
         </div>
 
         <!-- ============ TP HIT DISTRIBUTION ============ -->
@@ -3696,6 +3776,7 @@ function setLiveTab(name, silent) {
   if (!silent) localStorage.setItem('tvbt_live_tab', name);
   // re-draw chart bila pindah ke perf (canvas perlu re-render dgn ukuran benar)
   if (name === 'perf' && lastStats) drawDayChart(lastStats.dailyEquity || []);
+  if (name === 'perf') renderPerfAnalysis();
   // isi tabel histori bulanan saat buka tab History
   if (name === 'history') renderMonthlyTable(lastStats);
   // re-draw grafik modal saat buka tab Akun (canvas perlu lebar visible)
@@ -4978,6 +5059,7 @@ function renderLive(stats, state, history) {
   renderScoreBracket(stats);
   renderValidity(stats);
   renderScoreAnomaly(stats);
+  renderPerfAnalysis();
 
   // simulator modal & ringkasan bulanan
   renderCapitalSim(stats, history);
@@ -5256,6 +5338,118 @@ function renderWinratePie() {
   if (lbl) lbl.textContent = monthNames[calMonth] + ' ' + calYear;
 }
 
+/* ============================================================
+   ANALYSIS (tab Performa) — periode 7/30/60/90/180d/All + PnL Calendar + P&L Ranking
+   USD per trade = simulasi akun yang sama dgn tab Akun (equal-weight 20 slot, compounding
+   urut waktu close). Tanggal = exitTime (UTC), sama dgn kalender tab Akun.
+============================================================ */
+let paDays = 30, paYear = null, paMonth = null;
+let _paCache = { h: null, init: null, rows: [] };
+function _paTrades() {
+  const h = histE();
+  const init = getInitialCapital();
+  if (_paCache.h === h && _paCache.init === init) return _paCache.rows;
+  const sorted = h.filter(t => isFinite(new Date(t.exitTime).getTime()))
+    .slice().sort((a, b) => new Date(a.exitTime) - new Date(b.exitTime));
+  let bal = init;
+  const rows = sorted.map(t => {
+    const before = bal;
+    const usd = (bal / MAX_SLOTS) * ((t.pnl_pct || 0) / 100);
+    bal += usd;
+    return { t, ms: new Date(t.exitTime).getTime(), day: t.exitTime.slice(0, 10), usd, balBefore: before, win: (t.pnl_pct || 0) >= 0 };
+  });
+  _paCache = { h, init, rows };
+  return rows;
+}
+function _paFmt(v, dec) {
+  const a = Math.abs(v), s = v > 0 ? '+' : v < 0 ? '-' : '';
+  if (a >= 1e6) return s + (a / 1e6).toFixed(2) + 'M';
+  if (a >= 1e3) return s + (a / 1e3).toFixed(2) + 'K';
+  return s + a.toFixed(dec != null ? dec : 2);
+}
+function _paMoney(v) {
+  return (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function _paSummary(rows) {
+  const n = rows.length, w = rows.filter(r => r.win).length;
+  const pnl = rows.reduce((s, r) => s + r.usd, 0);
+  const base = n ? rows[0].balBefore : 0;
+  return { n, w, pnl, roi: base > 0 ? pnl / base * 100 : 0, wr: n ? w / n * 100 : 0 };
+}
+function _paSetRow(id, txt, v) {
+  const el = document.getElementById(id); if (!el) return;
+  el.textContent = txt;
+  el.className = v == null ? '' : v > 0 ? 'c-green' : v < 0 ? 'c-red' : '';
+}
+function _paFill(prefix, s) {
+  _paSetRow(prefix + '-pnl', s.n ? _paMoney(s.pnl) : '—', s.n ? s.pnl : null);
+  _paSetRow(prefix + '-roi', s.n ? (s.roi >= 0 ? '+' : '') + s.roi.toFixed(2) + '%' : '—', s.n ? s.roi : null);
+  _paSetRow(prefix + '-wr', s.n ? s.wr.toFixed(2) + '%' : '—', null);
+  _paSetRow(prefix + '-n', s.n.toLocaleString('id-ID'), null);
+}
+function setPaPeriod(d) {
+  paDays = d;
+  document.querySelectorAll('#pa-periods .pa-chip').forEach(b => b.classList.toggle('on', +b.dataset.d === d));
+  renderPerfAnalysis();
+}
+function _paInitMonth(rows) {
+  if (paYear != null) return;
+  const last = rows.length ? new Date(rows[rows.length - 1].ms) : new Date();
+  paYear = last.getUTCFullYear(); paMonth = last.getUTCMonth();
+}
+function paPrevMonth() { if (paYear == null) return; paMonth--; if (paMonth < 0) { paMonth = 11; paYear--; } renderPerfAnalysis(); }
+function paNextMonth() { if (paYear == null) return; paMonth++; if (paMonth > 11) { paMonth = 0; paYear++; } renderPerfAnalysis(); }
+function renderPerfAnalysis() {
+  const cal = document.getElementById('pa-cal'); if (!cal) return;
+  const rows = _paTrades();
+  _paInitMonth(rows);
+
+  // 1) Ringkasan periode (7/30/60/90/180 hari terakhir atau All)
+  const cut = paDays > 0 ? Date.now() - paDays * 86400e3 : -Infinity;
+  const pRows = rows.filter(r => r.ms >= cut);
+  _paFill('pa-p', _paSummary(pRows));
+
+  // 2) PnL Calendar (bulan aktif)
+  const ym = paYear + '-' + String(paMonth + 1).padStart(2, '0');
+  setTxt('pa-month', ym);
+  const mRows = rows.filter(r => r.day.slice(0, 7) === ym);
+  _paFill('pa-m', _paSummary(mRows));
+  const byDay = {};
+  mRows.forEach(r => { const o = byDay[r.day] || (byDay[r.day] = { usd: 0, n: 0, w: 0 }); o.usd += r.usd; o.n++; if (r.win) o.w++; });
+  const startDow = new Date(Date.UTC(paYear, paMonth, 1)).getUTCDay();
+  const dim = new Date(Date.UTC(paYear, paMonth + 1, 0)).getUTCDate();
+  let html = '';
+  for (let i = 0; i < startDow; i++) html += '<div></div>';
+  for (let d = 1; d <= dim; d++) {
+    const ds = ym + '-' + String(d).padStart(2, '0');
+    const o = byDay[ds];
+    if (!o) { html += '<div class="pa-day"><div class="d">' + d + '</div></div>'; continue; }
+    const cls = Math.abs(o.usd) < 0.005 ? 'flat' : o.usd > 0 ? 'win' : 'loss';
+    const tip = ds + ' · ' + o.n + ' trade · ' + o.w + ' win · ' + _paMoney(o.usd) + ' USD';
+    html += '<div class="pa-day ' + cls + '" title="' + tip + '"><div class="d">' + d + '</div><div class="p">' + (cls === 'flat' ? '0.00' : _paFmt(o.usd)) + '</div></div>';
+  }
+  cal.innerHTML = html;
+
+  // 3) P&L Ranking per coin (periode terpilih): 10 terbaik + 5 terburuk
+  const by = {};
+  pRows.forEach(r => { const p = by[r.t.pair] || (by[r.t.pair] = { pair: r.t.pair, usd: 0, n: 0, w: 0, lastId: null, lastMs: -1 });
+    p.usd += r.usd; p.n++; if (r.win) p.w++; if (r.ms > p.lastMs) { p.lastMs = r.ms; p.lastId = r.t.id; } });
+  const all = Object.values(by).sort((a, b) => b.usd - a.usd);
+  const top = all.filter(p => p.usd > 0).slice(0, 10);
+  const worst = all.filter(p => p.usd < 0).slice(-5).reverse();
+  const list = top.concat(worst);
+  const max = Math.max(1e-9, ...list.map(p => Math.abs(p.usd)));
+  setTxt('pa-rank-sub', all.length ? (paDays > 0 ? paDays + ' hari' : 'semua') + ' · ' + all.length + ' coin' : '—');
+  const rk = document.getElementById('pa-rank');
+  if (rk) rk.innerHTML = list.length ? list.map(p => {
+    const pos = p.usd >= 0, wpct = Math.max(2, Math.abs(p.usd) / max * 100);
+    return '<div class="pa-rank-row" onclick="openStratModalFromHistory(\'' + p.lastId + '\')" title="Klik: trade terakhir ' + p.pair + '">' +
+      '<div class="pa-rank-pair">' + p.pair + '<small>' + p.n + ' trade · WR ' + (p.w / p.n * 100).toFixed(0) + '%</small></div>' +
+      '<div class="pa-bar"><i style="width:' + wpct.toFixed(1) + '%;background:' + (pos ? 'var(--accent)' : 'var(--red)') + '"></i></div>' +
+      '<div class="pa-rank-val ' + (pos ? 'c-green' : 'c-red') + '">' + _paMoney(p.usd) + '</div></div>';
+  }).join('') : '<div class="empty"><div class="empty-txt">Belum ada trade closed di periode ini.</div></div>';
+}
+
 /* Kalender return harian (tab Akun) — tiap tanggal = total net % trade yg close hari itu */
 let calYear = null, calMonth = null;   // month: 0-11
 function _calDayMap() {
@@ -5332,6 +5526,7 @@ function onCapitalChange() {
   if (v && v > 0) localStorage.setItem(CAP_KEY, String(v));
   // re-render dgn data live yang ada
   if (liveHistory) renderCapitalSim(window.__lastStats || {}, histE());
+  renderPerfAnalysis();
 }
 
 /* simulasi equal-weight compounding:
