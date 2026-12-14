@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:35:53.508Z",
+  "updatedAt": "2026-12-14T01:41:21.801Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -1477,7 +1477,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.8333,
       "slInit": 0.907229,
-      "sl": 0.907229,
+      "sl": 0.8333,
       "tp1": 0.759371,
       "tp2": 0.713684,
       "tp3": 0.639755,
@@ -1530,9 +1530,11 @@
         "cross": "down",
         "ref4h": null
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 4.435917436697469,
+      "remaining": 0.5,
       "bars": 128,
       "lastPrice": 0.7852,
       "lastPriceTime": "2026-12-14T01:29:59.999Z",
@@ -1943,83 +1945,6 @@
       "remaining": 0.5,
       "bars": 83,
       "lastPrice": 0.1538,
-      "lastPriceTime": "2026-12-14T01:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "BROCCOLI714USDT-1797137099999",
-      "engine": "konsepku",
-      "pair": "BROCCOLI714USDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.01128,
-      "slInit": 0.010963,
-      "sl": 0.010963,
-      "tp1": 0.011597,
-      "tp2": 0.011793,
-      "tp3": 0.01211,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.0000792857,
-      "atrPct": 0.7,
-      "openTime": "2026-12-13T04:45:00.000Z",
-      "openCandleCloseT": 1797137100000,
-      "checkFromCloseT": 1797211799999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 77,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "UPTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 65.6,
-        "macd": "fading_up",
-        "ma200": "BELOW",
-        "structure": "BULLISH",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 66 > 50",
-          "StochRSI K 69 cross↑",
-          "MACD fading_up",
-          "Acuan 4H bullish (RSI 58)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 65.6,
-        "stochK": 68.7,
-        "stochD": 65.7,
-        "stochFrom": 60.4,
-        "macdDif": 0.00007232,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 57.9,
-          "macdDif": 0.00004333,
-          "stochK": 83.8,
-          "stochD": 83.6
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 83,
-      "lastPrice": 0.01106,
       "lastPriceTime": "2026-12-14T01:29:59.999Z",
       "status": "OPEN"
     },
