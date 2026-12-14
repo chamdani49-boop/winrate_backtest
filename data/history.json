@@ -952433,5 +952433,162 @@
         "stochD": 53.4
       }
     }
+  },
+  {
+    "id": "PORTOUSDT-1797229799999",
+    "engine": "konsepku",
+    "pair": "PORTOUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.31,
+    "slInit": 0.33225,
+    "tp1": 0.28775,
+    "tp2": 0.273999,
+    "tp3": 0.251749,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-14T06:30:00.000Z",
+    "exitTime": "2026-12-14T12:18:10.935Z",
+    "exit": 0.33225,
+    "bars": 23,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -7.177,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 69,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 46.5,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 47 < 50",
+        "StochRSI K 30 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 50)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 46.5,
+      "stochK": 30.4,
+      "stochD": 32.5,
+      "stochFrom": 77.9,
+      "macdDif": -0.00197463,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 49.5,
+        "macdDif": 0.02194031,
+        "stochK": 7.2,
+        "stochD": 17.7
+      }
+    }
+  },
+  {
+    "id": "PORTOUSDT-smc-1797237899999",
+    "engine": "smc",
+    "pair": "PORTOUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 0.3,
+    "slInit": 0.332,
+    "tp1": 0.268,
+    "tp2": 0.248224,
+    "tp3": 0.216224,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-14T08:45:00.000Z",
+    "exitTime": "2026-12-14T12:18:10.935Z",
+    "exit": 0.332,
+    "bars": 14,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -10.667,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 92,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 40.6,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "CHoCH bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 0.307 – 0.33",
+        "FVG 0.308 – 0.313 (0.63× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 41 < 50",
+        "StochRSI K 56 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 49)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 40.6,
+      "stochK": 55.8,
+      "stochD": 58.1,
+      "stochFrom": 61,
+      "macdDif": -0.00376553,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 49.1,
+        "macdDif": 0.01794436,
+        "stochK": 0,
+        "stochD": 8
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bearish",
+        "level": 0.306,
+        "ageBars": 6,
+        "ob": {
+          "lo": 0.307,
+          "hi": 0.33
+        },
+        "fvg": {
+          "lo": 0.308,
+          "hi": 0.313
+        },
+        "fvgAtr": 0.63,
+        "dispAtr": 1
+      }
+    }
   }
 ]
