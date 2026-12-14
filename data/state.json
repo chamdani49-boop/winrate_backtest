@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T09:05:35.263Z",
+  "updatedAt": "2026-12-14T09:11:11.099Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -4689,102 +4689,6 @@
       "status": "OPEN"
     },
     {
-      "id": "SEIUSDT-smc-1797229799999",
-      "engine": "smc",
-      "pair": "SEIUSDT",
-      "dir": "BUY",
-      "strategy": "SMC_LONG",
-      "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
-      "strategyShort": "SMC-LONG",
-      "entry": 0.03052,
-      "slInit": 0.029989,
-      "sl": 0.029989,
-      "tp1": 0.031051,
-      "tp2": 0.03138,
-      "tp3": 0.031911,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00013286,
-      "atrPct": 0.44,
-      "openTime": "2026-12-14T06:30:00.000Z",
-      "openCandleCloseT": 1797229800000,
-      "checkFromCloseT": 1797238799999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 81,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 60.1,
-        "macd": "fading_up",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "BOS bullish 15m · bias struktur 4H bullish",
-          "Retest Order Block 0.03024 – 0.03038",
-          "FVG 0.0303 – 0.03032 (0.15× ATR)",
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 60 > 50",
-          "StochRSI K 39 cross↑",
-          "MACD fading_up",
-          "Acuan 4H bullish (RSI 55)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 60.1,
-        "stochK": 39,
-        "stochD": 34.6,
-        "stochFrom": 31.8,
-        "macdDif": 0.00014019,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 54.5,
-          "macdDif": -0.00015884,
-          "stochK": 95,
-          "stochD": 87.5
-        },
-        "smc": {
-          "kind": "BOS",
-          "bias4h": "bullish",
-          "level": 0.03049,
-          "ageBars": 6,
-          "ob": {
-            "lo": 0.03024,
-            "hi": 0.03038
-          },
-          "fvg": {
-            "lo": 0.0303,
-            "hi": 0.03032
-          },
-          "fvgAtr": 0.15,
-          "dispAtr": 0.6
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 10,
-      "lastPrice": 0.03007,
-      "lastPriceTime": "2026-12-14T08:59:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "PORTOUSDT-1797229799999",
       "engine": "konsepku",
       "pair": "PORTOUSDT",
@@ -5583,7 +5487,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.00614,
       "slInit": 0.00574286,
-      "sl": 0.00574286,
+      "sl": 0.00614,
       "tp1": 0.00653714,
       "tp2": 0.00678258,
       "tp3": 0.00717972,
@@ -5642,12 +5546,14 @@
           "stochD": 20.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 3.234039087947888,
+      "remaining": 0.5,
       "bars": 0,
-      "lastPrice": 0.00614,
-      "lastPriceTime": "2026-12-14T09:00:00.000Z",
+      "lastPrice": 0.00615,
+      "lastPriceTime": "2026-12-14T08:59:59.999Z",
       "status": "OPEN"
     }
   ]
