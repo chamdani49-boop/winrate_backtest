@@ -949729,5 +949729,89 @@
         "stochD": 12.1
       }
     }
+  },
+  {
+    "id": "UUSDT-smc-1796949899999",
+    "engine": "smc",
+    "pair": "UUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: CHoCH↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 1.0008,
+    "slInit": 1.00026,
+    "tp1": 1.00134,
+    "tp2": 1.00168,
+    "tp3": 1.00222,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-11T00:45:00.000Z",
+    "exitTime": "2026-12-14T00:46:13.641Z",
+    "exit": 1.0006,
+    "bars": 288,
+    "tpHits": [],
+    "closedBy": "TIMEOUT",
+    "pnl_pct": -0.02,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 82,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "RANGE",
+        "W": "RANGE",
+        "4H": "RANGE",
+        "1H": "RANGE"
+      },
+      "rsi": 56.8,
+      "macd": "rising",
+      "ma200": "ABOVE",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "CHoCH bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 1.0005 – 1.0006",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 57 > 50",
+        "StochRSI K 55 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 57)",
+        "Daily range",
+        "1H range",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 56.8,
+      "stochK": 54.7,
+      "stochD": 48.5,
+      "stochFrom": 28.7,
+      "macdDif": 0.00003014,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 57,
+        "macdDif": 0.00007273,
+        "stochK": 63.2,
+        "stochD": 53.8
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bullish",
+        "level": 1.0007,
+        "ageBars": 34,
+        "ob": {
+          "lo": 1.0005,
+          "hi": 1.0006
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 1.47
+      }
+    }
   }
 ]
