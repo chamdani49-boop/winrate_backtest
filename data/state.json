@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:31:34.795Z",
+  "updatedAt": "2026-12-14T22:37:28.590Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -157,83 +157,6 @@
       "status": "OPEN"
     },
     {
-      "id": "UNIUSDT-1797137999999",
-      "engine": "konsepku",
-      "pair": "UNIUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 3.945,
-      "slInit": 3.79786,
-      "sl": 3.79786,
-      "tp1": 4.09214,
-      "tp2": 4.18308,
-      "tp3": 4.33022,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.036786,
-      "atrPct": 0.93,
-      "openTime": "2026-12-13T05:00:00.000Z",
-      "openCandleCloseT": 1797138000000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 82,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 66.1,
-        "macd": "fading_up",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 66 > 50",
-          "StochRSI K 20 cross↑",
-          "MACD fading_up",
-          "Acuan 4H bullish (RSI 56)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 66.1,
-        "stochK": 20.1,
-        "stochD": 17.4,
-        "stochFrom": 14.2,
-        "macdDif": 0.03206772,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 55.8,
-          "macdDif": -0.02578409,
-          "stochK": 95,
-          "stochD": 94.3
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 166,
-      "lastPrice": 3.821,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "PROMUSDT-1797153299999",
       "engine": "konsepku",
       "pair": "PROMUSDT",
@@ -322,7 +245,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00495,
       "slInit": 0.00514143,
-      "sl": 0.00495,
+      "sl": 0.00475857,
       "tp1": 0.00475857,
       "tp2": 0.00464027,
       "tp3": 0.00444884,
@@ -382,185 +305,13 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.9336363636363658,
-      "remaining": 0.5,
+      "realizedPct": 3.4979292929292964,
+      "remaining": 0.25,
       "bars": 147,
       "lastPrice": 0.0047,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "ENSUSDT-smc-1797161399999",
-      "engine": "smc",
-      "pair": "ENSUSDT",
-      "dir": "BUY",
-      "strategy": "SMC_LONG",
-      "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
-      "strategyShort": "SMC-LONG",
-      "entry": 2.91,
-      "slInit": 2.75,
-      "sl": 2.75,
-      "tp1": 3.07,
-      "tp2": 3.16888,
-      "tp3": 3.32888,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.04,
-      "atrPct": 1.37,
-      "openTime": "2026-12-13T11:30:00.000Z",
-      "openCandleCloseT": 1797161400000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 89,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 63.9,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "BOS bullish 15m · bias struktur 4H bullish",
-          "Retest Order Block 2.83 – 2.84",
-          "FVG 2.84 – 2.85 (0.25× ATR)",
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 64 > 50",
-          "StochRSI K 42 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 56)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 63.9,
-        "stochK": 41.7,
-        "stochD": 36.6,
-        "stochFrom": 3.3,
-        "macdDif": 0.02267016,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 55.8,
-          "macdDif": -0.01959635,
-          "stochK": 81.3,
-          "stochD": 79.9
-        },
-        "smc": {
-          "kind": "BOS",
-          "bias4h": "bullish",
-          "level": 2.88,
-          "ageBars": 13,
-          "ob": {
-            "lo": 2.83,
-            "hi": 2.84
-          },
-          "fvg": {
-            "lo": 2.84,
-            "hi": 2.85
-          },
-          "fvgAtr": 0.25,
-          "dispAtr": 1
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 140,
-      "lastPrice": 2.78,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "ENSUSDT-1797161399999",
-      "engine": "konsepku",
-      "pair": "ENSUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 2.91,
-      "slInit": 2.75,
-      "sl": 2.75,
-      "tp1": 3.07,
-      "tp2": 3.16888,
-      "tp3": 3.32888,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.04,
-      "atrPct": 1.37,
-      "openTime": "2026-12-13T11:30:00.000Z",
-      "openCandleCloseT": 1797161400000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 81,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 63.9,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 64 > 50",
-          "StochRSI K 42 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 56)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 63.9,
-        "stochK": 41.7,
-        "stochD": 36.6,
-        "stochFrom": 3.3,
-        "macdDif": 0.02267016,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 55.8,
-          "macdDif": -0.01959635,
-          "stochK": 81.3,
-          "stochD": 79.9
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 140,
-      "lastPrice": 2.78,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
@@ -1379,7 +1130,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 17.27,
       "slInit": 17.87286,
-      "sl": 17.27,
+      "sl": 16.66714,
       "tp1": 16.66714,
       "tp2": 16.29458,
       "tp3": 15.69172,
@@ -1439,10 +1190,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.7453966415749849,
-      "remaining": 0.5,
+      "realizedPct": 3.15741169658367,
+      "remaining": 0.25,
       "bars": 41,
       "lastPrice": 16.63,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -1535,7 +1287,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.3912,
       "slInit": 0.401427,
-      "sl": 0.401427,
+      "sl": 0.3912,
       "tp1": 0.380973,
       "tp2": 0.374653,
       "tp3": 0.364426,
@@ -1594,87 +1346,13 @@
           "stochD": 41.1
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.307131901840489,
+      "remaining": 0.5,
       "bars": 39,
       "lastPrice": 0.383,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "HYPEUSDT-1797255899999",
-      "engine": "konsepku",
-      "pair": "HYPEUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 62.4,
-      "slInit": 60.89339,
-      "sl": 60.89339,
-      "tp1": 63.90661,
-      "tp2": 64.83769,
-      "tp3": 66.3443,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.466429,
-      "atrPct": 0.75,
-      "openTime": "2026-12-14T13:45:00.000Z",
-      "openCandleCloseT": 1797255900000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 84,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "UPTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 60.5,
-        "macd": "rising",
-        "ma200": null,
-        "structure": "BULLISH",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 61 > 50",
-          "StochRSI K 35 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 56)",
-          "Daily downtrend",
-          "1H uptrend"
-        ]
-      },
-      "reasons": {
-        "rsi": 60.5,
-        "stochK": 35.3,
-        "stochD": 22.4,
-        "stochFrom": 14.1,
-        "macdDif": 0.18450529,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 56.2,
-          "macdDif": 0.27835663,
-          "stochK": 75.6,
-          "stochD": 73.3
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 35,
-      "lastPrice": 61.25,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
@@ -1688,7 +1366,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00000359,
       "slInit": 0.0000036757,
-      "sl": 0.0000036757,
+      "sl": 0.0000035043,
       "tp1": 0.0000035043,
       "tp2": 0.0000034513,
       "tp3": 0.0000033656,
@@ -1747,9 +1425,12 @@
           "stochD": 70.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1",
+        "TP2"
+      ],
+      "realizedPct": 2.1594707520891347,
+      "remaining": 0.25,
       "bars": 35,
       "lastPrice": 0.00000354,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -1832,185 +1513,6 @@
       "status": "OPEN"
     },
     {
-      "id": "ZECUSDT-smc-1797263999999",
-      "engine": "smc",
-      "pair": "ZECUSDT",
-      "dir": "SELL",
-      "strategy": "SMC_SHORT",
-      "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
-      "strategyShort": "SMC-SHORT",
-      "entry": 697.26,
-      "slInit": 720.64214,
-      "sl": 673.87786,
-      "tp1": 673.87786,
-      "tp2": 659.42769,
-      "tp3": 636.04555,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 6.60857,
-      "atrPct": 0.95,
-      "openTime": "2026-12-14T16:00:00.000Z",
-      "openCandleCloseT": 1797264000000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 100,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 38.9,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "BOS bearish 15m · bias struktur 4H bearish",
-          "Retest Order Block 713.03 – 718.64",
-          "FVG 703.48 – 704.96 (0.22× ATR)",
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 39 < 50",
-          "StochRSI K 66 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 38)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 38.9,
-        "stochK": 66.3,
-        "stochD": 74.3,
-        "stochFrom": 82.4,
-        "macdDif": -3.55972667,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 38.2,
-          "macdDif": -12.92896514,
-          "stochK": 12.5,
-          "stochD": 21.7
-        },
-        "smc": {
-          "kind": "BOS",
-          "bias4h": "bearish",
-          "level": 701.31,
-          "ageBars": 6,
-          "ob": {
-            "lo": 713.03,
-            "hi": 718.64
-          },
-          "fvg": {
-            "lo": 703.48,
-            "hi": 704.96
-          },
-          "fvgAtr": 0.22,
-          "dispAtr": 0.94
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 3.033179516966407,
-      "remaining": 0.25,
-      "bars": 26,
-      "lastPrice": 655.32,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "ZECUSDT-1797263999999",
-      "engine": "konsepku",
-      "pair": "ZECUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 697.26,
-      "slInit": 720.64214,
-      "sl": 673.87786,
-      "tp1": 673.87786,
-      "tp2": 659.42769,
-      "tp3": 636.04555,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 6.60857,
-      "atrPct": 0.95,
-      "openTime": "2026-12-14T16:00:00.000Z",
-      "openCandleCloseT": 1797264000000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 95,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 38.9,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 39 < 50",
-          "StochRSI K 66 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 38)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 38.9,
-        "stochK": 66.3,
-        "stochD": 74.3,
-        "stochFrom": 82.4,
-        "macdDif": -3.55972667,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 38.2,
-          "macdDif": -12.92896514,
-          "stochK": 12.5,
-          "stochD": 21.7
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 3.033179516966407,
-      "remaining": 0.25,
-      "bars": 26,
-      "lastPrice": 655.32,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "牛来USDT-1797263999999",
       "engine": "konsepku",
       "pair": "牛来USDT",
@@ -2020,7 +1522,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.0327,
       "slInit": 0.033911,
-      "sl": 0.033911,
+      "sl": 0.0327,
       "tp1": 0.031489,
       "tp2": 0.03074,
       "tp3": 0.029528,
@@ -2078,9 +1580,11 @@
           "stochD": 5.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.8516819571865395,
+      "remaining": 0.5,
       "bars": 26,
       "lastPrice": 0.03164,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2172,7 +1676,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.0144,
       "slInit": 0.014934,
-      "sl": 0.0144,
+      "sl": 0.013866,
       "tp1": 0.013866,
       "tp2": 0.013536,
       "tp3": 0.013002,
@@ -2232,10 +1736,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.8541666666666659,
-      "remaining": 0.5,
+      "realizedPct": 3.354166666666666,
+      "remaining": 0.25,
       "bars": 26,
       "lastPrice": 0.0138,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2251,7 +1756,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 97.09,
       "slInit": 99.86,
-      "sl": 99.86,
+      "sl": 97.09,
       "tp1": 94.32,
       "tp2": 92.60814,
       "tp3": 89.83814,
@@ -2309,9 +1814,11 @@
           "stochD": 12
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.4265114841899322,
+      "remaining": 0.5,
       "bars": 25,
       "lastPrice": 94.81,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2398,7 +1905,7 @@
       "strategyShort": "SMC-SHORT",
       "entry": 1.455,
       "slInit": 1.48713,
-      "sl": 1.48713,
+      "sl": 1.455,
       "tp1": 1.42288,
       "tp2": 1.40302,
       "tp3": 1.3709,
@@ -2472,9 +1979,11 @@
           "dispAtr": 0.59
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.1037800687285275,
+      "remaining": 0.5,
       "bars": 24,
       "lastPrice": 1.436,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2490,7 +1999,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.455,
       "slInit": 1.48713,
-      "sl": 1.48713,
+      "sl": 1.455,
       "tp1": 1.42288,
       "tp2": 1.40302,
       "tp3": 1.3709,
@@ -2549,90 +2058,13 @@
           "stochD": 38.1
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 24,
-      "lastPrice": 1.436,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "BONKUSDT-1797265799999",
-      "engine": "konsepku",
-      "pair": "BONKUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.00000187,
-      "slInit": 0.0000019034,
-      "sl": 0.00000187,
-      "tp1": 0.0000018366,
-      "tp2": 0.000001816,
-      "tp3": 0.0000017826,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 1.3571e-8,
-      "atrPct": 0.73,
-      "openTime": "2026-12-14T16:30:00.000Z",
-      "openCandleCloseT": 1797265800000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 79,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 40.6,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 41 < 50",
-          "StochRSI K 27 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 46)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 40.6,
-        "stochK": 27,
-        "stochD": 37.3,
-        "stochFrom": 100,
-        "macdDif": 0,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 46.4,
-          "macdDif": 0,
-          "stochK": 20.7,
-          "stochD": 28.1
-        }
-      },
       "tpHits": [
         "TP1"
       ],
-      "realizedPct": 0.8930481283422508,
+      "realizedPct": 1.1037800687285275,
       "remaining": 0.5,
       "bars": 24,
-      "lastPrice": 0.00000182,
+      "lastPrice": 1.436,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
@@ -2646,7 +2078,7 @@
       "strategyShort": "SMC-SHORT",
       "entry": 114.02,
       "slInit": 117.04286,
-      "sl": 117.04286,
+      "sl": 114.02,
       "tp1": 110.99714,
       "tp2": 109.12902,
       "tp3": 106.10616,
@@ -2720,9 +2152,11 @@
           "dispAtr": 1.42
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.3255832310121007,
+      "remaining": 0.5,
       "bars": 23,
       "lastPrice": 111.8,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2815,7 +2249,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 114.02,
       "slInit": 117.04286,
-      "sl": 117.04286,
+      "sl": 114.02,
       "tp1": 110.99714,
       "tp2": 109.12902,
       "tp3": 106.10616,
@@ -2874,9 +2308,11 @@
           "stochD": 35.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.3255832310121007,
+      "remaining": 0.5,
       "bars": 23,
       "lastPrice": 111.8,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -2892,7 +2328,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 88.08,
       "slInit": 90.56321,
-      "sl": 90.56321,
+      "sl": 88.08,
       "tp1": 85.59679,
       "tp2": 84.06216,
       "tp3": 81.57895,
@@ -2951,88 +2387,13 @@
           "stochD": 67.7
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.4096332879200726,
+      "remaining": 0.5,
       "bars": 22,
       "lastPrice": 87.05,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "LAUSDT-1797267599999",
-      "engine": "konsepku",
-      "pair": "LAUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.0304,
-      "slInit": 0.029091,
-      "sl": 0.029091,
-      "tp1": 0.031709,
-      "tp2": 0.032518,
-      "tp3": 0.033827,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00043571,
-      "atrPct": 1.43,
-      "openTime": "2026-12-14T17:00:00.000Z",
-      "openCandleCloseT": 1797267600000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 76,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 65.6,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 66 > 50",
-          "StochRSI K 75 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 52)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 65.6,
-        "stochK": 74.6,
-        "stochD": 73,
-        "stochFrom": 68.4,
-        "macdDif": 0.00016449,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 52.4,
-          "macdDif": -0.00021273,
-          "stochK": 87.4,
-          "stochD": 83.7
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 22,
-      "lastPrice": 0.0294,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
@@ -3110,83 +2471,6 @@
       "remaining": 1,
       "bars": 21,
       "lastPrice": 0.000672,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "AUSDT-1797269399999",
-      "engine": "konsepku",
-      "pair": "AUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.0561,
-      "slInit": 0.054366,
-      "sl": 0.054366,
-      "tp1": 0.057834,
-      "tp2": 0.058905,
-      "tp3": 0.060639,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00053571,
-      "atrPct": 0.95,
-      "openTime": "2026-12-14T17:30:00.000Z",
-      "openCandleCloseT": 1797269400000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 87,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "UPTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 61.9,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "BULLISH",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 62 > 50",
-          "StochRSI K 40 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 62)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 61.9,
-        "stochK": 39.6,
-        "stochD": 35,
-        "stochFrom": 24,
-        "macdDif": 0.00023303,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 62.2,
-          "macdDif": 0.00028213,
-          "stochK": 95.6,
-          "stochD": 90.7
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 20,
-      "lastPrice": 0.0547,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
@@ -3276,7 +2560,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1207,
       "slInit": 0.1231,
-      "sl": 0.1231,
+      "sl": 0.1207,
       "tp1": 0.1183,
       "tp2": 0.116817,
       "tp3": 0.114417,
@@ -3335,9 +2619,11 @@
           "stochD": 6.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9942004971002483,
+      "remaining": 0.5,
       "bars": 18,
       "lastPrice": 0.1198,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3353,7 +2639,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.3331,
       "slInit": 0.340468,
-      "sl": 0.3331,
+      "sl": 0.325732,
       "tp1": 0.325732,
       "tp2": 0.321179,
       "tp3": 0.313811,
@@ -3412,10 +2698,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.105974181927347,
-      "remaining": 0.5,
+      "realizedPct": 2.000675472830981,
+      "remaining": 0.25,
       "bars": 18,
       "lastPrice": 0.3257,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3525,7 +2812,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1195,
       "slInit": 0.123586,
-      "sl": 0.123586,
+      "sl": 0.1195,
       "tp1": 0.115414,
       "tp2": 0.112889,
       "tp3": 0.108804,
@@ -3584,9 +2871,11 @@
           "stochD": 54.1
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.7096234309623402,
+      "remaining": 0.5,
       "bars": 12,
       "lastPrice": 0.1179,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3602,7 +2891,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.867,
       "slInit": 1.91357,
-      "sl": 1.91357,
+      "sl": 1.867,
       "tp1": 1.82043,
       "tp2": 1.79165,
       "tp3": 1.74508,
@@ -3661,9 +2950,11 @@
           "stochD": 51.1
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.2471880021424746,
+      "remaining": 0.5,
       "bars": 11,
       "lastPrice": 1.857,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3679,7 +2970,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 27.67,
       "slInit": 28.29571,
-      "sl": 28.29571,
+      "sl": 27.04429,
       "tp1": 27.04429,
       "tp2": 26.65759,
       "tp3": 26.03188,
@@ -3738,9 +3029,12 @@
           "stochD": 20.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1",
+        "TP2"
+      ],
+      "realizedPct": 2.045383086375141,
+      "remaining": 0.25,
       "bars": 9,
       "lastPrice": 27.08,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3756,7 +3050,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.563,
       "slInit": 0.575629,
-      "sl": 0.575629,
+      "sl": 0.563,
       "tp1": 0.550371,
       "tp2": 0.542567,
       "tp3": 0.529938,
@@ -3815,9 +3109,11 @@
           "stochD": 8.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.1215808170515003,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.5569,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3833,7 +3129,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 442.24,
       "slInit": 448.88,
-      "sl": 448.88,
+      "sl": 442.24,
       "tp1": 435.6,
       "tp2": 431.49648,
       "tp3": 424.85648,
@@ -3892,9 +3188,11 @@
           "stochD": 7.7
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.7507235890014456,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 439.4,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -3910,7 +3208,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00000319,
       "slInit": 0.0000032643,
-      "sl": 0.0000032643,
+      "sl": 0.00000319,
       "tp1": 0.0000031157,
       "tp2": 0.0000030698,
       "tp3": 0.0000029955,
@@ -3969,9 +3267,11 @@
           "stochD": 60.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.164576802507835,
+      "remaining": 0.5,
       "bars": 9,
       "lastPrice": 0.00000318,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4064,7 +3364,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1897,
       "slInit": 0.193243,
-      "sl": 0.193243,
+      "sl": 0.1897,
       "tp1": 0.186157,
       "tp2": 0.183968,
       "tp3": 0.180425,
@@ -4123,9 +3423,11 @@
           "stochD": 33.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9338429098576748,
+      "remaining": 0.5,
       "bars": 8,
       "lastPrice": 0.1878,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4141,7 +3443,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.05947,
       "slInit": 0.060496,
-      "sl": 0.060496,
+      "sl": 0.058444,
       "tp1": 0.058444,
       "tp2": 0.05781,
       "tp3": 0.056785,
@@ -4200,9 +3502,12 @@
           "stochD": 14.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1",
+        "TP2"
+      ],
+      "realizedPct": 1.5604506473852362,
+      "remaining": 0.25,
       "bars": 8,
       "lastPrice": 0.05882,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4313,7 +3618,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.03554,
       "slInit": 0.036406,
-      "sl": 0.036406,
+      "sl": 0.03554,
       "tp1": 0.034674,
       "tp2": 0.034139,
       "tp3": 0.033274,
@@ -4372,9 +3677,11 @@
           "stochD": 18.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.2183455261676963,
+      "remaining": 0.5,
       "bars": 8,
       "lastPrice": 0.03501,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4467,7 +3774,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1438.04,
       "slInit": 1462.317,
-      "sl": 1462.317,
+      "sl": 1413.763,
       "tp1": 1413.763,
       "tp2": 1398.76,
       "tp3": 1374.482,
@@ -4526,9 +3833,12 @@
           "stochD": 23.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1",
+        "TP2"
+      ],
+      "realizedPct": 1.5269742149036198,
+      "remaining": 0.25,
       "bars": 8,
       "lastPrice": 1420.24,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4544,7 +3854,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1595.59,
       "slInit": 1618.37,
-      "sl": 1595.59,
+      "sl": 1572.81,
       "tp1": 1572.81,
       "tp2": 1558.732,
       "tp3": 1535.952,
@@ -4604,10 +3914,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 0.7138425284690921,
-      "remaining": 0.5,
+      "realizedPct": 1.29134050727317,
+      "remaining": 0.25,
       "bars": 8,
       "lastPrice": 1577.8,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4699,7 +4010,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 46610.55,
       "slInit": 47337.43,
-      "sl": 47337.43,
+      "sl": 46610.55,
       "tp1": 45883.67,
       "tp2": 45434.458,
       "tp3": 44707.578,
@@ -4758,9 +4069,11 @@
           "stochD": 3.2
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.7797376345054977,
+      "remaining": 0.5,
       "bars": 8,
       "lastPrice": 46303.17,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4776,7 +4089,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 46585.21,
       "slInit": 47231.35,
-      "sl": 47231.35,
+      "sl": 46585.21,
       "tp1": 45939.07,
       "tp2": 45539.755,
       "tp3": 44893.615,
@@ -4835,9 +4148,11 @@
           "stochD": 2.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.693503367270427,
+      "remaining": 0.5,
       "bars": 8,
       "lastPrice": 46302.36,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4853,7 +4168,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 11.94,
       "slInit": 12.1,
-      "sl": 11.94,
+      "sl": 11.78,
       "tp1": 11.78,
       "tp2": 11.68112,
       "tp3": 11.52112,
@@ -4913,10 +4228,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 0.6700167504187611,
-      "remaining": 0.5,
+      "realizedPct": 1.2120603015075373,
+      "remaining": 0.25,
       "bars": 8,
       "lastPrice": 11.79,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -4932,7 +4248,7 @@
       "strategyShort": "SMC-SHORT",
       "entry": 0.003059,
       "slInit": 0.00314471,
-      "sl": 0.00314471,
+      "sl": 0.003059,
       "tp1": 0.00297329,
       "tp2": 0.00292031,
       "tp3": 0.0028346,
@@ -5006,9 +4322,11 @@
           "dispAtr": 0.89
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.4009480222294888,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 0.003033,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -5024,7 +4342,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.009,
       "slInit": 1.031,
-      "sl": 1.031,
+      "sl": 1.009,
       "tp1": 0.987,
       "tp2": 0.973404,
       "tp3": 0.951404,
@@ -5083,9 +4401,11 @@
           "stochD": 47.7
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.090188305252721,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 1.003,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -5101,7 +4421,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.003059,
       "slInit": 0.00314471,
-      "sl": 0.00314471,
+      "sl": 0.003059,
       "tp1": 0.00297329,
       "tp2": 0.00292031,
       "tp3": 0.0028346,
@@ -5160,9 +4480,11 @@
           "stochD": 29.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.4009480222294888,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 0.003033,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -5178,7 +4500,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.1199,
       "slInit": 0.122071,
-      "sl": 0.122071,
+      "sl": 0.1199,
       "tp1": 0.117729,
       "tp2": 0.116387,
       "tp3": 0.114215,
@@ -5237,9 +4559,11 @@
           "stochD": 51.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.905337781484573,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 0.1191,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -5255,7 +4579,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.04656,
       "slInit": 0.047474,
-      "sl": 0.047474,
+      "sl": 0.04656,
       "tp1": 0.045646,
       "tp2": 0.045081,
       "tp3": 0.044166,
@@ -5314,9 +4638,11 @@
           "stochD": 18.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9815292096219912,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 0.0463,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -5934,83 +5260,6 @@
       "status": "OPEN"
     },
     {
-      "id": "XUSDUSDT-1797285599999",
-      "engine": "konsepku",
-      "pair": "XUSDUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 1.0008,
-      "slInit": 1.00066,
-      "sl": 1.00066,
-      "tp1": 1.00094,
-      "tp2": 1.00103,
-      "tp3": 1.00117,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.0000357143,
-      "atrPct": 0,
-      "openTime": "2026-12-14T22:00:00.000Z",
-      "openCandleCloseT": 1797285600000,
-      "checkFromCloseT": 1797287399999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 73,
-        "validity": "MODERATE",
-        "positionSize": "0.5-1% (Conservative)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "RANGE",
-          "W": "RANGE",
-          "4H": "RANGE",
-          "1H": "RANGE"
-        },
-        "rsi": 63.5,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 64 > 50",
-          "StochRSI K 51 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 53)",
-          "Daily range",
-          "1H range",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 63.5,
-        "stochK": 50.9,
-        "stochD": 38.9,
-        "stochFrom": 32.8,
-        "macdDif": 0.00003872,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 53.4,
-          "macdDif": -0.00000323,
-          "stochK": 75.4,
-          "stochD": 65.3
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 2,
-      "lastPrice": 1.0008,
-      "lastPriceTime": "2026-12-14T22:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "ZAMAUSDT-1797286499999",
       "engine": "konsepku",
       "pair": "ZAMAUSDT",
@@ -6020,7 +5269,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.03357,
       "slInit": 0.034424,
-      "sl": 0.034424,
+      "sl": 0.03357,
       "tp1": 0.032716,
       "tp2": 0.032188,
       "tp3": 0.031333,
@@ -6079,9 +5328,11 @@
           "stochD": 36.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.271969019958297,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 0.03343,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -6097,7 +5348,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.0022,
       "slInit": 0.00224,
-      "sl": 0.00224,
+      "sl": 0.00216,
       "tp1": 0.00216,
       "tp2": 0.00213528,
       "tp3": 0.00209528,
@@ -6156,9 +5407,12 @@
           "stochD": 51.9
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1",
+        "TP2"
+      ],
+      "realizedPct": 1.6445454545454605,
+      "remaining": 0.25,
       "bars": 1,
       "lastPrice": 0.00219,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -6328,7 +5582,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00001376,
       "slInit": 0.0000139571,
-      "sl": 0.0000139571,
+      "sl": 0.00001376,
       "tp1": 0.0000135629,
       "tp2": 0.000013441,
       "tp3": 0.0000132439,
@@ -6387,9 +5641,11 @@
           "stochD": 40.8
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.7162063953488379,
+      "remaining": 0.5,
       "bars": 1,
       "lastPrice": 0.00001377,
       "lastPriceTime": "2026-12-14T22:29:59.999Z",
@@ -6957,7 +6213,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.755,
       "slInit": 0.768714,
-      "sl": 0.768714,
+      "sl": 0.755,
       "tp1": 0.741286,
       "tp2": 0.73281,
       "tp3": 0.719096,
@@ -7016,12 +6272,14 @@
           "stochD": 14.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.9082119205298016,
+      "remaining": 0.5,
       "bars": 0,
-      "lastPrice": 0.755,
-      "lastPriceTime": "2026-12-14T22:30:00.000Z",
+      "lastPrice": 0.7549,
+      "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7034,7 +6292,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 182.3,
       "slInit": 184.92857,
-      "sl": 184.92857,
+      "sl": 182.3,
       "tp1": 179.67143,
       "tp2": 178.04697,
       "tp3": 175.4184,
@@ -7093,12 +6351,14 @@
           "stochD": 12.6
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.7209462424574944,
+      "remaining": 0.5,
       "bars": 0,
-      "lastPrice": 182.3,
-      "lastPriceTime": "2026-12-14T22:30:00.000Z",
+      "lastPrice": 182.4,
+      "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7111,7 +6371,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.01071,
       "slInit": 0.011013,
-      "sl": 0.011013,
+      "sl": 0.01071,
       "tp1": 0.010407,
       "tp2": 0.01022,
       "tp3": 0.00991712,
@@ -7170,12 +6430,14 @@
           "stochD": 61.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.4145658263305376,
+      "remaining": 0.5,
       "bars": 0,
       "lastPrice": 0.01071,
-      "lastPriceTime": "2026-12-14T22:30:00.000Z",
+      "lastPriceTime": "2026-12-14T22:29:59.999Z",
       "status": "OPEN"
     }
   ]
