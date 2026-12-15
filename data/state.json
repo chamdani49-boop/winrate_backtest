@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T02:32:52.145Z",
+  "updatedAt": "2026-12-15T02:38:47.081Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -808,7 +808,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.2782,
       "slInit": 0.276914,
-      "sl": 0.276914,
+      "sl": 0.2782,
       "tp1": 0.279486,
       "tp2": 0.28028,
       "tp3": 0.281566,
@@ -867,9 +867,11 @@
           "stochD": 98.5
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 0.23112868439971412,
+      "remaining": 0.5,
       "bars": 68,
       "lastPrice": 0.2789,
       "lastPriceTime": "2026-12-15T02:29:59.999Z",
@@ -6747,162 +6749,6 @@
       "status": "OPEN"
     },
     {
-      "id": "EULUSDT-1797298199999",
-      "engine": "konsepku",
-      "pair": "EULUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 0.699,
-      "slInit": 0.718982,
-      "sl": 0.718982,
-      "tp1": 0.679018,
-      "tp2": 0.666669,
-      "tp3": 0.646687,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.00792857,
-      "atrPct": 1.13,
-      "openTime": "2026-12-15T01:30:00.000Z",
-      "openCandleCloseT": 1797298200000,
-      "checkFromCloseT": 1797301799999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 84,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 41.9,
-        "macd": "falling",
-        "ma200": "BELOW",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 42 < 50",
-          "StochRSI K 36 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 45)",
-          "Daily downtrend",
-          "1H downtrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 41.9,
-        "stochK": 36.1,
-        "stochD": 37,
-        "stochFrom": 67.9,
-        "macdDif": -0.00240725,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 45,
-          "macdDif": -0.00131828,
-          "stochK": 16.4,
-          "stochD": 27.4
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 4,
-      "lastPrice": 0.707,
-      "lastPriceTime": "2026-12-15T02:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "MANTRAUSDT-1797299099999",
-      "engine": "konsepku",
-      "pair": "MANTRAUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.00154,
-      "slInit": 0.00135143,
-      "sl": 0.00154,
-      "tp1": 0.00172857,
-      "tp2": 0.00184511,
-      "tp3": 0.00203368,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.0000471429,
-      "atrPct": 3.06,
-      "openTime": "2026-12-15T01:45:00.000Z",
-      "openCandleCloseT": 1797299100000,
-      "checkFromCloseT": 1797301799999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 79,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 73.9,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 74 > 50",
-          "StochRSI K 75 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 51)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 73.9,
-        "stochK": 75.1,
-        "stochD": 67.7,
-        "stochFrom": 63.8,
-        "macdDif": 0.00004618,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 51.4,
-          "macdDif": -0.00007837,
-          "stochK": 83.5,
-          "stochD": 68.2
-        }
-      },
-      "tpHits": [
-        "TP1"
-      ],
-      "realizedPct": 6.1224025974026,
-      "remaining": 0.5,
-      "bars": 3,
-      "lastPrice": 0.00169,
-      "lastPriceTime": "2026-12-15T02:29:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "DYMUSDT-1797300899999",
       "engine": "konsepku",
       "pair": "DYMUSDT",
@@ -7051,8 +6897,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.727,
-      "lastPriceTime": "2026-12-15T02:30:00.000Z",
+      "lastPrice": 0.726,
+      "lastPriceTime": "2026-12-15T02:29:59.999Z",
       "status": "OPEN"
     }
   ]
