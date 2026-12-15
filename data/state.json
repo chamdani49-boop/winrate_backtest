@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:51:13.204Z",
+  "updatedAt": "2026-12-15T01:57:13.684Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -1039,7 +1039,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.3912,
       "slInit": 0.401427,
-      "sl": 0.3912,
+      "sl": 0.380973,
       "tp1": 0.380973,
       "tp2": 0.374653,
       "tp3": 0.364426,
@@ -1099,10 +1099,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.307131901840489,
-      "remaining": 0.5,
+      "realizedPct": 2.3645833333333304,
+      "remaining": 0.25,
       "bars": 52,
       "lastPrice": 0.3774,
       "lastPriceTime": "2026-12-15T01:44:59.999Z",
@@ -1659,179 +1660,6 @@
       "remaining": 0.25,
       "bars": 37,
       "lastPrice": 1.379,
-      "lastPriceTime": "2026-12-15T01:44:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "QNTUSDT-smc-1797266699999",
-      "engine": "smc",
-      "pair": "QNTUSDT",
-      "dir": "SELL",
-      "strategy": "SMC_SHORT",
-      "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block · bias struktur 4H · TP Fibonacci",
-      "strategyShort": "SMC-SHORT",
-      "entry": 114.02,
-      "slInit": 117.04286,
-      "sl": 114.02,
-      "tp1": 110.99714,
-      "tp2": 109.12902,
-      "tp3": 106.10616,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.755714,
-      "atrPct": 0.66,
-      "openTime": "2026-12-14T16:45:00.000Z",
-      "openCandleCloseT": 1797266700000,
-      "checkFromCloseT": 1797299099999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 100,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 30.6,
-        "macd": "falling",
-        "ma200": "ABOVE",
-        "structure": "BEARISH",
-        "reasons": [
-          "BOS bearish 15m · bias struktur 4H bearish",
-          "Retest Order Block 115.79 – 116.17",
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 31 < 50",
-          "StochRSI K 48 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 44)",
-          "Daily downtrend",
-          "1H downtrend",
-          "ABOVE MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 30.6,
-        "stochK": 47.5,
-        "stochD": 59.5,
-        "stochFrom": 67.7,
-        "macdDif": -0.56655296,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 43.6,
-          "macdDif": -0.30205886,
-          "stochK": 23.5,
-          "stochD": 35.5
-        },
-        "smc": {
-          "kind": "BOS",
-          "bias4h": "bearish",
-          "level": 115.54,
-          "ageBars": 9,
-          "ob": {
-            "lo": 115.79,
-            "hi": 116.17
-          },
-          "fvg": null,
-          "fvgAtr": 0,
-          "dispAtr": 1.42
-        }
-      },
-      "tpHits": [
-        "TP1"
-      ],
-      "realizedPct": 1.3255832310121007,
-      "remaining": 0.5,
-      "bars": 36,
-      "lastPrice": 110.23,
-      "lastPriceTime": "2026-12-15T01:44:59.999Z",
-      "status": "OPEN"
-    },
-    {
-      "id": "QNTUSDT-1797266699999",
-      "engine": "konsepku",
-      "pair": "QNTUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 114.02,
-      "slInit": 117.04286,
-      "sl": 114.02,
-      "tp1": 110.99714,
-      "tp2": 109.12902,
-      "tp3": 106.10616,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.755714,
-      "atrPct": 0.66,
-      "openTime": "2026-12-14T16:45:00.000Z",
-      "openCandleCloseT": 1797266700000,
-      "checkFromCloseT": 1797299099999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 93,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 30.6,
-        "macd": "falling",
-        "ma200": "ABOVE",
-        "structure": "BEARISH",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 31 < 50",
-          "StochRSI K 48 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 44)",
-          "Daily downtrend",
-          "1H downtrend",
-          "ABOVE MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 30.6,
-        "stochK": 47.5,
-        "stochD": 59.5,
-        "stochFrom": 67.7,
-        "macdDif": -0.56655296,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 43.6,
-          "macdDif": -0.30205886,
-          "stochK": 23.5,
-          "stochD": 35.5
-        }
-      },
-      "tpHits": [
-        "TP1"
-      ],
-      "realizedPct": 1.3255832310121007,
-      "remaining": 0.5,
-      "bars": 36,
-      "lastPrice": 110.23,
       "lastPriceTime": "2026-12-15T01:44:59.999Z",
       "status": "OPEN"
     },
@@ -7410,7 +7238,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.00154,
-      "lastPriceTime": "2026-12-15T01:45:00.000Z",
+      "lastPriceTime": "2026-12-15T01:44:59.999Z",
       "status": "OPEN"
     }
   ]
