@@ -968098,5 +968098,158 @@
         "stochD": 6.4
       }
     }
+  },
+  {
+    "id": "LTCUSDT-smc-1797328799999",
+    "engine": "smc",
+    "pair": "LTCUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 38.6,
+    "slInit": 39.75946,
+    "tp1": 37.44054,
+    "tp2": 36.72399,
+    "tp3": 35.56452,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-15T10:00:00.000Z",
+    "exitTime": "2026-12-15T14:00:25.715Z",
+    "exit": 39.75946,
+    "bars": 16,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -3.004,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 92,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 35.4,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "BOS bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 39.06 – 39.51",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 35 < 50",
+        "StochRSI K 48 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 50)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 35.4,
+      "stochK": 47.8,
+      "stochD": 61.4,
+      "stochFrom": 68.9,
+      "macdDif": -0.21403124,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 49.6,
+        "macdDif": 0.58625563,
+        "stochK": 0,
+        "stochD": 18.4
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bearish",
+        "level": 38.78,
+        "ageBars": 7,
+        "ob": {
+          "lo": 39.06,
+          "hi": 39.51
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 0.63
+      }
+    }
+  },
+  {
+    "id": "LTCUSDT-1797328799999",
+    "engine": "konsepku",
+    "pair": "LTCUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 38.6,
+    "slInit": 39.75946,
+    "tp1": 37.44054,
+    "tp2": 36.72399,
+    "tp3": 35.56452,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-15T10:00:00.000Z",
+    "exitTime": "2026-12-15T14:00:25.715Z",
+    "exit": 39.75946,
+    "bars": 16,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -3.004,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 86,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 35.4,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 35 < 50",
+        "StochRSI K 48 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 50)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 35.4,
+      "stochK": 47.8,
+      "stochD": 61.4,
+      "stochFrom": 68.9,
+      "macdDif": -0.21403124,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 49.6,
+        "macdDif": 0.58625563,
+        "stochK": 0,
+        "stochD": 18.4
+      }
+    }
   }
 ]
