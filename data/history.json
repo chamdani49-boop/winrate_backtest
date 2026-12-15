@@ -962922,5 +962922,88 @@
         "stochD": 5.6
       }
     }
+  },
+  {
+    "id": "牛来USDT-smc-1797313499999",
+    "engine": "smc",
+    "pair": "牛来USDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 0.03065,
+    "slInit": 0.031873,
+    "tp1": 0.029427,
+    "tp2": 0.028671,
+    "tp3": 0.027449,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-15T05:45:00.000Z",
+    "exitTime": "2026-12-15T09:03:10.088Z",
+    "exit": 0.031873,
+    "bars": 13,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -3.99,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 98,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 34.4,
+      "macd": "falling",
+      "ma200": null,
+      "structure": "BEARISH",
+      "reasons": [
+        "BOS bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 0.03123 – 0.03175",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 34 < 50",
+        "StochRSI K 41 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 35)",
+        "Daily downtrend",
+        "1H downtrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 34.4,
+      "stochK": 41.3,
+      "stochD": 46.3,
+      "stochFrom": 55.3,
+      "macdDif": -0.00021923,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 34.8,
+        "macdDif": -0.00056402,
+        "stochK": 0,
+        "stochD": 0
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bearish",
+        "level": 0.03111,
+        "ageBars": 6,
+        "ob": {
+          "lo": 0.03123,
+          "hi": 0.03175
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 0.59
+      }
+    }
   }
 ]
