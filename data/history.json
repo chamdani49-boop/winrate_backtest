@@ -972563,5 +972563,162 @@
         "stochD": 17.3
       }
     }
+  },
+  {
+    "id": "BANANAS31USDT-1797384599999",
+    "engine": "konsepku",
+    "pair": "BANANAS31USDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.005033,
+    "slInit": 0.00520186,
+    "tp1": 0.00486414,
+    "tp2": 0.00475979,
+    "tp3": 0.00459093,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-16T01:30:00.000Z",
+    "exitTime": "2026-12-16T05:44:59.999Z",
+    "exit": 0.00520186,
+    "bars": 17,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -3.355,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 82,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 41.1,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 41 < 50",
+        "StochRSI K 36 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 41)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 41.1,
+      "stochK": 36.4,
+      "stochD": 44.8,
+      "stochFrom": 49.1,
+      "macdDif": -0.00002619,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 41.3,
+        "macdDif": 0.0000028,
+        "stochK": 11.3,
+        "stochD": 15.2
+      }
+    }
+  },
+  {
+    "id": "BANANAS31USDT-smc-1797398099999",
+    "engine": "smc",
+    "pair": "BANANAS31USDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 0.005029,
+    "slInit": 0.00519639,
+    "tp1": 0.00486161,
+    "tp2": 0.00475816,
+    "tp3": 0.00459077,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-16T05:15:00.000Z",
+    "exitTime": "2026-12-16T05:44:59.999Z",
+    "exit": 0.00519639,
+    "bars": 2,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -3.328,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 91,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 44.8,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "CHoCH bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 0.005128 – 0.005144",
+        "FVG 0.005091 – 0.005128 (0.56× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 45 < 50",
+        "StochRSI K 34 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 40)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 44.8,
+      "stochK": 33.9,
+      "stochD": 45.6,
+      "stochFrom": 78.9,
+      "macdDif": -0.00001432,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 39.8,
+        "macdDif": -0.00001847,
+        "stochK": 0.3,
+        "stochD": 9.7
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bearish",
+        "level": 0.005062,
+        "ageBars": 20,
+        "ob": {
+          "lo": 0.005128,
+          "hi": 0.005144
+        },
+        "fvg": {
+          "lo": 0.005091,
+          "hi": 0.005128
+        },
+        "fvgAtr": 0.56,
+        "dispAtr": 0.72
+      }
+    }
   }
 ]
