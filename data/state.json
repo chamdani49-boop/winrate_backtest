@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:24:30.098Z",
+  "updatedAt": "2026-12-16T09:30:29.740Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -5994,6 +5994,83 @@
       "bars": 0,
       "lastPrice": 0.0094,
       "lastPriceTime": "2026-12-16T09:14:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "MIRAUSDT-1797413399999",
+      "engine": "konsepku",
+      "pair": "MIRAUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 0.02608,
+      "slInit": 0.027509,
+      "sl": 0.027509,
+      "tp1": 0.024651,
+      "tp2": 0.023769,
+      "tp3": 0.02234,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00035714,
+      "atrPct": 1.37,
+      "openTime": "2026-12-16T09:30:00.000Z",
+      "openCandleCloseT": 1797413400000,
+      "checkFromCloseT": 1797413399999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 87,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 29.2,
+        "macd": "falling",
+        "ma200": "BELOW",
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 29 < 50",
+          "StochRSI K 22 cross↓",
+          "MACD falling",
+          "Acuan 4H bearish (RSI 48)",
+          "Daily downtrend",
+          "1H downtrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 29.2,
+        "stochK": 22,
+        "stochD": 29.7,
+        "stochFrom": 59,
+        "macdDif": -0.00025149,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 47.5,
+          "macdDif": 0.00069376,
+          "stochK": 5.9,
+          "stochD": 8.7
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.02608,
+      "lastPriceTime": "2026-12-16T09:30:00.000Z",
       "status": "OPEN"
     }
   ]
