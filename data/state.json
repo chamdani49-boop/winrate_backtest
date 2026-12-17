@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:02:44.623Z",
+  "updatedAt": "2026-12-17T15:08:43.301Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -4021,7 +4021,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.00000187,
       "slInit": 0.0000018157,
-      "sl": 0.00000187,
+      "sl": 0.0000019243,
       "tp1": 0.0000019243,
       "tp2": 0.0000019578,
       "tp3": 0.0000020121,
@@ -4081,10 +4081,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.4518716577540065,
-      "remaining": 0.5,
+      "realizedPct": 2.625668449197857,
+      "remaining": 0.25,
       "bars": 42,
       "lastPrice": 0.00000195,
       "lastPriceTime": "2026-12-17T14:59:59.999Z",
@@ -5107,86 +5108,6 @@
       "status": "OPEN"
     },
     {
-      "id": "RVNUSDT-1797509699999",
-      "engine": "konsepku",
-      "pair": "RVNUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.000569,
-      "slInit": 0.00055814,
-      "sl": 0.00057986,
-      "tp1": 0.00057986,
-      "tp2": 0.00058657,
-      "tp3": 0.00059742,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.0000027143,
-      "atrPct": 0.48,
-      "openTime": "2026-12-17T12:15:00.000Z",
-      "openCandleCloseT": 1797509700000,
-      "checkFromCloseT": 1797519599999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 80,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "DOWNTREND",
-          "4H": "DOWNTREND",
-          "1H": "UPTREND"
-        },
-        "rsi": 63.3,
-        "macd": "rising",
-        "ma200": "BELOW",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 63 > 50",
-          "StochRSI K 39 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 51)",
-          "Daily downtrend",
-          "1H uptrend",
-          "BELOW MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 63.3,
-        "stochK": 39.4,
-        "stochD": 38.6,
-        "stochFrom": 30.6,
-        "macdDif": 0.00000234,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 51.1,
-          "macdDif": -0.00000402,
-          "stochK": 59.6,
-          "stochD": 55.7
-        }
-      },
-      "tpHits": [
-        "TP1",
-        "TP2"
-      ],
-      "realizedPct": 1.7262741652021134,
-      "remaining": 0.25,
-      "bars": 11,
-      "lastPrice": 0.000594,
-      "lastPriceTime": "2026-12-17T14:59:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "RENDERUSDT-1797509699999",
       "engine": "konsepku",
       "pair": "RENDERUSDT",
@@ -5820,7 +5741,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.3393,
       "slInit": 0.3315,
-      "sl": 0.3315,
+      "sl": 0.3393,
       "tp1": 0.3471,
       "tp2": 0.35192,
       "tp3": 0.35972,
@@ -5879,9 +5800,11 @@
           "stochD": 91.7
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.1494252873563262,
+      "remaining": 0.5,
       "bars": 7,
       "lastPrice": 0.3448,
       "lastPriceTime": "2026-12-17T14:59:59.999Z",
@@ -6730,8 +6653,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.541,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.542,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -6823,7 +6746,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 1479.79,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -6917,8 +6840,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.3399,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.34,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -6994,8 +6917,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.132,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.1321,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7072,7 +6995,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.585,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7163,8 +7086,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.02494,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.02493,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7240,8 +7163,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 1.931,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 1.932,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7318,7 +7241,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 1479.79,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7395,7 +7318,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 442.6,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7470,8 +7393,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.3399,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.34,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7547,8 +7470,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.905,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.904,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7624,8 +7547,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.0898,
-      "lastPriceTime": "2026-12-17T15:00:00.000Z",
+      "lastPrice": 0.0899,
+      "lastPriceTime": "2026-12-17T14:59:59.999Z",
       "status": "OPEN"
     }
   ]
