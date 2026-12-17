@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T17:39:21.266Z",
+  "updatedAt": "2026-12-17T17:45:27.921Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2344,7 +2344,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 0.002479,
       "slInit": 0.00239414,
-      "sl": 0.002479,
+      "sl": 0.00256386,
       "tp1": 0.00256386,
       "tp2": 0.0026163,
       "tp3": 0.00270116,
@@ -2404,10 +2404,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.7115772488906813,
-      "remaining": 0.5,
+      "realizedPct": 3.0962081484469532,
+      "remaining": 0.25,
       "bars": 63,
       "lastPrice": 0.002577,
       "lastPriceTime": "2026-12-17T17:29:59.999Z",
@@ -7585,7 +7586,7 @@
       "strategyShort": "FIB-LONG",
       "entry": 2.177,
       "slInit": 2.10729,
-      "sl": 2.177,
+      "sl": 2.24671,
       "tp1": 2.24671,
       "tp2": 2.2898,
       "tp3": 2.35951,
@@ -7645,10 +7646,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.6010564997703296,
-      "remaining": 0.5,
+      "realizedPct": 2.8964170877354194,
+      "remaining": 0.25,
       "bars": 4,
       "lastPrice": 2.272,
       "lastPriceTime": "2026-12-17T17:29:59.999Z",
@@ -9822,6 +9824,83 @@
       "bars": 0,
       "lastPrice": 0.4929,
       "lastPriceTime": "2026-12-17T17:29:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "KAVAUSDT-1797529499999",
+      "engine": "konsepku",
+      "pair": "KAVAUSDT",
+      "dir": "BUY",
+      "strategy": "FIB_LONG",
+      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-LONG",
+      "entry": 0.0241,
+      "slInit": 0.023163,
+      "sl": 0.023163,
+      "tp1": 0.025037,
+      "tp2": 0.025616,
+      "tp3": 0.026553,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00026786,
+      "atrPct": 1.11,
+      "openTime": "2026-12-17T17:45:00.000Z",
+      "openCandleCloseT": 1797529500000,
+      "checkFromCloseT": 1797529499999,
+      "bias": "long",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 80,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "UPTREND",
+          "1H": "UPTREND"
+        },
+        "rsi": 63.7,
+        "macd": "fading_up",
+        "ma200": "BELOW",
+        "structure": "BULLISH",
+        "reasons": [
+          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+          "RSI(15m) 64 > 50",
+          "StochRSI K 58 cross↑",
+          "MACD fading_up",
+          "Acuan 4H bullish (RSI 64)",
+          "Daily downtrend",
+          "1H uptrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 63.7,
+        "stochK": 57.8,
+        "stochD": 54.4,
+        "stochFrom": 52,
+        "macdDif": 0.00015899,
+        "cross": "up",
+        "ref4h": {
+          "rsi": 63.7,
+          "macdDif": 0.00015037,
+          "stochK": 95,
+          "stochD": 89.5
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.0241,
+      "lastPriceTime": "2026-12-17T17:45:00.000Z",
       "status": "OPEN"
     }
   ]
