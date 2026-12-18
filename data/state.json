@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:02:02.275Z",
+  "updatedAt": "2026-12-18T10:07:45.561Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -6832,7 +6832,84 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.002607,
+      "lastPrice": 0.002608,
+      "lastPriceTime": "2026-12-18T09:59:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "PORTOUSDT-1797587999999",
+      "engine": "konsepku",
+      "pair": "PORTOUSDT",
+      "dir": "BUY",
+      "strategy": "FIB_LONG",
+      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-LONG",
+      "entry": 0.322,
+      "slInit": 0.308036,
+      "sl": 0.308036,
+      "tp1": 0.335964,
+      "tp2": 0.344594,
+      "tp3": 0.358559,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00785714,
+      "atrPct": 2.44,
+      "openTime": "2026-12-18T10:00:00.000Z",
+      "openCandleCloseT": 1797588000000,
+      "checkFromCloseT": 1797587999999,
+      "bias": "long",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 83,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "UPTREND",
+          "1H": "UPTREND"
+        },
+        "rsi": 58.7,
+        "macd": "rising",
+        "ma200": "BELOW",
+        "structure": "BULLISH",
+        "reasons": [
+          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+          "RSI(15m) 59 > 50",
+          "StochRSI K 35 cross↑",
+          "MACD rising",
+          "Acuan 4H bullish (RSI 55)",
+          "Daily downtrend",
+          "1H uptrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 58.7,
+        "stochK": 34.6,
+        "stochD": 24,
+        "stochFrom": 16.1,
+        "macdDif": 0.00102654,
+        "cross": "up",
+        "ref4h": {
+          "rsi": 54.9,
+          "macdDif": 0.00370518,
+          "stochK": 61.7,
+          "stochD": 60.1
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.322,
       "lastPriceTime": "2026-12-18T10:00:00.000Z",
       "status": "OPEN"
     }
