@@ -1000835,5 +1000835,74 @@
         "stochD": 89.7
       }
     }
+  },
+  {
+    "id": "BIOUSDT-1797655499999",
+    "engine": "konsepku",
+    "pair": "BIOUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.01397,
+    "slInit": 0.013376,
+    "tp1": 0.014564,
+    "tp2": 0.014932,
+    "tp3": 0.015526,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-19T04:45:00.000Z",
+    "exitTime": "2026-12-19T13:34:11.763Z",
+    "exit": 0.013376,
+    "bars": 35,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -4.252,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 86,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 71,
+      "macd": "fading_up",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 71 > 50",
+        "StochRSI K 63 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 77)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 71,
+      "stochK": 62.6,
+      "stochD": 61.5,
+      "stochFrom": 57.2,
+      "macdDif": 0.00026039,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 76.5,
+        "macdDif": 0.0003915,
+        "stochK": 99.6,
+        "stochD": 96.3
+      }
+    }
   }
 ]
