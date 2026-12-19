@@ -998184,5 +998184,78 @@
         "stochD": 87.1
       }
     }
+  },
+  {
+    "id": "VETUSDT-1797618599999",
+    "engine": "konsepku",
+    "pair": "VETUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.004039,
+    "slInit": 0.00392014,
+    "tp1": 0.00415786,
+    "tp2": 0.00423131,
+    "tp3": 0.00435017,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-18T18:30:00.000Z",
+    "exitTime": "2026-12-19T03:29:59.999Z",
+    "exit": 0.00435017,
+    "bars": 36,
+    "tpHits": [
+      "TP1",
+      "TP2",
+      "TP3"
+    ],
+    "closedBy": "TP3",
+    "pnl_pct": 4.588,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 85,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 73,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 73 > 50",
+        "StochRSI K 69 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 58)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 73,
+      "stochK": 68.6,
+      "stochD": 65.2,
+      "stochFrom": 62.9,
+      "macdDif": 0.00002824,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 57.9,
+        "macdDif": 0.00001569,
+        "stochK": 84.3,
+        "stochD": 82.8
+      }
+    }
   }
 ]
