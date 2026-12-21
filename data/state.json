@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:54:46.499Z",
+  "updatedAt": "2026-12-21T10:00:31.883Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -3631,7 +3631,7 @@
       "strategyShort": "SMC-SHORT",
       "entry": 1.481,
       "slInit": 1.52691,
-      "sl": 1.52691,
+      "sl": 1.481,
       "tp1": 1.43509,
       "tp2": 1.40672,
       "tp3": 1.36081,
@@ -3709,9 +3709,11 @@
           "dispAtr": 0.86
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.549966239027688,
+      "remaining": 0.5,
       "bars": 36,
       "lastPrice": 1.44,
       "lastPriceTime": "2026-12-21T09:44:59.999Z",
@@ -3881,7 +3883,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 1.481,
       "slInit": 1.52691,
-      "sl": 1.52691,
+      "sl": 1.481,
       "tp1": 1.43509,
       "tp2": 1.40672,
       "tp3": 1.36081,
@@ -3940,9 +3942,11 @@
           "stochD": 25.3
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.549966239027688,
+      "remaining": 0.5,
       "bars": 36,
       "lastPrice": 1.44,
       "lastPriceTime": "2026-12-21T09:44:59.999Z",
@@ -7053,6 +7057,98 @@
       "bars": 0,
       "lastPrice": 0.743,
       "lastPriceTime": "2026-12-21T09:44:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "WUSDT-smc-1797847199999",
+      "engine": "smc",
+      "pair": "WUSDT",
+      "dir": "SELL",
+      "strategy": "SMC_SHORT",
+      "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block · bias struktur 4H · TP Fibonacci",
+      "strategyShort": "SMC-SHORT",
+      "entry": 0.00609,
+      "slInit": 0.00624339,
+      "sl": 0.00624339,
+      "tp1": 0.00593661,
+      "tp2": 0.00584181,
+      "tp3": 0.00568842,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.0000535714,
+      "atrPct": 0.88,
+      "openTime": "2026-12-21T10:00:00.000Z",
+      "openCandleCloseT": 1797847200000,
+      "checkFromCloseT": 1797847199999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 89,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 42.3,
+        "macd": "fading_down",
+        "ma200": "BELOW",
+        "structure": "BEARISH",
+        "reasons": [
+          "CHoCH bearish 15m · bias struktur 4H bearish",
+          "Retest Order Block 0.0061 – 0.00614",
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 42 < 50",
+          "StochRSI K 25 cross↓",
+          "MACD fading_down",
+          "Acuan 4H bearish (RSI 29)",
+          "Daily downtrend",
+          "1H downtrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 42.3,
+        "stochK": 24.7,
+        "stochD": 26.9,
+        "stochFrom": 52.3,
+        "macdDif": -0.00002357,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 28.8,
+          "macdDif": -0.0001561,
+          "stochK": 0,
+          "stochD": 1.5
+        },
+        "smc": {
+          "kind": "CHoCH",
+          "bias4h": "bearish",
+          "level": 0.00608,
+          "ageBars": 4,
+          "ob": {
+            "lo": 0.0061,
+            "hi": 0.00614
+          },
+          "fvg": null,
+          "fvgAtr": 0,
+          "dispAtr": 1.12
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.00609,
+      "lastPriceTime": "2026-12-21T10:00:00.000Z",
       "status": "OPEN"
     }
   ]
