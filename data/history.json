@@ -1014104,5 +1014104,74 @@
         "stochD": 47.4
       }
     }
+  },
+  {
+    "id": "FOGOUSDT-1797840899999",
+    "engine": "konsepku",
+    "pair": "FOGOUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.00115,
+    "slInit": 0.00118429,
+    "tp1": 0.00111571,
+    "tp2": 0.00109453,
+    "tp3": 0.00106024,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-21T08:15:00.000Z",
+    "exitTime": "2026-12-21T13:07:15.718Z",
+    "exit": 0.00118429,
+    "bars": 19,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.982,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 79,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 37.5,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 38 < 50",
+        "StochRSI K 41 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 46)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 37.5,
+      "stochK": 40.6,
+      "stochD": 44.7,
+      "stochFrom": 49.5,
+      "macdDif": -0.00000873,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 46.2,
+        "macdDif": 0.00000788,
+        "stochK": 16.7,
+        "stochD": 31.7
+      }
+    }
   }
 ]
