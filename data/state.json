@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:18:03.974Z",
+  "updatedAt": "2026-12-22T15:23:51.778Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -2718,7 +2718,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.3583,
       "slInit": 0.369129,
-      "sl": 0.369129,
+      "sl": 0.3583,
       "tp1": 0.347471,
       "tp2": 0.340779,
       "tp3": 0.329951,
@@ -2777,9 +2777,11 @@
           "stochD": 0
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.5111638291934177,
+      "remaining": 0.5,
       "bars": 91,
       "lastPrice": 0.3483,
       "lastPriceTime": "2026-12-22T15:14:59.999Z",
@@ -2952,7 +2954,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.002635,
       "slInit": 0.00270814,
-      "sl": 0.002635,
+      "sl": 0.00256186,
       "tp1": 0.00256186,
       "tp2": 0.00251665,
       "tp3": 0.00244351,
@@ -3012,10 +3014,11 @@
         }
       },
       "tpHits": [
-        "TP1"
+        "TP1",
+        "TP2"
       ],
-      "realizedPct": 1.3878557874762842,
-      "remaining": 0.5,
+      "realizedPct": 2.5107210626186003,
+      "remaining": 0.25,
       "bars": 87,
       "lastPrice": 0.002525,
       "lastPriceTime": "2026-12-22T15:14:59.999Z",
@@ -3107,7 +3110,7 @@
       "strategyShort": "FIB-SHORT",
       "entry": 0.00003595,
       "slInit": 0.0000367982,
-      "sl": 0.0000367982,
+      "sl": 0.00003595,
       "tp1": 0.0000351018,
       "tp2": 0.0000345776,
       "tp3": 0.0000337294,
@@ -3166,9 +3169,11 @@
           "stochD": 8.4
         }
       },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
+      "tpHits": [
+        "TP1"
+      ],
+      "realizedPct": 1.1796940194714831,
+      "remaining": 0.5,
       "bars": 87,
       "lastPrice": 0.00003554,
       "lastPriceTime": "2026-12-22T15:14:59.999Z",
@@ -5239,84 +5244,6 @@
       "status": "OPEN"
     },
     {
-      "id": "ANTBUSDT-1797943499999",
-      "engine": "konsepku",
-      "pair": "ANTBUSDT",
-      "dir": "SELL",
-      "strategy": "FIB_SHORT",
-      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-SHORT",
-      "entry": 143.73,
-      "slInit": 146.81857,
-      "sl": 143.73,
-      "tp1": 140.64143,
-      "tp2": 138.73269,
-      "tp3": 135.64412,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.772143,
-      "atrPct": 0.54,
-      "openTime": "2026-12-22T12:45:00.000Z",
-      "openCandleCloseT": 1797943500000,
-      "checkFromCloseT": 1797952499999,
-      "bias": "short",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 77,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "UPTREND",
-          "W": "RANGE",
-          "4H": "UPTREND",
-          "1H": "DOWNTREND"
-        },
-        "rsi": 33.1,
-        "macd": "falling",
-        "ma200": null,
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
-          "RSI(15m) 33 < 50",
-          "StochRSI K 33 cross↓",
-          "MACD falling",
-          "Acuan 4H bearish (RSI 47)",
-          "Daily uptrend",
-          "1H downtrend"
-        ]
-      },
-      "reasons": {
-        "rsi": 33.1,
-        "stochK": 33,
-        "stochD": 39,
-        "stochFrom": 42.4,
-        "macdDif": -0.60912367,
-        "cross": "down",
-        "ref4h": {
-          "rsi": 47,
-          "macdDif": 1.15371484,
-          "stochK": 29.8,
-          "stochD": 32.1
-        }
-      },
-      "tpHits": [
-        "TP1"
-      ],
-      "realizedPct": 1.0744347039588034,
-      "remaining": 0.5,
-      "bars": 10,
-      "lastPrice": 142.72,
-      "lastPriceTime": "2026-12-22T15:14:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "VETUSDT-1797944399999",
       "engine": "konsepku",
       "pair": "VETUSDT",
@@ -7032,7 +6959,7 @@
       "remaining": 1,
       "bars": 0,
       "lastPrice": 0.05371,
-      "lastPriceTime": "2026-12-22T15:15:00.000Z",
+      "lastPriceTime": "2026-12-22T15:14:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7108,8 +7035,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.524,
-      "lastPriceTime": "2026-12-22T15:15:00.000Z",
+      "lastPrice": 0.523,
+      "lastPriceTime": "2026-12-22T15:14:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7200,8 +7127,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 4.222,
-      "lastPriceTime": "2026-12-22T15:15:00.000Z",
+      "lastPrice": 4.22,
+      "lastPriceTime": "2026-12-22T15:14:59.999Z",
       "status": "OPEN"
     },
     {
@@ -7277,8 +7204,8 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 0.04443,
-      "lastPriceTime": "2026-12-22T15:15:00.000Z",
+      "lastPrice": 0.04442,
+      "lastPriceTime": "2026-12-22T15:14:59.999Z",
       "status": "OPEN"
     }
   ]
