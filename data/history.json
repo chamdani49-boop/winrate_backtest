@@ -1031555,5 +1031555,92 @@
         "stochD": 92.3
       }
     }
+  },
+  {
+    "id": "SPCXBUSDT-smc-1797950699999",
+    "engine": "smc",
+    "pair": "SPCXBUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 149.57,
+    "slInit": 152.90429,
+    "tp1": 146.23571,
+    "tp2": 144.17513,
+    "tp3": 140.84084,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-22T14:45:00.000Z",
+    "exitTime": "2026-12-23T10:14:59.999Z",
+    "exit": 152.90429,
+    "bars": 78,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.229,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 93,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "UPTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 28.4,
+      "macd": "falling",
+      "ma200": null,
+      "structure": "NEUTRAL",
+      "reasons": [
+        "BOS bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 152.95 – 153.41",
+        "FVG 152.76 – 152.95 (0.23× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 28 < 50",
+        "StochRSI K 58 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 43)",
+        "Daily uptrend",
+        "1H downtrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 28.4,
+      "stochK": 58.2,
+      "stochD": 64.9,
+      "stochFrom": 71.1,
+      "macdDif": -0.56654719,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 43.4,
+        "macdDif": 0.26899141,
+        "stochK": 19.6,
+        "stochD": 26.6
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bearish",
+        "level": 151.93,
+        "ageBars": 11,
+        "ob": {
+          "lo": 152.95,
+          "hi": 153.41
+        },
+        "fvg": {
+          "lo": 152.76,
+          "hi": 152.95
+        },
+        "fvgAtr": 0.23,
+        "dispAtr": 0.52
+      }
+    }
   }
 ]
