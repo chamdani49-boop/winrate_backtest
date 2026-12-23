@@ -1032011,5 +1032011,93 @@
         "stochD": 78
       }
     }
+  },
+  {
+    "id": "NMRUSDT-smc-1798001099999",
+    "engine": "smc",
+    "pair": "NMRUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 8.41,
+    "slInit": 8.60714,
+    "tp1": 8.21286,
+    "tp2": 8.09102,
+    "tp3": 7.89388,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-23T04:45:00.000Z",
+    "exitTime": "2026-12-23T12:14:59.999Z",
+    "exit": 8.60714,
+    "bars": 30,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.344,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 96,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "UPTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 42.3,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "CHoCH bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 8.49 – 8.55",
+        "FVG 8.49 – 8.54 (1.01× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 42 < 50",
+        "StochRSI K 63 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 41)",
+        "Daily uptrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 42.3,
+      "stochK": 63.2,
+      "stochD": 68.6,
+      "stochFrom": 72,
+      "macdDif": -0.01572472,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 40.7,
+        "macdDif": -0.06910148,
+        "stochK": 3.8,
+        "stochD": 4.2
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bearish",
+        "level": 8.45,
+        "ageBars": 9,
+        "ob": {
+          "lo": 8.49,
+          "hi": 8.55
+        },
+        "fvg": {
+          "lo": 8.49,
+          "hi": 8.54
+        },
+        "fvgAtr": 1.01,
+        "dispAtr": 1.62
+      }
+    }
   }
 ]
