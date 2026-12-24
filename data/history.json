@@ -1038487,5 +1038487,78 @@
         "stochD": 61.6
       }
     }
+  },
+  {
+    "id": "PLUMEUSDT-1798058699999",
+    "engine": "konsepku",
+    "pair": "PLUMEUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.00808,
+    "slInit": 0.00782857,
+    "tp1": 0.00833143,
+    "tp2": 0.00848681,
+    "tp3": 0.00873824,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-23T20:45:00.000Z",
+    "exitTime": "2026-12-24T10:08:59.905Z",
+    "exit": 0.00873824,
+    "bars": 53,
+    "tpHits": [
+      "TP1",
+      "TP2",
+      "TP3"
+    ],
+    "closedBy": "TP3",
+    "pnl_pct": 4.851,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 81,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "RANGE",
+        "1H": "UPTREND"
+      },
+      "rsi": 66.6,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 67 > 50",
+        "StochRSI K 50 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 55)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 66.6,
+      "stochK": 50,
+      "stochD": 44.9,
+      "stochFrom": 35.9,
+      "macdDif": 0.00005034,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 54.5,
+        "macdDif": -0.00006935,
+        "stochK": 96.5,
+        "stochD": 92.1
+      }
+    }
   }
 ]
