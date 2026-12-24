@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:54:35.085Z",
+  "updatedAt": "2026-12-24T03:00:30.451Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -7501,8 +7501,85 @@
       "realizedPct": 0,
       "remaining": 1,
       "bars": 0,
-      "lastPrice": 32.81,
-      "lastPriceTime": "2026-12-24T02:45:00.000Z",
+      "lastPrice": 32.79,
+      "lastPriceTime": "2026-12-24T02:44:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "YBUSDT-1798081199999",
+      "engine": "konsepku",
+      "pair": "YBUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 0.0554,
+      "slInit": 0.056343,
+      "sl": 0.056343,
+      "tp1": 0.054457,
+      "tp2": 0.053874,
+      "tp3": 0.052932,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.00023571,
+      "atrPct": 0.43,
+      "openTime": "2026-12-24T03:00:00.000Z",
+      "openCandleCloseT": 1798081200000,
+      "checkFromCloseT": 1798081199999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 88,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 37.9,
+        "macd": "falling",
+        "ma200": "BELOW",
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 38 < 50",
+          "StochRSI K 27 cross↓",
+          "MACD falling",
+          "Acuan 4H bearish (RSI 41)",
+          "Daily downtrend",
+          "1H downtrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 37.9,
+        "stochK": 26.6,
+        "stochD": 31.8,
+        "stochFrom": 35.2,
+        "macdDif": -0.00006086,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 41.3,
+          "macdDif": -0.00051952,
+          "stochK": 3.5,
+          "stochD": 13.4
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.0554,
+      "lastPriceTime": "2026-12-24T03:00:00.000Z",
       "status": "OPEN"
     }
   ]
