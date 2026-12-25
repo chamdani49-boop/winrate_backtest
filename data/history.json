@@ -1050713,5 +1050713,75 @@
         "stochD": 48.4
       }
     }
+  },
+  {
+    "id": "SOXSBUSDT-1798172999999",
+    "engine": "konsepku",
+    "pair": "SOXSBUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 37.21,
+    "slInit": 36.92714,
+    "tp1": 37.49286,
+    "tp2": 37.66766,
+    "tp3": 37.95052,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-25T04:30:00.000Z",
+    "exitTime": "2026-12-25T11:10:29.652Z",
+    "exit": 37.21,
+    "bars": 26,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 0.38,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 67,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 55.1,
+      "macd": "fading_up",
+      "ma200": null,
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 55 > 50",
+        "StochRSI K 78 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 52)",
+        "Daily downtrend",
+        "1H uptrend"
+      ]
+    },
+    "reasons": {
+      "rsi": 55.1,
+      "stochK": 77.5,
+      "stochD": 77.3,
+      "stochFrom": 66.8,
+      "macdDif": 0.03576283,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 52.2,
+        "macdDif": 0.16674281,
+        "stochK": 33,
+        "stochD": 23.4
+      }
+    }
   }
 ]
