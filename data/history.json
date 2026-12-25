@@ -1049884,5 +1049884,238 @@
         "stochD": 100
       }
     }
+  },
+  {
+    "id": "JTOUSDT-1798129799999",
+    "engine": "konsepku",
+    "pair": "JTOUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.1652,
+    "slInit": 0.158971,
+    "tp1": 0.171429,
+    "tp2": 0.175278,
+    "tp3": 0.181506,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-24T16:30:00.000Z",
+    "exitTime": "2026-12-25T10:14:59.999Z",
+    "exit": 0.181506,
+    "bars": 71,
+    "tpHits": [
+      "TP1",
+      "TP2",
+      "TP3"
+    ],
+    "closedBy": "TP3",
+    "pnl_pct": 5.878,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 98,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 69.1,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 69 > 50",
+        "StochRSI K 21 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 68)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 69.1,
+      "stochK": 21.2,
+      "stochD": 14.9,
+      "stochFrom": 7.9,
+      "macdDif": 0.00154977,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 67.7,
+        "macdDif": 0.00305078,
+        "stochK": 93.4,
+        "stochD": 91.6
+      }
+    }
+  },
+  {
+    "id": "PEPEUSDT-1798150499999",
+    "engine": "konsepku",
+    "pair": "PEPEUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.00000388,
+    "slInit": 0.0000039829,
+    "tp1": 0.0000037771,
+    "tp2": 0.0000037136,
+    "tp3": 0.0000036107,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-24T22:15:00.000Z",
+    "exitTime": "2026-12-25T10:14:59.999Z",
+    "exit": 0.0000039829,
+    "bars": 48,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.652,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 75,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "UPTREND",
+        "4H": "RANGE",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 39,
+      "macd": "fading_down",
+      "ma200": "ABOVE",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 39 < 50",
+        "StochRSI K 47 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 46)",
+        "Daily uptrend",
+        "1H downtrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 39,
+      "stochK": 47.3,
+      "stochD": 49.3,
+      "stochFrom": 51.9,
+      "macdDif": -2e-8,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 46.1,
+        "macdDif": -1e-8,
+        "stochK": 44,
+        "stochD": 48.9
+      }
+    }
+  },
+  {
+    "id": "GIGGLEUSDT-smc-1798155899999",
+    "engine": "smc",
+    "pair": "GIGGLEUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 19.13,
+    "slInit": 18.69286,
+    "tp1": 19.56714,
+    "tp2": 19.8373,
+    "tp3": 20.27444,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-24T23:45:00.000Z",
+    "exitTime": "2026-12-25T10:14:59.999Z",
+    "exit": 19.56714,
+    "bars": 42,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 2.638,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 92,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 61.1,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "BOS bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 18.79 – 18.92",
+        "FVG 18.88 – 18.92 (0.37× ATR)",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 61 > 50",
+        "StochRSI K 51 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 59)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 61.1,
+      "stochK": 51.2,
+      "stochD": 48.9,
+      "stochFrom": 46.5,
+      "macdDif": 0.07691972,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 59,
+        "macdDif": 0.24110418,
+        "stochK": 83.3,
+        "stochD": 82.3
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bullish",
+        "level": 18.93,
+        "ageBars": 6,
+        "ob": {
+          "lo": 18.79,
+          "hi": 18.92
+        },
+        "fvg": {
+          "lo": 18.88,
+          "hi": 18.92
+        },
+        "fvgAtr": 0.37,
+        "dispAtr": 1.37
+      }
+    }
   }
 ]
