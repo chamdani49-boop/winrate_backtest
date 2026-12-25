@@ -1050481,5 +1050481,237 @@
         "stochD": 38.4
       }
     }
+  },
+  {
+    "id": "EDENUSDT-smc-1797936299999",
+    "engine": "smc",
+    "pair": "EDENUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: CHoCH↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 0.06015,
+    "slInit": 0.063582,
+    "tp1": 0.056718,
+    "tp2": 0.054597,
+    "tp3": 0.051165,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-22T10:45:00.000Z",
+    "exitTime": "2026-12-25T10:46:49.992Z",
+    "exit": 0.0555,
+    "bars": 288,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "TIMEOUT",
+    "pnl_pct": 6.718,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 91,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "UPTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 43.4,
+      "macd": "falling",
+      "ma200": "ABOVE",
+      "structure": "BEARISH",
+      "reasons": [
+        "CHoCH bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 0.062 – 0.06288",
+        "FVG 0.06156 – 0.062 (0.5× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 43 < 50",
+        "StochRSI K 53 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 41)",
+        "Daily downtrend",
+        "1H downtrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 43.4,
+      "stochK": 53,
+      "stochD": 59.3,
+      "stochFrom": 62.7,
+      "macdDif": -0.00024749,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 40.6,
+        "macdDif": -0.00447893,
+        "stochK": 5.5,
+        "stochD": 7.5
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bearish",
+        "level": 0.06144,
+        "ageBars": 13,
+        "ob": {
+          "lo": 0.062,
+          "hi": 0.06288
+        },
+        "fvg": {
+          "lo": 0.06156,
+          "hi": 0.062
+        },
+        "fvgAtr": 0.5,
+        "dispAtr": 0.64
+      }
+    }
+  },
+  {
+    "id": "EDENUSDT-1797936299999",
+    "engine": "konsepku",
+    "pair": "EDENUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.06015,
+    "slInit": 0.063582,
+    "tp1": 0.056718,
+    "tp2": 0.054597,
+    "tp3": 0.051165,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-22T10:45:00.000Z",
+    "exitTime": "2026-12-25T10:46:49.992Z",
+    "exit": 0.0555,
+    "bars": 288,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "TIMEOUT",
+    "pnl_pct": 6.718,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 85,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "UPTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 43.4,
+      "macd": "falling",
+      "ma200": "ABOVE",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 43 < 50",
+        "StochRSI K 53 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 41)",
+        "Daily downtrend",
+        "1H downtrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 43.4,
+      "stochK": 53,
+      "stochD": 59.3,
+      "stochFrom": 62.7,
+      "macdDif": -0.00024749,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 40.6,
+        "macdDif": -0.00447893,
+        "stochK": 5.5,
+        "stochD": 7.5
+      }
+    }
+  },
+  {
+    "id": "PENDLEUSDT-1798194599999",
+    "engine": "konsepku",
+    "pair": "PENDLEUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.973,
+    "slInit": 0.947286,
+    "tp1": 0.998714,
+    "tp2": 1.01461,
+    "tp3": 1.04032,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-25T10:30:00.000Z",
+    "exitTime": "2026-12-25T10:44:59.999Z",
+    "exit": 0.973,
+    "bars": 1,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.321,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 87,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 67.6,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 68 > 50",
+        "StochRSI K 54 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 59)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 67.6,
+      "stochK": 54,
+      "stochD": 53.8,
+      "stochFrom": 53.6,
+      "macdDif": 0.00688941,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 58.7,
+        "macdDif": 0.00868339,
+        "stochK": 59.5,
+        "stochD": 48.4
+      }
+    }
   }
 ]
