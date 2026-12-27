@@ -1065541,5 +1065541,162 @@
         "stochD": 13.8
       }
     }
+  },
+  {
+    "id": "BIOUSDT-smc-1798380899999",
+    "engine": "smc",
+    "pair": "BIOUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 0.01325,
+    "slInit": 0.012839,
+    "tp1": 0.013661,
+    "tp2": 0.013916,
+    "tp3": 0.014327,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T14:15:00.000Z",
+    "exitTime": "2026-12-27T15:06:21.008Z",
+    "exit": 0.01325,
+    "bars": 3,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.551,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 95,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 67.7,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "BOS bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.01267 – 0.01277",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 68 > 50",
+        "StochRSI K 47 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 58)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 67.7,
+      "stochK": 46.6,
+      "stochD": 34.1,
+      "stochFrom": 2.2,
+      "macdDif": 0.00003925,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 58.3,
+        "macdDif": 0.00006115,
+        "stochK": 78.9,
+        "stochD": 51.5
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bullish",
+        "level": 0.01277,
+        "ageBars": 38,
+        "ob": {
+          "lo": 0.01267,
+          "hi": 0.01277
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 0.78
+      }
+    }
+  },
+  {
+    "id": "BIOUSDT-1798380899999",
+    "engine": "konsepku",
+    "pair": "BIOUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.01325,
+    "slInit": 0.012839,
+    "tp1": 0.013661,
+    "tp2": 0.013916,
+    "tp3": 0.014327,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T14:15:00.000Z",
+    "exitTime": "2026-12-27T15:06:21.008Z",
+    "exit": 0.01325,
+    "bars": 3,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.551,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 88,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 67.7,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 68 > 50",
+        "StochRSI K 47 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 58)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 67.7,
+      "stochK": 46.6,
+      "stochD": 34.1,
+      "stochFrom": 2.2,
+      "macdDif": 0.00003925,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 58.3,
+        "macdDif": 0.00006115,
+        "stochK": 78.9,
+        "stochD": 51.5
+      }
+    }
   }
 ]
