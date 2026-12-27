@@ -1063725,5 +1063725,76 @@
         "stochD": 44.2
       }
     }
+  },
+  {
+    "id": "LAZIOUSDT-1798357499999",
+    "engine": "konsepku",
+    "pair": "LAZIOUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.268,
+    "slInit": 0.266661,
+    "tp1": 0.269339,
+    "tp2": 0.270167,
+    "tp3": 0.271506,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T07:45:00.000Z",
+    "exitTime": "2026-12-27T07:59:47.962Z",
+    "exit": 0.268,
+    "bars": 0,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 0.25,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 84,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 56.8,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 57 > 50",
+        "StochRSI K 33 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 62)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 56.8,
+      "stochK": 33.3,
+      "stochD": 31.3,
+      "stochFrom": 18.9,
+      "macdDif": 0.00011075,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 62,
+        "macdDif": 0.00269008,
+        "stochK": 55.2,
+        "stochD": 42
+      }
+    }
   }
 ]
