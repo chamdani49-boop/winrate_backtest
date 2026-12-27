@@ -1066411,5 +1066411,76 @@
         "stochD": 18.9
       }
     }
+  },
+  {
+    "id": "DOGEUSDT-1798267499999",
+    "engine": "konsepku",
+    "pair": "DOGEUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.04919,
+    "slInit": 0.050044,
+    "tp1": 0.048336,
+    "tp2": 0.047808,
+    "tp3": 0.046953,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-26T06:45:00.000Z",
+    "exitTime": "2026-12-27T17:59:59.999Z",
+    "exit": 0.04919,
+    "bars": 141,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 0.868,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 81,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 37.2,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 37 < 50",
+        "StochRSI K 55 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 49)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 37.2,
+      "stochK": 55,
+      "stochD": 57,
+      "stochFrom": 60.1,
+      "macdDif": -0.00022612,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 48.5,
+        "macdDif": 0.0003771,
+        "stochK": 16.3,
+        "stochD": 26.1
+      }
+    }
   }
 ]
