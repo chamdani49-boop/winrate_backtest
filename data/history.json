@@ -1067800,5 +1067800,73 @@
         "stochD": 28.6
       }
     }
+  },
+  {
+    "id": "KORUBUSDT-1798406999999",
+    "engine": "konsepku",
+    "pair": "KORUBUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 6.62,
+    "slInit": 6.54857,
+    "tp1": 6.69143,
+    "tp2": 6.73557,
+    "tp3": 6.807,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T21:30:00.000Z",
+    "exitTime": "2026-12-27T23:12:18.804Z",
+    "exit": 6.54857,
+    "bars": 6,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -1.079,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 79,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "RANGE"
+      },
+      "rsi": 65.3,
+      "macd": "rising",
+      "ma200": null,
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 65 > 50",
+        "StochRSI K 47 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 53)",
+        "Daily downtrend",
+        "1H range"
+      ]
+    },
+    "reasons": {
+      "rsi": 65.3,
+      "stochK": 47.2,
+      "stochD": 40.9,
+      "stochFrom": 30.2,
+      "macdDif": 0.00670344,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 53,
+        "macdDif": 0.00206133,
+        "stochK": 100,
+        "stochD": 86
+      }
+    }
   }
 ]
