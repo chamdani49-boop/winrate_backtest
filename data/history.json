@@ -1068231,5 +1068231,158 @@
         "stochD": 66.5
       }
     }
+  },
+  {
+    "id": "CITYUSDT-smc-1798412399999",
+    "engine": "smc",
+    "pair": "CITYUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: CHoCH↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 0.195,
+    "slInit": 0.189393,
+    "tp1": 0.200607,
+    "tp2": 0.204072,
+    "tp3": 0.20968,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T23:00:00.000Z",
+    "exitTime": "2026-12-27T23:39:41.315Z",
+    "exit": 0.189393,
+    "bars": 2,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.875,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 96,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 66,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "CHoCH bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.19 – 0.191",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 66 > 50",
+        "StochRSI K 25 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 58)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 66,
+      "stochK": 25.4,
+      "stochD": 11.7,
+      "stochFrom": 1,
+      "macdDif": 0.00053751,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 57.8,
+        "macdDif": 0.00087108,
+        "stochK": 55.6,
+        "stochD": 48.5
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bullish",
+        "level": 0.193,
+        "ageBars": 8,
+        "ob": {
+          "lo": 0.19,
+          "hi": 0.191
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 0.82
+      }
+    }
+  },
+  {
+    "id": "CITYUSDT-1798412399999",
+    "engine": "konsepku",
+    "pair": "CITYUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.195,
+    "slInit": 0.189393,
+    "tp1": 0.200607,
+    "tp2": 0.204072,
+    "tp3": 0.20968,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-27T23:00:00.000Z",
+    "exitTime": "2026-12-27T23:39:41.315Z",
+    "exit": 0.189393,
+    "bars": 2,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.875,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 91,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 66,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 66 > 50",
+        "StochRSI K 25 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 58)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 66,
+      "stochK": 25.4,
+      "stochD": 11.7,
+      "stochFrom": 1,
+      "macdDif": 0.00053751,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 57.8,
+        "macdDif": 0.00087108,
+        "stochK": 55.6,
+        "stochD": 48.5
+      }
+    }
   }
 ]
