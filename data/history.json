@@ -1080661,5 +1080661,231 @@
         "stochD": 74.7
       }
     }
+  },
+  {
+    "id": "TAOUSDT-1798546499999",
+    "engine": "konsepku",
+    "pair": "TAOUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 174.6,
+    "slInit": 178.05714,
+    "tp1": 171.14286,
+    "tp2": 169.00634,
+    "tp3": 165.5492,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-29T12:15:00.000Z",
+    "exitTime": "2026-12-29T22:51:53.358Z",
+    "exit": 178.05714,
+    "bars": 42,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -1.98,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 80,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 36.2,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "NEUTRAL",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 36 < 50",
+        "StochRSI K 43 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 47)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 36.2,
+      "stochK": 43.1,
+      "stochD": 44.1,
+      "stochFrom": 46.6,
+      "macdDif": -0.74460082,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 46.9,
+        "macdDif": 0.82567258,
+        "stochK": 14.8,
+        "stochD": 16.3
+      }
+    }
+  },
+  {
+    "id": "SPKUSDT-smc-1798563599999",
+    "engine": "smc",
+    "pair": "SPKUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 0.015171,
+    "slInit": 0.014826,
+    "tp1": 0.015516,
+    "tp2": 0.015729,
+    "tp3": 0.016074,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-29T17:00:00.000Z",
+    "exitTime": "2026-12-29T22:51:53.358Z",
+    "exit": 0.014826,
+    "bars": 23,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.274,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 80,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 54.3,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "BOS bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.01481 – 0.014911",
+        "FVG 0.015026 – 0.015072 (0.33× ATR)",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 54 > 50",
+        "StochRSI K 80 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 55)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 54.3,
+      "stochK": 79.8,
+      "stochD": 74.5,
+      "stochFrom": 56.1,
+      "macdDif": -0.00002433,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 55.4,
+        "macdDif": 0.00001337,
+        "stochK": 94.8,
+        "stochD": 90.5
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bullish",
+        "level": 0.015092,
+        "ageBars": 34,
+        "ob": {
+          "lo": 0.01481,
+          "hi": 0.014911
+        },
+        "fvg": {
+          "lo": 0.015026,
+          "hi": 0.015072
+        },
+        "fvgAtr": 0.33,
+        "dispAtr": 0.8
+      }
+    }
+  },
+  {
+    "id": "SPKUSDT-1798563599999",
+    "engine": "konsepku",
+    "pair": "SPKUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.015171,
+    "slInit": 0.014826,
+    "tp1": 0.015516,
+    "tp2": 0.015729,
+    "tp3": 0.016074,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-29T17:00:00.000Z",
+    "exitTime": "2026-12-29T22:51:53.358Z",
+    "exit": 0.014826,
+    "bars": 23,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -2.274,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 72,
+      "validity": "MODERATE",
+      "positionSize": "0.5-1% (Conservative)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 54.3,
+      "macd": "rising",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 54 > 50",
+        "StochRSI K 80 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 55)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 54.3,
+      "stochK": 79.8,
+      "stochD": 74.5,
+      "stochFrom": 56.1,
+      "macdDif": -0.00002433,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 55.4,
+        "macdDif": 0.00001337,
+        "stochK": 94.8,
+        "stochD": 90.5
+      }
+    }
   }
 ]
