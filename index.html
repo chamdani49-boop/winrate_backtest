@@ -1300,13 +1300,34 @@ html{ scroll-behavior:smooth; }
 .bts-mode-ic{font-size:22px;width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:var(--card2);}
 .bts-mode-t{font-weight:700;font-size:14px;}
 .bts-mode-s{font-size:11.5px;color:var(--muted2);margin-top:2px;line-height:1.4;}
-.bts-ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;}
-.bts-ind{position:relative;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px 10px 34px;cursor:pointer;background:var(--card);font-size:12.5px;font-weight:700;color:var(--text);transition:all .15s;user-select:none;}
-.bts-ind::before{content:'';position:absolute;left:11px;top:12px;width:14px;height:14px;border-radius:5px;border:1.5px solid var(--border2);transition:all .15s;}
-.bts-ind:hover{border-color:var(--border2);}
-.bts-ind.active{border-color:var(--accent);background:rgba(0,229,160,.07);}
-.bts-ind.active::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--card);}
-.bts-ind small{display:block;color:var(--muted);font-size:10.5px;font-weight:400;margin-top:3px;line-height:1.35;}
+.bts-selected{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:30px;align-items:center;}
+.bts-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 11px;border-radius:20px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.35);color:var(--accent);font-size:12px;font-weight:600;}
+.bts-chip button{border:none;background:rgba(0,229,160,.18);color:var(--accent);width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:11px;line-height:1;padding:0;}
+.bts-empty-sel{font-size:12px;color:var(--muted);}
+.bts-search{display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--border);border-radius:11px;background:var(--surf);}
+.bts-search:focus-within{border-color:var(--accent);}
+.bts-search input{border:none;background:none;padding:11px 0;font-size:14px;outline:none;box-shadow:none;}
+.bts-pill.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,160,.08);}
+.bts-ind-list{max-height:330px;overflow-y:auto;border:1px solid var(--border);border-radius:11px;background:var(--surf);-webkit-overflow-scrolling:touch;}
+.bts-li{display:flex;align-items:center;gap:11px;padding:9px 12px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;transition:background .12s;}
+.bts-li:last-child{border-bottom:none;}
+.bts-li:hover{background:var(--card);}
+.bts-li.active{background:rgba(0,229,160,.06);}
+.bts-cb{width:18px;height:18px;flex-shrink:0;border-radius:6px;border:1.5px solid var(--border2);display:grid;place-items:center;font-size:11px;color:#04140e;font-weight:900;}
+.bts-li.active .bts-cb{background:var(--accent);border-color:var(--accent);}
+.bts-li-main{min-width:0;flex:1;}
+.bts-li-n{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.bts-li-d{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bts-li-cat{font-size:9.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--card2);color:var(--muted2);font-family:var(--mono);}
+.bts-li.dis{opacity:.45;}
+.bts-nores{padding:18px;text-align:center;font-size:12px;color:var(--muted);}
+.bts-sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.bts-side{padding:10px 12px;border-radius:12px;border:1px solid;}
+.bts-side.l{background:rgba(0,229,160,.06);border-color:rgba(0,229,160,.25);}
+.bts-side.s{background:rgba(255,84,112,.06);border-color:rgba(255,84,112,.25);}
+.bts-side .h{font-size:12px;font-weight:800;}
+.bts-side .g{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-family:var(--mono);font-size:12px;}
+.bts-side .g span{color:var(--muted);font-size:9.5px;display:block;letter-spacing:.6px;}
 .bts-panel{padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--card);}
 .bts-lbl{font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:7px;}
 .bts-row{display:flex;gap:16px;flex-wrap:wrap;}
@@ -1361,7 +1382,7 @@ html{ scroll-behavior:smooth; }
 .bts-details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted2);padding:6px 0;}
 tr.bts-top td{background:rgba(0,229,160,.07);}
 tr.bts-low td{opacity:.55;}
-@media(max-width:700px){.bts-modes{grid-template-columns:1fr;}.bts-kpis{grid-template-columns:1fr 1fr;}}
+@media(max-width:700px){.bts-modes{grid-template-columns:1fr;}.bts-sides{grid-template-columns:1fr;}.bts-kpis{grid-template-columns:1fr 1fr;}}
 @media(max-width:480px){.bts-chart{height:260px;}.bts-sub{height:90px;}.bts-hero{padding:14px;}.bts-big-ret{margin-left:0;text-align:left;width:100%;}}
 </style>
 </head>
@@ -1727,7 +1748,12 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
         <!-- STEP 2: indikator / coin -->
         <div id="bts-coin-fields">
           <div class="bts-step"><span class="bts-step-n">2</span>Pilih indikator <span class="bts-count" id="bts-ind-count"></span></div>
-          <div class="bts-ind-grid" id="bts-ind-grid"></div>
+          <div class="bts-panel">
+            <div class="bts-selected" id="bts-selected"></div>
+            <div class="bts-search"><span>🔍</span><input type="text" id="bts_ind_q" placeholder="Cari indikator… (RSI, EMA, volume, ichimoku)" oninput="btsRenderIndPicker()" autocomplete="off"></div>
+            <div class="bts-pills mt8" id="bts-cats"></div>
+            <div class="bts-ind-list mt8" id="bts-ind-list"></div>
+          </div>
           <div class="bts-panel mt12">
             <div class="bts-lbl">Coin yang discan <span class="bts-note" style="display:inline">(pisah koma, maks 50)</span></div>
             <textarea id="bts_coins" rows="2"></textarea>
@@ -1744,7 +1770,7 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
           <div class="bts-panel">
             <input type="text" id="bts_coin" value="BTCUSDT" placeholder="Ketik coin, mis. BTC atau SOLUSDT" class="bts-big-input">
             <div class="bts-pills mt8" id="bts-coin-quick"></div>
-            <div class="bts-note mt8">Semua kombinasi 1, 2, dan 3 indikator dari 13 indikator diuji (377 kombinasi), lalu 3 terbaik ditampilkan.</div>
+            <div class="bts-note mt8" id="bts-combo-note"></div>
           </div>
         </div>
 
@@ -1774,6 +1800,15 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
           </div>
           <div class="bts-row mt12">
             <div class="bts-col">
+              <div class="bts-lbl">Arah posisi</div>
+              <input type="hidden" id="bts_dir" value="both">
+              <div class="bts-seg">
+                <button data-v="both" class="active" onclick="btsSetSeg('bts_dir',this)">⇅ Long &amp; Short</button>
+                <button data-v="long" onclick="btsSetSeg('bts_dir',this)">▲ Long saja</button>
+                <button data-v="short" onclick="btsSetSeg('bts_dir',this)">▼ Short saja</button>
+              </div>
+            </div>
+            <div class="bts-col">
               <div class="bts-lbl">Urutkan hasil berdasarkan</div>
               <input type="hidden" id="bts_by" value="ret">
               <div class="bts-seg">
@@ -1793,7 +1828,7 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
           </details>
         </div>
 
-        <div class="bts-how">💡 <b>Cara kerja:</b> BUY saat semua indikator yang dipilih kompak bullish (cek di close candle, beli di open candle berikutnya). SELL saat salah satu indikator berbalik bearish. Seluruh modal dipakai tiap trade dan hasilnya berbunga (compounding). Hanya posisi LONG (spot).</div>
+        <div class="bts-how">💡 <b>Cara kerja:</b> <b class="c-green">LONG</b> dibuka saat semua indikator terpilih kompak bullish, ditutup saat salah satu berbalik bearish. <b class="c-red">SHORT</b> kebalikannya: dibuka saat semua kompak bearish, ditutup saat salah satu berbalik bullish. Sinyal dicek di close candle, posisi dieksekusi di open candle berikutnya. Seluruh modal dipakai tiap posisi (tanpa leverage) dan hasilnya berbunga. Hasil LONG dan SHORT ditampilkan terpisah.</div>
 
         <button class="bts-run" id="bts_run" onclick="runBtsScreener()">🔎 Cari Coin Terbaik</button>
 
