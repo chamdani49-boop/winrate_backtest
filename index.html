@@ -1279,6 +1279,90 @@ html{ scroll-behavior:smooth; }
 .rsl-stat-pill.sl{ background:rgba(255,84,112,0.14); color:var(--red); border:1px solid rgba(255,84,112,0.3); }
 .rsl-stat-pill.run{ background:rgba(255,255,255,0.06); color:var(--muted2); border:1px solid var(--border2); }
 
+
+/* ============ BACKTEST SCREENER (screener.js) ============ */
+.bt-tabs{display:inline-flex;gap:4px;margin-bottom:18px;padding:4px;background:var(--surf);border:1px solid var(--border);border-radius:12px;max-width:100%;overflow-x:auto;}
+.bt-tab{padding:8px 16px;border:none;background:none;color:var(--muted2);font-family:var(--mono);font-size:11px;font-weight:600;cursor:pointer;border-radius:9px;white-space:nowrap;transition:all .18s;}
+.bt-tab:hover{color:var(--text);}
+.bt-tab.active{background:var(--accent);color:#04140e;box-shadow:0 4px 14px rgba(0,229,160,.25);}
+.bts-hero{display:flex;gap:14px;align-items:center;padding:18px 20px;margin-bottom:20px;border-radius:16px;border:1px solid rgba(0,229,160,.25);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(0,229,160,.16),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(58,160,255,.14),transparent 55%),var(--card);}
+.bts-hero-ic{font-size:30px;width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:rgba(0,229,160,.12);}
+.bts-hero-t{font-size:clamp(17px,3vw,21px);font-weight:800;letter-spacing:-.3px;}
+.bts-hero-s{font-size:12.5px;color:var(--muted2);margin-top:3px;line-height:1.45;}
+.bts-step{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;margin:18px 0 10px;}
+.bts-step-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;background:var(--accent);color:#04140e;font-weight:800;}
+.bts-count{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent);background:rgba(0,229,160,.1);padding:3px 9px;border-radius:20px;}
+.bts-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bts-mode{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;cursor:pointer;border:1.5px solid var(--border);background:var(--card);transition:all .18s;user-select:none;}
+.bts-mode:hover{border-color:var(--border2);transform:translateY(-1px);}
+.bts-mode.active{border-color:var(--accent);background:linear-gradient(135deg,rgba(0,229,160,.12),rgba(0,229,160,.02));box-shadow:0 6px 20px rgba(0,229,160,.12);}
+.bts-mode-ic{font-size:22px;width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:var(--card2);}
+.bts-mode-t{font-weight:700;font-size:14px;}
+.bts-mode-s{font-size:11.5px;color:var(--muted2);margin-top:2px;line-height:1.4;}
+.bts-ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;}
+.bts-ind{position:relative;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px 10px 34px;cursor:pointer;background:var(--card);font-size:12.5px;font-weight:700;color:var(--text);transition:all .15s;user-select:none;}
+.bts-ind::before{content:'';position:absolute;left:11px;top:12px;width:14px;height:14px;border-radius:5px;border:1.5px solid var(--border2);transition:all .15s;}
+.bts-ind:hover{border-color:var(--border2);}
+.bts-ind.active{border-color:var(--accent);background:rgba(0,229,160,.07);}
+.bts-ind.active::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--card);}
+.bts-ind small{display:block;color:var(--muted);font-size:10.5px;font-weight:400;margin-top:3px;line-height:1.35;}
+.bts-panel{padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--card);}
+.bts-lbl{font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:7px;}
+.bts-row{display:flex;gap:16px;flex-wrap:wrap;}
+.bts-col{flex:1;min-width:220px;}
+.bts-money{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surf);}
+.bts-money select{width:auto;border:none;border-right:1px solid var(--border);border-radius:0;background:var(--card2);font-weight:700;}
+.bts-money input{border:none;border-radius:0;font-size:16px;font-weight:700;font-family:var(--mono);}
+.bts-big-input{font-size:16px !important;font-weight:700;font-family:var(--mono);text-transform:uppercase;}
+.bts-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.bts-pill{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:var(--surf);color:var(--muted2);font-size:11px;font-family:var(--mono);cursor:pointer;transition:all .15s;}
+.bts-pill:hover{border-color:var(--accent);color:var(--accent);}
+.bts-seg{display:flex;padding:3px;gap:3px;border-radius:11px;background:var(--surf);border:1px solid var(--border);}
+.bts-seg button{flex:1;padding:8px 6px;border:none;border-radius:8px;background:none;color:var(--muted2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;font-family:inherit;}
+.bts-seg button:hover{color:var(--text);}
+.bts-seg button.active{background:var(--card2);color:var(--accent);box-shadow:0 0 0 1px rgba(0,229,160,.35);}
+.bts-adv summary{cursor:pointer;font-size:12px;color:var(--muted2);font-weight:600;}
+.bts-how{margin:16px 0;padding:12px 14px;border-radius:12px;background:rgba(58,160,255,.07);border:1px solid rgba(58,160,255,.2);font-size:12px;color:var(--muted2);line-height:1.55;}
+.bts-how b{color:var(--text);}
+.bts-run{width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;font-size:15px;font-weight:800;color:#04140e;font-family:inherit;
+  background:linear-gradient(135deg,#00e5a0,#3ad6ff);box-shadow:0 8px 26px rgba(0,229,160,.28);transition:transform .15s,filter .15s;}
+.bts-run:hover{transform:translateY(-1px);filter:brightness(1.05);}
+.bts-run:disabled{opacity:.6;cursor:wait;transform:none;}
+.bts-note{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px;}
+.bts-status{font-size:12.5px;padding:12px 14px;margin:16px 0;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:12px;line-height:1.5;}
+.bts-prog{height:6px;border-radius:6px;background:var(--surf);overflow:hidden;margin-top:8px;}
+.bts-prog i{display:block;height:100%;background:linear-gradient(90deg,#00e5a0,#3ad6ff);transition:width .25s;}
+.bts-section{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:22px 0 12px;}
+.bts-card{border-radius:16px;}
+.bts-card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.bts-medal{font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--card2);flex-shrink:0;}
+.bts-card-title{font-size:18px;font-weight:800;letter-spacing:-.2px;}
+.bts-card-sub{font-size:12px;color:var(--muted2);margin-top:2px;}
+.bts-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.bts-tag{padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:600;background:rgba(139,128,249,.12);color:#b3abff;border:1px solid rgba(139,128,249,.25);}
+.bts-big-ret{margin-left:auto;text-align:right;}
+.bts-big-ret .v{font-family:var(--mono);font-size:24px;font-weight:800;}
+.bts-big-ret .l{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:1px;}
+.bts-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.bts-kpi{padding:10px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--border);}
+.bts-kpi .l{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.8px;}
+.bts-kpi .v{font-family:var(--mono);font-size:16px;font-weight:700;margin-top:4px;}
+.bts-kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px;}
+.bts-wrbar{height:5px;border-radius:5px;background:rgba(255,84,112,.35);overflow:hidden;margin-top:6px;}
+.bts-wrbar i{display:block;height:100%;background:var(--accent);}
+.bts-legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:10px;color:var(--muted2);margin:4px 0 8px;}
+.bts-legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px;}
+.bts-chartwrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0e1219;}
+.bts-chart{height:340px;position:relative;}
+.bts-sub{height:110px;position:relative;border-top:1px solid var(--border);}
+.bts-sub-lbl{position:absolute;left:8px;top:4px;z-index:3;font-family:var(--mono);font-size:9px;color:var(--muted2);pointer-events:none;}
+.bts-details{margin-top:12px;}
+.bts-details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted2);padding:6px 0;}
+tr.bts-top td{background:rgba(0,229,160,.07);}
+tr.bts-low td{opacity:.55;}
+@media(max-width:700px){.bts-modes{grid-template-columns:1fr;}.bts-kpis{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.bts-chart{height:260px;}.bts-sub{height:90px;}.bts-hero{padding:14px;}.bts-big-ret{margin-left:0;text-align:left;width:100%;}}
 </style>
 </head>
 <body>
@@ -1612,6 +1696,113 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
 
     <!-- ======== RESULT ======== -->
     <div class="page" id="page-result">
+      <div class="bt-tabs">
+        <button class="bt-tab active" data-bt="screen" onclick="setBtTab('screen')">🧪 Screener Indikator</button>
+        <button class="bt-tab" data-bt="signal" onclick="setBtTab('signal')">📈 Hasil Signal</button>
+      </div>
+
+      <!-- ===== TAB: SCREENER INDIKATOR (screener.js) ===== -->
+      <div id="bt-pane-screen">
+        <div class="bts-hero">
+          <div class="bts-hero-ic">🧪</div>
+          <div>
+            <div class="bts-hero-t">Screener Backtest Indikator</div>
+            <div class="bts-hero-s">Pilih indikator, cari coin paling cuan. Atau pilih coin, cari indikator paling cocok. Data candle asli dari Binance.</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: mode -->
+        <div class="bts-step"><span class="bts-step-n">1</span>Mau cari apa?</div>
+        <div class="bts-modes">
+          <div class="bts-mode active" data-m="coin" onclick="setBtsMode('coin')">
+            <div class="bts-mode-ic">🔎</div>
+            <div><div class="bts-mode-t">Coin terbaik</div><div class="bts-mode-s">Kamu pilih 1–3 indikator → 2 coin terbaik muncul</div></div>
+          </div>
+          <div class="bts-mode" data-m="ind" onclick="setBtsMode('ind')">
+            <div class="bts-mode-ic">🧠</div>
+            <div><div class="bts-mode-t">Indikator terbaik</div><div class="bts-mode-s">Kamu pilih 1 coin → 3 kombinasi indikator terbaik muncul</div></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: indikator / coin -->
+        <div id="bts-coin-fields">
+          <div class="bts-step"><span class="bts-step-n">2</span>Pilih indikator <span class="bts-count" id="bts-ind-count"></span></div>
+          <div class="bts-ind-grid" id="bts-ind-grid"></div>
+          <div class="bts-panel mt12">
+            <div class="bts-lbl">Coin yang discan <span class="bts-note" style="display:inline">(pisah koma, maks 50)</span></div>
+            <textarea id="bts_coins" rows="2"></textarea>
+            <div class="bts-pills mt8">
+              <button class="bts-pill" onclick="btsCoinPreset('top20')">⭐ Top 20</button>
+              <button class="bts-pill" onclick="btsCoinPreset('major')">🏛 Major 5</button>
+              <button class="bts-pill" onclick="btsCoinPreset('meme')">🐸 Meme</button>
+              <button class="bts-pill" onclick="btsCoinPreset('l2')">⚡ L1/L2</button>
+            </div>
+          </div>
+        </div>
+        <div id="bts-ind-fields" style="display:none">
+          <div class="bts-step"><span class="bts-step-n">2</span>Pilih coin</div>
+          <div class="bts-panel">
+            <input type="text" id="bts_coin" value="BTCUSDT" placeholder="Ketik coin, mis. BTC atau SOLUSDT" class="bts-big-input">
+            <div class="bts-pills mt8" id="bts-coin-quick"></div>
+            <div class="bts-note mt8">Semua kombinasi 1, 2, dan 3 indikator dari 13 indikator diuji (377 kombinasi), lalu 3 terbaik ditampilkan.</div>
+          </div>
+        </div>
+
+        <!-- STEP 3: modal & timeframe -->
+        <div class="bts-step"><span class="bts-step-n">3</span>Modal &amp; timeframe</div>
+        <div class="bts-panel">
+          <div class="bts-row">
+            <div class="bts-col">
+              <div class="bts-lbl">Modal</div>
+              <div class="bts-money">
+                <select id="bts_cur" onchange="btsCurPresets()"><option value="USDT">$ USDT</option><option value="IDR">Rp</option></select>
+                <input type="number" id="bts_capital" value="1000" min="1" step="any">
+              </div>
+              <div class="bts-pills mt8" id="bts-cap-presets"></div>
+            </div>
+            <div class="bts-col">
+              <div class="bts-lbl">Timeframe</div>
+              <input type="hidden" id="bts_tf" value="1h">
+              <div class="bts-seg" id="bts-tf-seg">
+                <button data-v="15m" onclick="btsSetSeg('bts_tf',this)">15 mnt</button>
+                <button data-v="1h" class="active" onclick="btsSetSeg('bts_tf',this)">1 jam</button>
+                <button data-v="4h" onclick="btsSetSeg('bts_tf',this)">4 jam</button>
+                <button data-v="1d" onclick="btsSetSeg('bts_tf',this)">1 hari</button>
+              </div>
+              <div class="bts-note" id="bts_period_hint"></div>
+            </div>
+          </div>
+          <div class="bts-row mt12">
+            <div class="bts-col">
+              <div class="bts-lbl">Urutkan hasil berdasarkan</div>
+              <input type="hidden" id="bts_by" value="ret">
+              <div class="bts-seg">
+                <button data-v="ret" class="active" onclick="btsSetSeg('bts_by',this)">💰 Return</button>
+                <button data-v="wr" onclick="btsSetSeg('bts_by',this)">🎯 Winrate</button>
+                <button data-v="pf" onclick="btsSetSeg('bts_by',this)">⚖️ Profit Factor</button>
+              </div>
+            </div>
+          </div>
+          <details class="bts-adv mt12">
+            <summary>⚙️ Pengaturan lanjutan</summary>
+            <div class="g3 mt8">
+              <div class="fg"><label>JUMLAH CANDLE</label><input type="number" id="bts_candles" value="1000" min="200" max="3000" step="100" oninput="btsUpdateHint()"></div>
+              <div class="fg"><label>FEE PER TRANSAKSI (%)</label><input type="number" id="bts_fee" value="0.1" min="0" step="0.01"></div>
+              <div class="fg"><label>MIN. JUMLAH TRADE</label><input type="number" id="bts_min" value="3" min="1" step="1"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="bts-how">💡 <b>Cara kerja:</b> BUY saat semua indikator yang dipilih kompak bullish (cek di close candle, beli di open candle berikutnya). SELL saat salah satu indikator berbalik bearish. Seluruh modal dipakai tiap trade dan hasilnya berbunga (compounding). Hanya posisi LONG (spot).</div>
+
+        <button class="bts-run" id="bts_run" onclick="runBtsScreener()">🔎 Cari Coin Terbaik</button>
+
+        <div class="bts-status" id="bts_status" style="display:none"></div>
+        <div id="bts_result"></div>
+      </div>
+
+      <!-- ===== TAB: HASIL SIGNAL (backtest dari signal input) ===== -->
+      <div id="bt-pane-signal" style="display:none">
       <div class="flex jcb aic fw gap8 mb16">
         <div><div class="page-title">📈 Hasil Backtest</div></div>
         <button class="btn btn-primary btn-sm" onclick="runAnalysis()">🔄 Refresh</button>
@@ -1706,6 +1897,7 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
           </div>
         </div>
       </div>
+      </div><!-- /bt-pane-signal -->
     </div>
 
     <!-- ======== CALCULATOR ======== -->
@@ -6928,5 +7120,6 @@ function closeLabel(iso){
 }
 
 </script>
+<script src="screener.js"></script>
 </body>
 </html>
