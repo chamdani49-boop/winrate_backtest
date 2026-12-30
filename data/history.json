@@ -1089436,5 +1089436,91 @@
         "stochD": 54.6
       }
     }
+  },
+  {
+    "id": "ALGOUSDT-smc-1798615799999",
+    "engine": "smc",
+    "pair": "ALGOUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: CHoCH↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 0.1167,
+    "slInit": 0.111757,
+    "tp1": 0.121643,
+    "tp2": 0.124698,
+    "tp3": 0.12964,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-30T07:30:00.000Z",
+    "exitTime": "2026-12-30T13:42:21.155Z",
+    "exit": 0.1167,
+    "bars": 24,
+    "tpHits": [
+      "TP1"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 2.118,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 100,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "UPTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 66.4,
+      "macd": "rising",
+      "ma200": "ABOVE",
+      "structure": "BULLISH",
+      "reasons": [
+        "CHoCH bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.1129 – 0.1139",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 66 > 50",
+        "StochRSI K 57 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 62)",
+        "Daily uptrend",
+        "1H uptrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 66.4,
+      "stochK": 56.7,
+      "stochD": 51,
+      "stochFrom": 37.2,
+      "macdDif": 0.00067052,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 61.9,
+        "macdDif": 0.00140329,
+        "stochK": 100,
+        "stochD": 89.1
+      },
+      "smc": {
+        "kind": "CHoCH",
+        "bias4h": "bullish",
+        "level": 0.1146,
+        "ageBars": 6,
+        "ob": {
+          "lo": 0.1129,
+          "hi": 0.1139
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 1.05
+      }
+    }
   }
 ]
