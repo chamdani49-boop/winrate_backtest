@@ -1092958,5 +1092958,74 @@
         "stochD": 48.4
       }
     }
+  },
+  {
+    "id": "VETUSDT-1798662599999",
+    "engine": "konsepku",
+    "pair": "VETUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 0.00374,
+    "slInit": 0.00397143,
+    "tp1": 0.00350857,
+    "tp2": 0.00336555,
+    "tp3": 0.00313412,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-30T20:30:00.000Z",
+    "exitTime": "2026-12-30T23:12:04.568Z",
+    "exit": 0.00397143,
+    "bars": 10,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -6.188,
+    "result": "LOSS",
+    "bias": "short",
+    "intel": {
+      "score": 99,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 21.9,
+      "macd": "fading_down",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 22 < 50",
+        "StochRSI K 59 cross↓",
+        "MACD fading_down",
+        "Acuan 4H bearish (RSI 31)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 21.9,
+      "stochK": 58.7,
+      "stochD": 66,
+      "stochFrom": 72.8,
+      "macdDif": -0.00009831,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 30.6,
+        "macdDif": -0.00007477,
+        "stochK": 56.1,
+        "stochD": 77.6
+      }
+    }
   }
 ]
