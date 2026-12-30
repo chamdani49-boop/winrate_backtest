@@ -1384,6 +1384,78 @@ tr.bts-top td{background:rgba(0,229,160,.07);}
 tr.bts-low td{opacity:.55;}
 @media(max-width:700px){.bts-modes{grid-template-columns:1fr;}.bts-sides{grid-template-columns:1fr;}.bts-kpis{grid-template-columns:1fr 1fr;}}
 @media(max-width:480px){.bts-chart{height:260px;}.bts-sub{height:90px;}.bts-hero{padding:14px;}.bts-big-ret{margin-left:0;text-align:left;width:100%;}}
+
+/* --- screener v3: accordion, search dropdown, stops, results --- */
+.bts-acc{border:1px solid var(--border);border-radius:14px;background:var(--card);margin-bottom:10px;}
+.bts-acc>summary{list-style:none;display:flex;align-items:center;gap:11px;padding:14px;cursor:pointer;user-select:none;}
+.bts-acc>summary::-webkit-details-marker,.bts-sub-acc>summary::-webkit-details-marker{display:none;}
+.bts-acc>summary::after,.bts-sub-acc>summary::after{content:'⌄';margin-left:auto;color:var(--muted2);font-size:16px;transition:transform .2s;line-height:1;}
+.bts-acc[open]>summary::after,.bts-sub-acc[open]>summary::after{transform:rotate(180deg);}
+.bts-acc-h{min-width:0;flex:1;}
+.bts-acc-t{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;}
+.bts-acc-t2{font-weight:700;font-size:13.5px;}
+.bts-acc-s{font-size:12px;color:var(--muted2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bts-acc[open] .bts-acc-s{display:none;}
+.bts-acc-b{padding:0 14px 14px;}
+.bts-sub-acc{margin-top:10px;border-radius:12px;background:var(--surf);border:1px solid var(--border);}
+.bts-sub-acc>summary{list-style:none;display:flex;align-items:center;padding:11px 13px;cursor:pointer;}
+.bts-sub-acc[open] .bts-acc-s{display:block;}
+.bts-pre{display:flex;align-items:center;gap:10px;padding:10px 13px;border-top:1px solid var(--border);cursor:pointer;}
+.bts-pre:hover{background:var(--card);}
+.bts-pre-n{font-size:13px;font-weight:700;}
+.bts-pre-d{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.bts-pre-tag{margin-left:auto;font-size:10px;font-family:var(--mono);color:var(--muted2);white-space:nowrap;}
+.bts-pre .bts-x{margin-left:6px;}
+.bts-x{border:none;background:var(--card2);color:var(--muted2);width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:11px;flex-shrink:0;}
+.bts-ind-list{max-height:300px;}
+.bts-actbar{position:sticky;bottom:0;z-index:30;display:flex;align-items:center;height:auto !important;gap:8px;padding:12px 0 10px;margin-top:14px;background:linear-gradient(to bottom,rgba(8,11,17,0),var(--bg) 35%);}
+.bts-ab{height:48px !important;min-height:0 !important;max-height:48px;line-height:1;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.bts-ab.ghost{background:var(--card);border:1px solid var(--border2);color:var(--text);}
+.bts-ab.main{flex:1;border:none;color:#04140e;background:linear-gradient(135deg,#00e5a0,#3ad6ff);box-shadow:0 6px 22px rgba(0,229,160,.25);}
+.bts-ab.main:disabled{opacity:.6;cursor:wait;}
+@media(max-width:900px){.bts-actbar{bottom:var(--bot-h);}}
+.bts-tg-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.bts-tg{position:relative;width:40px;height:22px;flex-shrink:0;}
+.bts-tg input{opacity:0;width:0;height:0;}
+.bts-tg i{position:absolute;inset:0;border-radius:22px;background:var(--card2);border:1px solid var(--border2);transition:.2s;cursor:pointer;}
+.bts-tg i::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--muted2);transition:.2s;}
+.bts-tg input:checked+i{background:rgba(0,229,160,.25);border-color:var(--accent);}
+.bts-tg input:checked+i::after{left:20px;background:var(--accent);}
+.bts-tg-in{margin-left:auto;display:none;align-items:center;gap:6px;}
+.bts-tg-in.on{display:flex;}
+.bts-tg-in input{width:80px;text-align:right;font-family:var(--mono);font-weight:700;}
+.bts-quick{border:1px solid var(--border);border-radius:14px;background:var(--card);margin-bottom:16px;overflow:hidden;}
+.bts-quick-h{padding:12px 14px;font-weight:700;font-size:14px;}
+.bts-q{display:flex;align-items:center;gap:11px;padding:11px 14px;border-top:1px solid var(--border);cursor:pointer;}
+.bts-q:hover{background:var(--surf);}
+.bts-q-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(139,128,249,.18);color:#b3abff;font-size:11px;font-weight:800;font-family:var(--mono);flex-shrink:0;}
+.bts-q-t{font-weight:700;font-size:13.5px;}
+.bts-q-s{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.bts-q-r{margin-left:auto;font-family:var(--mono);font-weight:800;font-size:15px;}
+.bts-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:12px;background:var(--surf);border:1px solid var(--border);margin-bottom:12px;}
+.bts-cmp .l{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:5px;}
+.bts-cmp .l i{width:12px;height:2px;display:inline-block;}
+.bts-cmp .v{font-family:var(--mono);font-size:18px;font-weight:800;margin-top:3px;}
+.bts-cmp .f{font-family:var(--mono);font-size:12px;font-weight:600;}
+.bts-cmp-ft{grid-column:1/-1;border-top:1px solid var(--border);padding-top:8px;font-size:12px;display:flex;flex-direction:column;gap:5px;}
+.bts-cmp-ft div{display:flex;justify-content:space-between;gap:8px;}
+.bts-ctabs{display:flex;gap:18px;border-bottom:1px solid var(--border);margin:6px 0 12px;}
+.bts-ctab{padding:9px 0;border:none;background:none;color:var(--muted2);font-weight:700;font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;}
+.bts-ctab.active{color:var(--text);border-bottom-color:var(--accent);}
+.bts-tgl{display:flex;gap:6px;margin-bottom:8px;}
+.bts-tgl button{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surf);color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+.bts-tgl button.on{color:var(--accent);border-color:rgba(0,229,160,.4);background:rgba(0,229,160,.08);}
+.bts-perf{height:220px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0e1219;position:relative;}
+.bts-perf-cap{font-size:12px;color:var(--muted2);margin:8px 0 4px;font-weight:600;}
+.bts-met{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;}
+.bts-met th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:6px 4px;}
+.bts-met td{padding:9px 4px;border-top:1px solid var(--border);text-align:right;font-family:var(--mono);}
+.bts-met td:first-child,.bts-met th:first-child{text-align:left;font-family:inherit;color:var(--muted2);}
+.bts-met tr.sec td{font-weight:800;color:var(--text);font-family:inherit;border-top:none;padding-top:16px;}
+.bts-reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.bts-reasons span{padding:5px 11px;border-radius:20px;background:var(--surf);border:1px solid var(--border);font-size:11.5px;color:var(--muted2);}
+.bts-reasons b{color:var(--text);}
+@media(max-width:480px){.bts-cmp .v{font-size:15px;}.bts-ab{padding:0 11px;font-size:13px;}}
 </style>
 </head>
 <body>
@@ -1728,112 +1800,164 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
           <div class="bts-hero-ic">🧪</div>
           <div>
             <div class="bts-hero-t">Screener Backtest Indikator</div>
-            <div class="bts-hero-s">Pilih indikator, cari coin paling cuan. Atau pilih coin, cari indikator paling cocok. Data candle asli dari Binance.</div>
+            <div class="bts-hero-s">Pilih indikator, cari coin paling cuan. Atau pilih coin, cari indikator paling cocok. Long &amp; short, data candle asli dari Binance.</div>
           </div>
         </div>
 
-        <!-- STEP 1: mode -->
-        <div class="bts-step"><span class="bts-step-n">1</span>Mau cari apa?</div>
-        <div class="bts-modes">
-          <div class="bts-mode active" data-m="coin" onclick="setBtsMode('coin')">
-            <div class="bts-mode-ic">🔎</div>
-            <div><div class="bts-mode-t">Coin terbaik</div><div class="bts-mode-s">Kamu pilih 1–3 indikator → 2 coin terbaik muncul</div></div>
-          </div>
-          <div class="bts-mode" data-m="ind" onclick="setBtsMode('ind')">
-            <div class="bts-mode-ic">🧠</div>
-            <div><div class="bts-mode-t">Indikator terbaik</div><div class="bts-mode-s">Kamu pilih 1 coin → 3 kombinasi indikator terbaik muncul</div></div>
-          </div>
-        </div>
-
-        <!-- STEP 2: indikator / coin -->
-        <div id="bts-coin-fields">
-          <div class="bts-step"><span class="bts-step-n">2</span>Pilih indikator <span class="bts-count" id="bts-ind-count"></span></div>
-          <div class="bts-panel">
-            <div class="bts-selected" id="bts-selected"></div>
-            <div class="bts-search"><span>🔍</span><input type="text" id="bts_ind_q" placeholder="Cari indikator… (RSI, EMA, volume, ichimoku)" oninput="btsRenderIndPicker()" autocomplete="off"></div>
-            <div class="bts-pills mt8" id="bts-cats"></div>
-            <div class="bts-ind-list mt8" id="bts-ind-list"></div>
-          </div>
-          <div class="bts-panel mt12">
-            <div class="bts-lbl">Coin yang discan <span class="bts-note" style="display:inline">(pisah koma, maks 50)</span></div>
-            <textarea id="bts_coins" rows="2"></textarea>
-            <div class="bts-pills mt8">
-              <button class="bts-pill" onclick="btsCoinPreset('top20')">⭐ Top 20</button>
-              <button class="bts-pill" onclick="btsCoinPreset('major')">🏛 Major 5</button>
-              <button class="bts-pill" onclick="btsCoinPreset('meme')">🐸 Meme</button>
-              <button class="bts-pill" onclick="btsCoinPreset('l2')">⚡ L1/L2</button>
+        <!-- 1. MODE -->
+        <details class="bts-acc" open>
+          <summary><span class="bts-step-n">1</span><div class="bts-acc-h"><div class="bts-acc-t">Mau cari apa?</div><div class="bts-acc-s" id="bts-sum-1"></div></div></summary>
+          <div class="bts-acc-b">
+            <div class="bts-modes">
+              <div class="bts-mode active" data-m="coin" onclick="setBtsMode('coin')">
+                <div class="bts-mode-ic">🔎</div>
+                <div><div class="bts-mode-t">Coin terbaik</div><div class="bts-mode-s">Kamu pilih 1–3 indikator → 2 coin terbaik muncul</div></div>
+              </div>
+              <div class="bts-mode" data-m="ind" onclick="setBtsMode('ind')">
+                <div class="bts-mode-ic">🧠</div>
+                <div><div class="bts-mode-t">Indikator terbaik</div><div class="bts-mode-s">Kamu pilih 1 coin → 3 kombinasi indikator terbaik muncul</div></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div id="bts-ind-fields" style="display:none">
-          <div class="bts-step"><span class="bts-step-n">2</span>Pilih coin</div>
-          <div class="bts-panel">
-            <input type="text" id="bts_coin" value="BTCUSDT" placeholder="Ketik coin, mis. BTC atau SOLUSDT" class="bts-big-input">
+        </details>
+
+        <!-- 2a. STRATEGI (mode coin) -->
+        <details class="bts-acc" open id="bts-coin-fields">
+          <summary><span class="bts-step-n">2</span><div class="bts-acc-h"><div class="bts-acc-t">Strategi &amp; coin <span class="bts-count" id="bts-ind-count"></span></div><div class="bts-acc-s" id="bts-sum-2"></div></div></summary>
+          <div class="bts-acc-b">
+            <div class="bts-selected" id="bts-selected"></div>
+            <div class="bts-search"><span>🔍</span><input type="text" id="bts_ind_q" placeholder="Ketik nama indikator… (RSI, EMA, volume)" oninput="btsRenderIndPicker()" autocomplete="off"><button class="bts-x" id="bts_ind_clear" onclick="btsClearQ()" style="display:none">✕</button></div>
+            <div class="bts-ind-list" id="bts-ind-list" style="display:none"></div>
+            <div class="bts-note" id="bts-search-hint"></div>
+
+            <details class="bts-sub-acc">
+              <summary><div><div class="bts-acc-t2">⭐ Preset</div><div class="bts-acc-s" id="bts-preset-sum"></div></div></summary>
+              <div id="bts-presets"></div>
+            </details>
+            <details class="bts-sub-acc">
+              <summary><div><div class="bts-acc-t2">💾 Strategi Saya</div><div class="bts-acc-s" id="bts-saved-sum"></div></div></summary>
+              <div id="bts-saved"></div>
+            </details>
+
+            <div class="bts-lbl mt12">Coin yang discan <span class="bts-note" style="display:inline" id="bts-coin-count"></span></div>
+            <textarea id="bts_coins" rows="3" oninput="btsCoinCount()"></textarea>
+            <div class="bts-pills mt8" id="bts-coin-presets"></div>
+          </div>
+        </details>
+
+        <!-- 2b. COIN (mode indikator) -->
+        <details class="bts-acc" open id="bts-ind-fields" style="display:none">
+          <summary><span class="bts-step-n">2</span><div class="bts-acc-h"><div class="bts-acc-t">Pilih coin</div><div class="bts-acc-s" id="bts-sum-2b"></div></div></summary>
+          <div class="bts-acc-b">
+            <input type="text" id="bts_coin" value="BTCUSDT" placeholder="Ketik coin, mis. BTC atau SOLUSDT" class="bts-big-input" list="bts-coin-dl" autocomplete="off">
+            <datalist id="bts-coin-dl"></datalist>
             <div class="bts-pills mt8" id="bts-coin-quick"></div>
             <div class="bts-note mt8" id="bts-combo-note"></div>
           </div>
-        </div>
+        </details>
 
-        <!-- STEP 3: modal & timeframe -->
-        <div class="bts-step"><span class="bts-step-n">3</span>Modal &amp; timeframe</div>
-        <div class="bts-panel">
-          <div class="bts-row">
-            <div class="bts-col">
-              <div class="bts-lbl">Modal</div>
-              <div class="bts-money">
-                <select id="bts_cur" onchange="btsCurPresets()"><option value="USDT">$ USDT</option><option value="IDR">Rp</option></select>
-                <input type="number" id="bts_capital" value="1000" min="1" step="any">
+        <!-- 3. PENGATURAN -->
+        <details class="bts-acc" open>
+          <summary><span class="bts-step-n">3</span><div class="bts-acc-h"><div class="bts-acc-t">Pengaturan</div><div class="bts-acc-s" id="bts-sum-3"></div></div></summary>
+          <div class="bts-acc-b">
+            <div class="bts-row">
+              <div class="bts-col">
+                <div class="bts-lbl">Modal</div>
+                <div class="bts-money">
+                  <select id="bts_cur" onchange="btsCurPresets()"><option value="USDT">$ USDT</option><option value="IDR">Rp</option></select>
+                  <input type="number" id="bts_capital" value="1000" min="1" step="any">
+                </div>
+                <div class="bts-pills mt8" id="bts-cap-presets"></div>
               </div>
-              <div class="bts-pills mt8" id="bts-cap-presets"></div>
+              <div class="bts-col">
+                <div class="bts-lbl">Timeframe</div>
+                <input type="hidden" id="bts_tf" value="1h">
+                <div class="bts-seg">
+                  <button data-v="15m" onclick="btsSetSeg('bts_tf',this)">15 mnt</button>
+                  <button data-v="1h" class="active" onclick="btsSetSeg('bts_tf',this)">1 jam</button>
+                  <button data-v="4h" onclick="btsSetSeg('bts_tf',this)">4 jam</button>
+                  <button data-v="1d" onclick="btsSetSeg('bts_tf',this)">1 hari</button>
+                </div>
+              </div>
             </div>
-            <div class="bts-col">
-              <div class="bts-lbl">Timeframe</div>
-              <input type="hidden" id="bts_tf" value="1h">
-              <div class="bts-seg" id="bts-tf-seg">
-                <button data-v="15m" onclick="btsSetSeg('bts_tf',this)">15 mnt</button>
-                <button data-v="1h" class="active" onclick="btsSetSeg('bts_tf',this)">1 jam</button>
-                <button data-v="4h" onclick="btsSetSeg('bts_tf',this)">4 jam</button>
-                <button data-v="1d" onclick="btsSetSeg('bts_tf',this)">1 hari</button>
+            <div class="bts-row mt12">
+              <div class="bts-col">
+                <div class="bts-lbl">Periode</div>
+                <input type="hidden" id="bts_period" value="90">
+                <div class="bts-seg">
+                  <button data-v="30" onclick="btsSetSeg('bts_period',this)">1B</button>
+                  <button data-v="90" class="active" onclick="btsSetSeg('bts_period',this)">3B</button>
+                  <button data-v="180" onclick="btsSetSeg('bts_period',this)">6B</button>
+                  <button data-v="365" onclick="btsSetSeg('bts_period',this)">1T</button>
+                  <button data-v="730" onclick="btsSetSeg('bts_period',this)">2T</button>
+                  <button data-v="1825" onclick="btsSetSeg('bts_period',this)">5T</button>
+                </div>
+                <div class="bts-note" id="bts_period_hint"></div>
               </div>
-              <div class="bts-note" id="bts_period_hint"></div>
+              <div class="bts-col">
+                <div class="bts-lbl">Arah posisi</div>
+                <input type="hidden" id="bts_dir" value="both">
+                <div class="bts-seg">
+                  <button data-v="both" class="active" onclick="btsSetSeg('bts_dir',this)">⇅ Long &amp; Short</button>
+                  <button data-v="long" onclick="btsSetSeg('bts_dir',this)">▲ Long</button>
+                  <button data-v="short" onclick="btsSetSeg('bts_dir',this)">▼ Short</button>
+                </div>
+              </div>
+            </div>
+            <div class="bts-row mt12">
+              <div class="bts-col">
+                <div class="bts-lbl">Eksekusi di</div>
+                <input type="hidden" id="bts_exec" value="open">
+                <div class="bts-seg">
+                  <button data-v="open" class="active" onclick="btsSetSeg('bts_exec',this)">Open berikutnya</button>
+                  <button data-v="close" onclick="btsSetSeg('bts_exec',this)">Penutupan candle</button>
+                </div>
+              </div>
+              <div class="bts-col">
+                <div class="bts-lbl">Urutkan hasil berdasarkan</div>
+                <input type="hidden" id="bts_by" value="ret">
+                <div class="bts-seg">
+                  <button data-v="ret" class="active" onclick="btsSetSeg('bts_by',this)">💰 Return</button>
+                  <button data-v="wr" onclick="btsSetSeg('bts_by',this)">🎯 Winrate</button>
+                  <button data-v="pf" onclick="btsSetSeg('bts_by',this)">⚖️ PF</button>
+                </div>
+              </div>
+            </div>
+            <div class="bts-row mt12">
+              <div class="bts-col"><div class="bts-lbl">Fee per transaksi (%)</div><input type="number" id="bts_fee" value="0.1" min="0" step="0.01"></div>
+              <div class="bts-col"><div class="bts-lbl">Minimal jumlah trade</div><input type="number" id="bts_min" value="3" min="1" step="1"></div>
             </div>
           </div>
-          <div class="bts-row mt12">
-            <div class="bts-col">
-              <div class="bts-lbl">Arah posisi</div>
-              <input type="hidden" id="bts_dir" value="both">
-              <div class="bts-seg">
-                <button data-v="both" class="active" onclick="btsSetSeg('bts_dir',this)">⇅ Long &amp; Short</button>
-                <button data-v="long" onclick="btsSetSeg('bts_dir',this)">▲ Long saja</button>
-                <button data-v="short" onclick="btsSetSeg('bts_dir',this)">▼ Short saja</button>
-              </div>
+        </details>
+
+        <!-- 4. ATURAN KELUAR -->
+        <details class="bts-acc">
+          <summary><span class="bts-step-n">4</span><div class="bts-acc-h"><div class="bts-acc-t">Aturan keluar</div><div class="bts-acc-s" id="bts-sum-4"></div></div></summary>
+          <div class="bts-acc-b">
+            <div class="bts-lbl">Tutup posisi saat</div>
+            <input type="hidden" id="bts_exit" value="signal">
+            <div class="bts-seg">
+              <button data-v="signal" class="active" onclick="btsSetSeg('bts_exit',this)">Sinyal berbalik</button>
+              <button data-v="stop" onclick="btsSetSeg('bts_exit',this)">Hanya stop / TP</button>
             </div>
-            <div class="bts-col">
-              <div class="bts-lbl">Urutkan hasil berdasarkan</div>
-              <input type="hidden" id="bts_by" value="ret">
-              <div class="bts-seg">
-                <button data-v="ret" class="active" onclick="btsSetSeg('bts_by',this)">💰 Return</button>
-                <button data-v="wr" onclick="btsSetSeg('bts_by',this)">🎯 Winrate</button>
-                <button data-v="pf" onclick="btsSetSeg('bts_by',this)">⚖️ Profit Factor</button>
-              </div>
-            </div>
+            <div class="bts-note">Sinyal berbalik = posisi ditutup saat salah satu indikator berbalik arah (stop di bawah tetap berlaku kalau dinyalakan).</div>
+            <div class="bts-tg-row"><label class="bts-tg"><input type="checkbox" id="bts_sl_on" onchange="btsToggleStops()"><i></i></label><span>Stop Loss</span><div class="bts-tg-in" id="bts_sl_box"><input type="number" id="bts_sl" value="5" min="0.1" step="0.1"><b>%</b></div></div>
+            <div class="bts-tg-row"><label class="bts-tg"><input type="checkbox" id="bts_tr_on" onchange="btsToggleStops()"><i></i></label><span>Trailing Stop</span><div class="bts-tg-in" id="bts_tr_box"><input type="number" id="bts_tr" value="8" min="0.1" step="0.1"><b>%</b></div></div>
+            <div class="bts-tg-row"><label class="bts-tg"><input type="checkbox" id="bts_tp_on" onchange="btsToggleStops()"><i></i></label><span>Take Profit</span><div class="bts-tg-in" id="bts_tp_box"><input type="number" id="bts_tp" value="10" min="0.1" step="0.1"><b>%</b></div></div>
+            <div class="bts-note">Persen dihitung dari harga masuk. Stop dicek pakai high/low tiap candle. Kalau dalam 1 candle kena SL dan TP sekaligus, dianggap kena SL dulu (asumsi paling hati-hati).</div>
           </div>
-          <details class="bts-adv mt12">
-            <summary>⚙️ Pengaturan lanjutan</summary>
-            <div class="g3 mt8">
-              <div class="fg"><label>JUMLAH CANDLE</label><input type="number" id="bts_candles" value="1000" min="200" max="3000" step="100" oninput="btsUpdateHint()"></div>
-              <div class="fg"><label>FEE PER TRANSAKSI (%)</label><input type="number" id="bts_fee" value="0.1" min="0" step="0.01"></div>
-              <div class="fg"><label>MIN. JUMLAH TRADE</label><input type="number" id="bts_min" value="3" min="1" step="1"></div>
-            </div>
-          </details>
-        </div>
+        </details>
 
-        <div class="bts-how">💡 <b>Cara kerja:</b> <b class="c-green">LONG</b> dibuka saat semua indikator terpilih kompak bullish, ditutup saat salah satu berbalik bearish. <b class="c-red">SHORT</b> kebalikannya: dibuka saat semua kompak bearish, ditutup saat salah satu berbalik bullish. Sinyal dicek di close candle, posisi dieksekusi di open candle berikutnya. Seluruh modal dipakai tiap posisi (tanpa leverage) dan hasilnya berbunga. Hasil LONG dan SHORT ditampilkan terpisah.</div>
-
-        <button class="bts-run" id="bts_run" onclick="runBtsScreener()">🔎 Cari Coin Terbaik</button>
+        <div class="bts-how">💡 <b class="c-green">LONG</b> dibuka saat semua indikator terpilih kompak bullish. <b class="c-red">SHORT</b> dibuka saat semuanya kompak bearish. Modal dipakai penuh tanpa leverage dan berbunga (compounding). Uji pada harga lampau, bukan saran.</div>
 
         <div class="bts-status" id="bts_status" style="display:none"></div>
         <div id="bts_result"></div>
+
+        <div class="bts-actbar">
+          <button class="bts-ab ghost" onclick="btsReset()">Atur Ulang</button>
+          <button class="bts-ab ghost" onclick="btsSaveStrategy()">Simpan</button>
+          <button class="bts-ab main" id="bts_run" onclick="runBtsScreener()">Jalankan Backtest</button>
+        </div>
       </div>
 
       <!-- ===== TAB: HASIL SIGNAL (backtest dari signal input) ===== -->
