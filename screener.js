@@ -13,6 +13,7 @@
    _stratBoll, _stratPSAR, _stratLwLine, fmtN, fmtDateTime, notify.
 ============================================================ */
 
+window.BTS_VERSION = '5';                  // harus sama dengan BTS_V di index.html
 const BTS_WARM = 60;                       // minimal candle pemanasan (tidak ditradingkan)
 const BTS_MAX_IND = 3;
 const BTS_MAX_COINS = 100;
@@ -796,7 +797,7 @@ function btsSetStops(p) {
 /* ---------- coin ---------- */
 function btsCoinCount() {
   const n = new Set($b('bts_coins').value.split(/[\s,;]+/).map(btsSym).filter(Boolean)).size;
-  $b('bts-coin-count').textContent = `(${n} coin · maks ${BTS_MAX_COINS})`;
+  $b('bts-coin-count').textContent = `${n} coin dipilih · maks ${BTS_MAX_COINS}`;
   btsSummaries();
 }
 async function btsCoinPreset(k) {
@@ -890,7 +891,7 @@ function btsSummaries() {
   if (!$b('bts-sum-1')) return;
   const o = btsOpts();
   $b('bts-sum-1').textContent = btsMode === 'coin' ? 'Coin terbaik' : 'Indikator terbaik';
-  $b('bts-sum-2').textContent = (btsSel.length ? btsIndNames(btsSel) : 'Belum pilih indikator') + ' · ' + ($b('bts-coin-count').textContent.replace(/[()]/g, '').split('·')[0] || '');
+  $b('bts-sum-2').textContent = (btsSel.length ? btsIndNames(btsSel) : 'Belum pilih indikator') + ' · ' + ($b('bts-coin-count').textContent.split('·')[0] || '');
   $b('bts-sum-2b').textContent = btsSym($b('bts_coin').value) || '—';
   $b('bts-sum-3').textContent = `${o.tf} · ${btsPeriodLbl(o.period)} · ${btsMoney(o.capital, o.cur, true)} · ${btsDirLbl[o.dir]}`;
   $b('bts-sum-4').textContent = (o.exit === 'stop' ? 'Hanya stop/TP' : 'Sinyal berbalik') + ' · ' + btsStopsLbl(o);
@@ -1028,7 +1029,10 @@ function btsShowResults(rows, tableRows, o, mode, nTop, title) {
       <span class="bts-q-r ${r.res.ret >= 0 ? 'c-green' : 'c-red'}">${btsSgn(r.res.ret).replace(/(\.\d)\d%/, '$1%')}</span></div>`).join('')}
       <div class="bts-note" style="padding:0 14px 12px">Diperingkat menurut ${({ ret: 'return', wr: 'winrate', pf: 'profit factor' })[o.by]} ${btsPeriodLbl(o.period)} terakhir, minimal ${o.minTrades} transaksi. Uji pada harga lampau, bukan saran.</div></div>`;
   $b('bts_result').innerHTML = quick + top.map((r, i) => btsCardHtml(r, i, o, mode)).join('') + btsSummaryTable(tableRows, o, mode, nTop);
-  top.forEach((r, i) => btsDrawCard(r, i, o));
+  top.forEach((r, i) => {
+    try { btsDrawCard(r, i, o); }
+    catch (e) { console.error(e); const el = document.getElementById('bts-ch-' + i); if (el) el.innerHTML = '<div class="bts-nores">⚠ Chart gagal digambar: ' + btsEsc(e.message || e) + '</div>'; }
+  });
 }
 
 function btsSideCell(s, cur) {
@@ -1247,7 +1251,7 @@ function btsDrawCard(r, i, o) {
   const last = cs.length - 1;
   main.timeScale().setVisibleLogicalRange({ from: Math.max(0, last - 300), to: last + 4 });
 
-  btsDrawPerf(i, 'eq');
+  try { btsDrawPerf(i, 'eq'); } catch (e) { console.error(e); }
 }
 
 function btsPerfTab(i, kind, btn) {
@@ -1303,4 +1307,13 @@ function initBtsScreener() {
   setBtsMode('coin');
   btsUpdateHint();
 }
-document.addEventListener('DOMContentLoaded', initBtsScreener);
+function btsInitSafe() {
+  try { initBtsScreener(); }
+  catch (e) {
+    console.error(e);
+    const el = document.getElementById('bts_status');
+    if (el) { el.style.display = 'block'; el.style.borderLeftColor = 'var(--red)'; el.textContent = '❌ Screener error saat dimuat: ' + (e.message || e) + '. Coba refresh halaman.'; }
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', btsInitSafe);
+else btsInitSafe();

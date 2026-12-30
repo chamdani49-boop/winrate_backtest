@@ -1839,7 +1839,7 @@ SELL EURUSD entry 1.0850 tp 1.0800 sl 1.0880"></textarea>
               <div id="bts-saved"></div>
             </details>
 
-            <div class="bts-lbl mt12">Coin yang discan <span class="bts-note" style="display:inline" id="bts-coin-count"></span></div>
+            <div class="bts-lbl mt12" style="display:flex;align-items:center;gap:8px">Coin yang discan <span class="bts-count" id="bts-coin-count" style="margin-left:auto"></span></div>
             <textarea id="bts_coins" rows="3" oninput="btsCoinCount()"></textarea>
             <div class="bts-pills mt8" id="bts-coin-presets"></div>
           </div>
@@ -7279,6 +7279,18 @@ function closeLabel(iso){
 }
 
 </script>
-<script src="screener.js"></script>
+<!-- screener.js diberi nomor versi (?v=) supaya browser/CDN tidak memakai file lama dari cache.
+     Naikkan angka ini DAN window.BTS_VERSION di screener.js setiap kali screener.js diubah. -->
+<script src="screener.js?v=5"></script>
+<script>
+  // Pengaman: kalau screener.js gagal dimuat / versi tidak cocok, tampilkan pesan yang jelas.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.BTS_VERSION === '5') return;
+    var el = document.getElementById('bts_status');
+    if (!el) return;
+    el.style.display = 'block'; el.style.borderLeftColor = 'var(--red)';
+    el.innerHTML = '❌ Script screener belum termuat dengan benar (file lama dari cache). Tarik layar ke bawah untuk refresh, atau tutup lalu buka lagi aplikasinya.';
+  });
+</script>
 </body>
 </html>
