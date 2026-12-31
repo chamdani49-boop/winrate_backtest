@@ -1097761,5 +1097761,74 @@
         "stochD": 88.1
       }
     }
+  },
+  {
+    "id": "GUNUSDT-1798693199999",
+    "engine": "konsepku",
+    "pair": "GUNUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 0.001156,
+    "slInit": 0.00109886,
+    "tp1": 0.00121314,
+    "tp2": 0.00124846,
+    "tp3": 0.0013056,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-31T05:00:00.000Z",
+    "exitTime": "2026-12-31T15:40:05.682Z",
+    "exit": 0.00109886,
+    "bars": 42,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -4.943,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 89,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 66.4,
+      "macd": "fading_up",
+      "ma200": "BELOW",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 66 > 50",
+        "StochRSI K 24 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 64)",
+        "Daily downtrend",
+        "1H uptrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 66.4,
+      "stochK": 24.1,
+      "stochD": 22.9,
+      "stochFrom": 21.5,
+      "macdDif": 0.00001547,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 64.1,
+        "macdDif": 0.00000951,
+        "stochK": 80.5,
+        "stochD": 77.8
+      }
+    }
   }
 ]
