@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:09:44.436Z",
+  "updatedAt": "2026-12-31T09:15:33.207Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -3871,83 +3871,6 @@
       "status": "OPEN"
     },
     {
-      "id": "BEAMXUSDT-1798689599999",
-      "engine": "konsepku",
-      "pair": "BEAMXUSDT",
-      "dir": "BUY",
-      "strategy": "FIB_LONG",
-      "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
-      "strategyShort": "FIB-LONG",
-      "entry": 0.003399,
-      "slInit": 0.00333243,
-      "sl": 0.00333243,
-      "tp1": 0.00346557,
-      "tp2": 0.00350671,
-      "tp3": 0.00357328,
-      "tpRR": [
-        1,
-        1.618,
-        2.618
-      ],
-      "atr": 0.0000166429,
-      "atrPct": 0.49,
-      "openTime": "2026-12-31T04:00:00.000Z",
-      "openCandleCloseT": 1798689600000,
-      "checkFromCloseT": 1798707599999,
-      "bias": "long",
-      "provider": "binance-vision",
-      "bigTF": "4h",
-      "smallTF": "15m",
-      "intel": {
-        "score": 81,
-        "validity": "STRONG",
-        "positionSize": "1-2% (Standard)",
-        "holdDuration": "Sampai TP3 / SL (staged exit)",
-        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
-        "mtf": {
-          "D": "DOWNTREND",
-          "W": "UPTREND",
-          "4H": "RANGE",
-          "1H": "UPTREND"
-        },
-        "rsi": 63.5,
-        "macd": "rising",
-        "ma200": "ABOVE",
-        "structure": "NEUTRAL",
-        "reasons": [
-          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
-          "RSI(15m) 64 > 50",
-          "StochRSI K 53 cross↑",
-          "MACD rising",
-          "Acuan 4H bullish (RSI 53)",
-          "Daily downtrend",
-          "1H uptrend",
-          "ABOVE MA200"
-        ]
-      },
-      "reasons": {
-        "rsi": 63.5,
-        "stochK": 53.1,
-        "stochD": 46.2,
-        "stochFrom": 37.8,
-        "macdDif": 0.00001074,
-        "cross": "up",
-        "ref4h": {
-          "rsi": 52.6,
-          "macdDif": -0.00000641,
-          "stochK": 47.5,
-          "stochD": 41.9
-        }
-      },
-      "tpHits": [],
-      "realizedPct": 0,
-      "remaining": 1,
-      "bars": 20,
-      "lastPrice": 0.003342,
-      "lastPriceTime": "2026-12-31T08:59:59.999Z",
-      "status": "OPEN"
-    },
-    {
       "id": "MSTRBUSDT-1798689599999",
       "engine": "konsepku",
       "pair": "MSTRBUSDT",
@@ -6306,6 +6229,158 @@
       "bars": 1,
       "lastPrice": 0.01093,
       "lastPriceTime": "2026-12-31T08:59:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "AMDBUSDT-1798708499999",
+      "engine": "konsepku",
+      "pair": "AMDBUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 468.06,
+      "slInit": 472.66286,
+      "sl": 472.66286,
+      "tp1": 463.45714,
+      "tp2": 460.61258,
+      "tp3": 456.00972,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 1.15071,
+      "atrPct": 0.25,
+      "openTime": "2026-12-31T09:15:00.000Z",
+      "openCandleCloseT": 1798708500000,
+      "checkFromCloseT": 1798708499999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 91,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 33.3,
+        "macd": "falling",
+        "ma200": null,
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 33 < 50",
+          "StochRSI K 42 cross↓",
+          "MACD falling",
+          "Acuan 4H bearish (RSI 39)",
+          "Daily downtrend",
+          "1H downtrend"
+        ]
+      },
+      "reasons": {
+        "rsi": 33.3,
+        "stochK": 42.4,
+        "stochD": 46.9,
+        "stochFrom": 54.4,
+        "macdDif": -1.25856615,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 39.2,
+          "macdDif": -1.60090785,
+          "stochK": 5.9,
+          "stochD": 13.2
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 468.06,
+      "lastPriceTime": "2026-12-31T09:15:00.000Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "CBRSBUSDT-1798708499999",
+      "engine": "konsepku",
+      "pair": "CBRSBUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 112.7,
+      "slInit": 113.95714,
+      "sl": 113.95714,
+      "tp1": 111.44286,
+      "tp2": 110.66594,
+      "tp3": 109.4088,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.314286,
+      "atrPct": 0.28,
+      "openTime": "2026-12-31T09:15:00.000Z",
+      "openCandleCloseT": 1798708500000,
+      "checkFromCloseT": 1798708499999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 87,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 35.6,
+        "macd": "fading_down",
+        "ma200": null,
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 36 < 50",
+          "StochRSI K 37 cross↓",
+          "MACD fading_down",
+          "Acuan 4H bearish (RSI 25)",
+          "Daily downtrend",
+          "1H downtrend"
+        ]
+      },
+      "reasons": {
+        "rsi": 35.6,
+        "stochK": 36.9,
+        "stochD": 39.1,
+        "stochFrom": 43.6,
+        "macdDif": -0.38490051,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 25.1,
+          "macdDif": -3.82873244,
+          "stochK": 2,
+          "stochD": 8.7
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 112.7,
+      "lastPriceTime": "2026-12-31T09:15:00.000Z",
       "status": "OPEN"
     }
   ]
