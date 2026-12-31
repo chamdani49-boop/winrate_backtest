@@ -1094436,5 +1094436,77 @@
         "stochD": 33.2
       }
     }
+  },
+  {
+    "id": "ZECUSDT-1798616699999",
+    "engine": "konsepku",
+    "pair": "ZECUSDT",
+    "dir": "BUY",
+    "strategy": "FIB_LONG",
+    "strategyName": "RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-LONG",
+    "entry": 948.6,
+    "slInit": 895.2,
+    "tp1": 1002,
+    "tp2": 1035.001,
+    "tp3": 1088.401,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-30T07:45:00.000Z",
+    "exitTime": "2026-12-31T04:59:59.999Z",
+    "exit": 1002,
+    "bars": 85,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 6.499,
+    "result": "WIN",
+    "bias": "long",
+    "intel": {
+      "score": 93,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "UPTREND",
+        "W": "DOWNTREND",
+        "4H": "UPTREND",
+        "1H": "UPTREND"
+      },
+      "rsi": 78.4,
+      "macd": "fading_up",
+      "ma200": "ABOVE",
+      "structure": "BULLISH",
+      "reasons": [
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 78 > 50",
+        "StochRSI K 74 cross↑",
+        "MACD fading_up",
+        "Acuan 4H bullish (RSI 69)",
+        "Daily uptrend",
+        "1H uptrend",
+        "ABOVE MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 78.4,
+      "stochK": 73.9,
+      "stochD": 73.2,
+      "stochFrom": 72.4,
+      "macdDif": 19.11727565,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 69.1,
+        "macdDif": 21.7078167,
+        "stochK": 95.4,
+        "stochD": 90.1
+      }
+    }
   }
 ]
