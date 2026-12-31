@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T05:54:35.605Z",
+  "updatedAt": "2026-12-31T06:00:24.591Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -5900,6 +5900,102 @@
       "bars": 0,
       "lastPrice": 1.0012,
       "lastPriceTime": "2026-12-31T05:44:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "BLURUSDT-smc-1798696799999",
+      "engine": "smc",
+      "pair": "BLURUSDT",
+      "dir": "BUY",
+      "strategy": "SMC_LONG",
+      "strategyName": "Konsepku + SMC: CHoCH↑ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+      "strategyShort": "SMC-LONG",
+      "entry": 0.0029,
+      "slInit": 0.00284,
+      "sl": 0.00284,
+      "tp1": 0.00296,
+      "tp2": 0.00299708,
+      "tp3": 0.00305708,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.000015,
+      "atrPct": 0.52,
+      "openTime": "2026-12-31T06:00:00.000Z",
+      "openCandleCloseT": 1798696800000,
+      "checkFromCloseT": 1798696799999,
+      "bias": "long",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 93,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "DOWNTREND",
+          "W": "DOWNTREND",
+          "4H": "UPTREND",
+          "1H": "UPTREND"
+        },
+        "rsi": 73,
+        "macd": "rising",
+        "ma200": "BELOW",
+        "structure": "BULLISH",
+        "reasons": [
+          "CHoCH bullish 15m · bias struktur 4H bullish",
+          "Retest Order Block 0.00282 – 0.00284",
+          "FVG 0.00282 – 0.00284 (1.33× ATR)",
+          "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+          "RSI(15m) 73 > 50",
+          "StochRSI K 56 cross↑",
+          "MACD rising",
+          "Acuan 4H bullish (RSI 61)",
+          "Daily downtrend",
+          "1H uptrend",
+          "BELOW MA200"
+        ]
+      },
+      "reasons": {
+        "rsi": 73,
+        "stochK": 55.9,
+        "stochD": 43.6,
+        "stochFrom": 10.7,
+        "macdDif": 0.00002465,
+        "cross": "up",
+        "ref4h": {
+          "rsi": 61.1,
+          "macdDif": -0.00001518,
+          "stochK": 94.8,
+          "stochD": 94.8
+        },
+        "smc": {
+          "kind": "CHoCH",
+          "bias4h": "bullish",
+          "level": 0.00285,
+          "ageBars": 4,
+          "ob": {
+            "lo": 0.00282,
+            "hi": 0.00284
+          },
+          "fvg": {
+            "lo": 0.00282,
+            "hi": 0.00284
+          },
+          "fvgAtr": 1.33,
+          "dispAtr": 0.67
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 0.0029,
+      "lastPriceTime": "2026-12-31T06:00:00.000Z",
       "status": "OPEN"
     }
   ]
