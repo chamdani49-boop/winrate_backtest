@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:54:50.984Z",
+  "updatedAt": "2027-01-01T21:00:28.060Z",
   "provider": "binance-vision",
   "open": [
     {
@@ -3722,6 +3722,82 @@
       "bars": 1,
       "lastPrice": 64.04,
       "lastPriceTime": "2027-01-01T20:44:59.999Z",
+      "status": "OPEN"
+    },
+    {
+      "id": "ANTBUSDT-1798837199999",
+      "engine": "konsepku",
+      "pair": "ANTBUSDT",
+      "dir": "SELL",
+      "strategy": "FIB_SHORT",
+      "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+      "strategyShort": "FIB-SHORT",
+      "entry": 142.66,
+      "slInit": 143.11875,
+      "sl": 143.11875,
+      "tp1": 142.20125,
+      "tp2": 141.91774,
+      "tp3": 141.45899,
+      "tpRR": [
+        1,
+        1.618,
+        2.618
+      ],
+      "atr": 0.155,
+      "atrPct": 0.11,
+      "openTime": "2027-01-01T21:00:00.000Z",
+      "openCandleCloseT": 1798837200000,
+      "checkFromCloseT": 1798837199999,
+      "bias": "short",
+      "provider": "binance-vision",
+      "bigTF": "4h",
+      "smallTF": "15m",
+      "intel": {
+        "score": 79,
+        "validity": "STRONG",
+        "positionSize": "1-2% (Standard)",
+        "holdDuration": "Sampai TP3 / SL (staged exit)",
+        "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+        "mtf": {
+          "D": "UPTREND",
+          "W": "UPTREND",
+          "4H": "DOWNTREND",
+          "1H": "DOWNTREND"
+        },
+        "rsi": 43.5,
+        "macd": "falling",
+        "ma200": null,
+        "structure": "BEARISH",
+        "reasons": [
+          "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+          "RSI(15m) 44 < 50",
+          "StochRSI K 22 cross↓",
+          "MACD falling",
+          "Acuan 4H bearish (RSI 32)",
+          "Daily uptrend",
+          "1H downtrend"
+        ]
+      },
+      "reasons": {
+        "rsi": 43.5,
+        "stochK": 22.3,
+        "stochD": 27.4,
+        "stochFrom": 53.8,
+        "macdDif": -0.03441948,
+        "cross": "down",
+        "ref4h": {
+          "rsi": 31.5,
+          "macdDif": -3.11719009,
+          "stochK": 0,
+          "stochD": 0.8
+        }
+      },
+      "tpHits": [],
+      "realizedPct": 0,
+      "remaining": 1,
+      "bars": 0,
+      "lastPrice": 142.66,
+      "lastPriceTime": "2027-01-01T21:00:00.000Z",
       "status": "OPEN"
     }
   ]
