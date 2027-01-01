@@ -1104129,5 +1104129,168 @@
         "stochD": 37.1
       }
     }
+  },
+  {
+    "id": "CAKEUSDT-smc-1798835399999",
+    "engine": "smc",
+    "pair": "CAKEUSDT",
+    "dir": "SELL",
+    "strategy": "SMC_SHORT",
+    "strategyName": "Konsepku + SMC: BOS↓ + retest Order Block + FVG · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-SHORT",
+    "entry": 1.468,
+    "slInit": 1.48343,
+    "tp1": 1.45257,
+    "tp2": 1.44304,
+    "tp3": 1.42761,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2027-01-01T20:30:00.000Z",
+    "exitTime": "2027-01-01T21:29:59.999Z",
+    "exit": 1.45257,
+    "bars": 4,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.213,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 96,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 37.4,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "BOS bearish 15m · bias struktur 4H bearish",
+        "Retest Order Block 1.478 – 1.486",
+        "FVG 1.476 – 1.479 (0.78× ATR)",
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 37 < 50",
+        "StochRSI K 28 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 43)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 37.4,
+      "stochK": 28.1,
+      "stochD": 37.9,
+      "stochFrom": 44.1,
+      "macdDif": -0.00237096,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 42.8,
+        "macdDif": -0.00492745,
+        "stochK": 2,
+        "stochD": 6.3
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bearish",
+        "level": 1.471,
+        "ageBars": 5,
+        "ob": {
+          "lo": 1.478,
+          "hi": 1.486
+        },
+        "fvg": {
+          "lo": 1.476,
+          "hi": 1.479
+        },
+        "fvgAtr": 0.78,
+        "dispAtr": 0.52
+      }
+    }
+  },
+  {
+    "id": "CAKEUSDT-1798835399999",
+    "engine": "konsepku",
+    "pair": "CAKEUSDT",
+    "dir": "SELL",
+    "strategy": "FIB_SHORT",
+    "strategyName": "RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m) · acuan 4H · TP Fibonacci",
+    "strategyShort": "FIB-SHORT",
+    "entry": 1.468,
+    "slInit": 1.48343,
+    "tp1": 1.45257,
+    "tp2": 1.44304,
+    "tp3": 1.42761,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2027-01-01T20:30:00.000Z",
+    "exitTime": "2027-01-01T21:29:59.999Z",
+    "exit": 1.45257,
+    "bars": 4,
+    "tpHits": [
+      "TP1",
+      "TP2"
+    ],
+    "closedBy": "SL",
+    "pnl_pct": 1.213,
+    "result": "WIN",
+    "bias": "short",
+    "intel": {
+      "score": 87,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "DOWNTREND",
+        "W": "DOWNTREND",
+        "4H": "DOWNTREND",
+        "1H": "DOWNTREND"
+      },
+      "rsi": 37.4,
+      "macd": "falling",
+      "ma200": "BELOW",
+      "structure": "BEARISH",
+      "reasons": [
+        "Setup SHORT valid: RSI<50 + StochRSI cross↓ + MACD DIF<DEA (15m)",
+        "RSI(15m) 37 < 50",
+        "StochRSI K 28 cross↓",
+        "MACD falling",
+        "Acuan 4H bearish (RSI 43)",
+        "Daily downtrend",
+        "1H downtrend",
+        "BELOW MA200"
+      ]
+    },
+    "reasons": {
+      "rsi": 37.4,
+      "stochK": 28.1,
+      "stochD": 37.9,
+      "stochFrom": 44.1,
+      "macdDif": -0.00237096,
+      "cross": "down",
+      "ref4h": {
+        "rsi": 42.8,
+        "macdDif": -0.00492745,
+        "stochK": 2,
+        "stochD": 6.3
+      }
+    }
   }
 ]
