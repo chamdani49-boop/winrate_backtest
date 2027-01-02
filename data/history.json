@@ -1105729,5 +1105729,88 @@
         "stochD": 38.7
       }
     }
+  },
+  {
+    "id": "RWUSDUSDT-smc-1798690499999",
+    "engine": "smc",
+    "pair": "RWUSDUSDT",
+    "dir": "BUY",
+    "strategy": "SMC_LONG",
+    "strategyName": "Konsepku + SMC: BOS↑ + retest Order Block · bias struktur 4H · TP Fibonacci",
+    "strategyShort": "SMC-LONG",
+    "entry": 1,
+    "slInit": 0.9992,
+    "tp1": 1.0008,
+    "tp2": 1.00129,
+    "tp3": 1.00209,
+    "tpRR": [
+      1,
+      1.618,
+      2.618
+    ],
+    "openTime": "2026-12-31T04:15:00.000Z",
+    "exitTime": "2027-01-02T05:42:13.414Z",
+    "exit": 0.9992,
+    "bars": 197,
+    "tpHits": [],
+    "closedBy": "SL",
+    "pnl_pct": -0.08,
+    "result": "LOSS",
+    "bias": "long",
+    "intel": {
+      "score": 85,
+      "validity": "STRONG",
+      "positionSize": "1-2% (Standard)",
+      "holdDuration": "Sampai TP3 / SL (staged exit)",
+      "management": "Staged exit 50/25/25. TP1 hit: tutup 50% + SL ke breakeven. TP2 hit: tutup 25% + SL ke TP1. Sisa 25% jalan sampai TP3 / SL / batas 72 jam.",
+      "mtf": {
+        "D": "RANGE",
+        "W": "RANGE",
+        "4H": "RANGE",
+        "1H": "RANGE"
+      },
+      "rsi": 63.2,
+      "macd": "rising",
+      "ma200": null,
+      "structure": "NEUTRAL",
+      "reasons": [
+        "BOS bullish 15m · bias struktur 4H bullish",
+        "Retest Order Block 0.9997 – 0.9998",
+        "Setup LONG valid: RSI>50 + StochRSI cross↑ + MACD DIF>DEA (15m)",
+        "RSI(15m) 63 > 50",
+        "StochRSI K 61 cross↑",
+        "MACD rising",
+        "Acuan 4H bullish (RSI 59)",
+        "Daily range",
+        "1H range"
+      ]
+    },
+    "reasons": {
+      "rsi": 63.2,
+      "stochK": 60.9,
+      "stochD": 52.4,
+      "stochFrom": 38.9,
+      "macdDif": 0.0000729,
+      "cross": "up",
+      "ref4h": {
+        "rsi": 59.3,
+        "macdDif": 0.0000064,
+        "stochK": 100,
+        "stochD": 93.8
+      },
+      "smc": {
+        "kind": "BOS",
+        "bias4h": "bullish",
+        "level": 0.9998,
+        "ageBars": 10,
+        "ob": {
+          "lo": 0.9997,
+          "hi": 0.9998
+        },
+        "fvg": null,
+        "fvgAtr": 0,
+        "dispAtr": 1.5
+      }
+    }
   }
 ]
